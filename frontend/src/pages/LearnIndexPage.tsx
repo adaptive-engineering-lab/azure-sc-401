@@ -1,0 +1,84 @@
+import { Link } from 'react-router-dom';
+import { ROUTES } from '../lib/routes';
+import { useDomainCounts } from '../lib/dashboard/useDomainCounts';
+import { CODE_REVIEW_ENABLED } from '../lib/features';
+
+interface Mode {
+  to: string;
+  title: string;
+  emoji: string;
+  description: string;
+  details: string;
+  countKey: 'mcq' | 'code-review';
+  accent: string;
+}
+
+const ALL_MODES: Mode[] = [
+  {
+    to: ROUTES.quiz,
+    title: 'Quiz',
+    emoji: '🎯',
+    description: 'Multiple-choice with explanations.',
+    details: 'Pick a module and a session length. Every question comes with an explanation.',
+    countKey: 'mcq',
+    accent: 'ring-sky-500/40 from-sky-500/15',
+  },
+  {
+    to: ROUTES.codeReview,
+    title: 'Code Review',
+    emoji: '🔍',
+    description: 'Spot the bug or fill the blank in real code snippets.',
+    details: 'Short code snippets with four-option feedback. Mirrors the exam’s scenario questions.',
+    countKey: 'code-review',
+    accent: 'ring-emerald-500/40 from-emerald-500/15',
+  },
+];
+
+const MODES = ALL_MODES.filter((m) => CODE_REVIEW_ENABLED || m.countKey !== 'code-review');
+
+export default function LearnIndexPage() {
+  const { byType, loading } = useDomainCounts();
+
+  return (
+    <section className="mx-auto w-full max-w-6xl">
+      <header className="mb-6">
+        <h1 className="text-2xl font-bold">Pick a mode</h1>
+        <p className="mt-1 text-fg-muted">
+          {MODES.length > 1
+            ? 'Two ways to study. Start with whatever you have time for.'
+            : 'Short multiple-choice sessions, one module at a time.'}
+        </p>
+      </header>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {MODES.map((mode) => (
+          <Link
+            key={mode.to}
+            to={mode.to}
+            className={[
+              'group relative overflow-hidden rounded-xl bg-bg-elevated p-5 ring-1',
+              mode.accent.split(' ')[0]!,
+              'transition-transform hover:-translate-y-0.5',
+            ].join(' ')}
+          >
+            <div
+              aria-hidden
+              className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${mode.accent.split(' ')[1]} to-transparent blur-3xl`}
+            />
+            <div className="relative">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-3xl leading-none" aria-hidden>{mode.emoji}</span>
+                <span className="text-xs font-medium text-fg-muted">
+                  {loading ? '…' : `${byType[mode.countKey]} available`}
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-semibold">{mode.title}</h3>
+              <p className="mt-1 text-sm font-medium text-fg">{mode.description}</p>
+              <p className="mt-2 text-sm text-fg-muted">{mode.details}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

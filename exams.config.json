@@ -1,0 +1,87 @@
+{
+  "exams": [
+    {
+      "code": "EXAM-000",
+      "title": "Your Exam Title",
+      "certificationTitle": "Your Certification Title",
+      "level": "Beginner",
+      "passMark": 700,
+      "productionUrl": "your-exam.yourdomain.com",
+      "skillsMeasuredAsOf": "2026-01-01",
+
+      "domains": [
+        {
+          "slug": "domain-one",
+          "label": "Domain One",
+          "weight": "25-30",
+          "topics": ["Topic A", "Topic B", "Topic C"]
+        },
+        {
+          "slug": "domain-two",
+          "label": "Domain Two",
+          "weight": "25-30",
+          "topics": ["Topic A", "Topic B", "Topic C"]
+        },
+        {
+          "slug": "domain-three",
+          "label": "Domain Three",
+          "weight": "25-30",
+          "topics": ["Topic A", "Topic B", "Topic C"]
+        },
+        {
+          "slug": "domain-four",
+          "label": "Domain Four",
+          "weight": "15-20",
+          "topics": ["Topic A", "Topic B", "Topic C"]
+        }
+      ],
+
+      "learningPaths": [
+        {
+          "id": "lp1",
+          "title": "Learning Path One",
+          "url": "https://example.com/learning-path-one",
+          "moduleCount": 1,
+          "domains": ["domain-one"]
+        },
+        {
+          "id": "lp2",
+          "title": "Learning Path Two",
+          "url": "https://example.com/learning-path-two",
+          "moduleCount": 1,
+          "domains": ["domain-two"]
+        },
+        {
+          "id": "lp3",
+          "title": "Learning Path Three",
+          "url": "https://example.com/learning-path-three",
+          "moduleCount": 1,
+          "domains": ["domain-three", "domain-four"]
+        }
+      ],
+
+      "questionTargets": {
+        "total": 0,
+        "perDomain": {
+          "domain-one": 0,
+          "domain-two": 0,
+          "domain-three": 0,
+          "domain-four": 0
+        },
+        "byType": {
+          "mcq": 0,
+          "code-review": 0
+        }
+      },
+
+      "gameModes": {
+        "mcq": true,
+        "codeReview": false
+      },
+
+      "difficultyConfig": {
+        "defaultMax": 3
+      }
+    }
+  ]
+}

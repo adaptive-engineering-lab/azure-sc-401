@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend-no-db",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "VITE_SUPABASE_URL=http://127.0.0.1:54321",
+        "VITE_SUPABASE_ANON_KEY=placeholder",
+        "npx", "--yes", "pnpm@10.33.0", "-C", "frontend", "dev", "--port", "5173", "--strictPort"
+      ],
+      "port": 5173
+    }
+  ]
+}
