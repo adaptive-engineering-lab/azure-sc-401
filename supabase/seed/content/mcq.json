@@ -6516,5 +6516,1220 @@
       "correct": "A",
       "explanation": "A regulatory record is the most restrictive option: items can't be unlocked, edited, or removed before the end of the period, satisfying strict immutability requirements, with proof of disposition. A standard record can be unlocked, which doesn't meet immutable requirements."
     }
+  },
+  {
+    "id": "156bba12-3138-47ff-954f-77cc5f13dffd",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-1"],
+    "content": {
+      "question": "What does Microsoft Purview Insider Risk Management do?",
+      "options": {
+        "A": "Correlates signals to identify, triage, and act on potential malicious or inadvertent insider risks",
+        "B": "Encrypts all email in transit",
+        "C": "Replaces Microsoft Entra ID",
+        "D": "Backs up user devices"
+      },
+      "correct": "A",
+      "explanation": "Insider Risk Management uses signals from Microsoft 365, Microsoft Graph, and third-party sources to detect risky insider activity (such as data theft or leaks), then helps you triage, investigate, and act on it. It isn't email encryption, identity, or backup."
+    }
+  },
+  {
+    "id": "29b4e8e7-96f3-4049-a770-355922d4efc4",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "Which kinds of insider risk can Insider Risk Management help detect? Select all that apply.",
+      "options": {
+        "A": "Intellectual property / data theft",
+        "B": "Data leakage (accidental oversharing or malicious)",
+        "C": "Security policy violations",
+        "D": "Network hardware failures"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "IRM targets insider risks such as IP/data theft, data leaks, and security policy violations. Hardware failures are an IT operations concern, not an insider-risk category."
+    }
+  },
+  {
+    "id": "b707b2b7-4290-4b2a-8491-12bfcf678989",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "How does Insider Risk Management protect user privacy by design?",
+      "options": {
+        "A": "Users are pseudonymized by default, with role-based access controls and audit logs",
+        "B": "It publishes every user's activity publicly",
+        "C": "It disables all auditing",
+        "D": "It emails each user's manager their full activity log"
+      },
+      "correct": "A",
+      "explanation": "IRM is built with privacy by design: user identities are pseudonymized by default during investigation, and RBAC plus audit logs protect user-level privacy. Admins can de-anonymize only with the appropriate role."
+    }
+  },
+  {
+    "id": "e4d0d7b9-88f9-4109-b484-1655ee4bf915",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "Which stages make up the Insider Risk Management workflow? Select all that apply.",
+      "options": {
+        "A": "Create policies from templates",
+        "B": "Review and triage the alerts they generate",
+        "C": "Investigate in cases and take action",
+        "D": "Reformat all organization devices"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The IRM workflow is policies → alerts (triage) → investigation (cases) → action. Reformatting devices is not part of the workflow."
+    }
+  },
+  {
+    "id": "da5536f8-264a-457a-be37-b5a25d55010b",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "What must every Insider Risk Management policy be based on?",
+      "options": {
+        "A": "A policy template (which defines the risk indicators and scoring model)",
+        "B": "A sensitivity label",
+        "C": "A retention policy",
+        "D": "A DLP rule"
+      },
+      "correct": "A",
+      "explanation": "Each IRM policy must be assigned a policy template during creation; the template defines the triggering events, risk indicators, and risk-scoring model. IRM supports up to 100 policies per template."
+    }
+  },
+  {
+    "id": "690c1b65-27e7-41c1-ad3f-66285bd10c5b",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "Which are Insider Risk Management policy templates? Select all that apply.",
+      "options": {
+        "A": "Data theft by departing users",
+        "B": "Data leaks (including by priority or risky users)",
+        "C": "Security policy violations",
+        "D": "Retention policy for SharePoint"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "IRM templates include Data theft by departing users, Data leaks (and variants for priority/risky users), and Security policy violations (plus others like Risky AI usage). A retention policy is a data-lifecycle feature, not an IRM template."
+    }
+  },
+  {
+    "id": "d513d541-7eb9-4d2f-a04e-60fd5fbeee28",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "What does the 'Data theft by departing users' template focus on?",
+      "options": {
+        "A": "Exfiltration indicators (downloads, printing, copying to personal cloud) correlated with a user's resignation/termination",
+        "B": "Encrypting the departing user's mailbox",
+        "C": "Retaining the user's files for 10 years",
+        "D": "Blocking all email for the organization"
+      },
+      "correct": "A",
+      "explanation": "This template scores exfiltration activities — downloading from SharePoint, printing, copying to personal cloud storage — around a user's resignation and end dates, using employment-status signals. It's detection/alerting, not encryption or retention."
+    }
+  },
+  {
+    "id": "27fbbcbb-7220-4ed7-aca7-2840fbbed4b4",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "scenario": "A company wants to detect when employees who have resigned start downloading and copying large amounts of data before their last day.",
+      "question": "Which policy template should they use?",
+      "options": {
+        "A": "Data theft by departing users",
+        "B": "Security policy violations",
+        "C": "A sensitivity label policy",
+        "D": "A retention policy"
+      },
+      "correct": "A",
+      "explanation": "The 'Data theft by departing users' template is purpose-built for exfiltration correlated with resignation/termination dates — exactly this scenario. Security-violation templates target different behavior, and labels/retention aren't IRM."
+    }
+  },
+  {
+    "id": "71f02871-33fc-43ee-b944-be1fa72e7f7e",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "What is the Microsoft 365 HR connector used for in Insider Risk Management?",
+      "options": {
+        "A": "To import resignation and termination date information so departing-user policies can score risk around those events",
+        "B": "To encrypt HR documents",
+        "C": "To apply retention labels to payroll files",
+        "D": "To block HR staff from using email"
+      },
+      "correct": "A",
+      "explanation": "The HR connector periodically imports employment events (resignation/termination dates) that templates like Data theft by departing users use as triggering events for risk scoring. It's about signals, not encryption or retention."
+    }
+  },
+  {
+    "id": "59c8d06e-7c65-480b-a3df-62892f3625c9",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-3"],
+    "content": {
+      "scenario": "An organization wants a departing-users policy but can't deploy the HR connector right now.",
+      "question": "What alternative triggering event can they use?",
+      "options": {
+        "A": "The 'User account deleted from Microsoft Entra' trigger option",
+        "B": "There is no alternative — the HR connector is mandatory",
+        "C": "A sensitivity label",
+        "D": "A retention policy"
+      },
+      "correct": "A",
+      "explanation": "Without the HR connector, you can select the 'User account deleted from Microsoft Entra' option as the triggering event for departing-user risk scoring. Labels and retention aren't triggering events for IRM."
+    }
+  },
+  {
+    "id": "171be068-7c51-44cb-80b8-6d1d949f1567",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-3"],
+    "content": {
+      "question": "What is true about policy indicators in Insider Risk Management?",
+      "options": {
+        "A": "Global indicators are disabled by default — you must select one or more to configure a policy",
+        "B": "All indicators are always on and can't be changed",
+        "C": "Indicators are chosen by end users",
+        "D": "Indicators encrypt the matched content"
+      },
+      "correct": "A",
+      "explanation": "Global indicators are off by default; an admin must enable at least one indicator for a policy to collect signals and generate alerts. Indicators define which risk activities are detected."
+    }
+  },
+  {
+    "id": "ac6ffef6-fe63-4c8a-b849-ece80f101e94",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-3"],
+    "content": {
+      "question": "When does Insider Risk Management create an alert for a user's activity?",
+      "options": {
+        "A": "When there is a triggering indicator and the activity's risk score meets the minimum level",
+        "B": "Every time a user opens any file",
+        "C": "Only when the user is an administrator",
+        "D": "Never — IRM doesn't generate alerts"
+      },
+      "correct": "A",
+      "explanation": "After a user is in scope, background processes score activities; an alert is created when there's a triggering indicator and the risk score reaches the required level. Lower-scoring activity may appear on the Users dashboard without an alert."
+    }
+  },
+  {
+    "id": "0b6e3462-bc79-41f0-89c1-61d9ae1441f8",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "What is an Insider Risk Management case?",
+      "options": {
+        "A": "The investigation unit (focused on a single user) where you review alerts and take action",
+        "B": "A retention label",
+        "C": "A DLP rule",
+        "D": "A sensitivity label policy"
+      },
+      "correct": "A",
+      "explanation": "Cases are the core of IRM investigation: each case focuses on one user, and you can add that user's alerts to it, review the details, and take action. Cases aren't labels, DLP, or retention."
+    }
+  },
+  {
+    "id": "84e8d36c-1704-4ff4-855a-1c3d3d486bfa",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-3"],
+    "content": {
+      "question": "After investigating an IRM case, which actions can you take? Select all that apply.",
+      "options": {
+        "A": "Send the user a notice",
+        "B": "Resolve the case as benign",
+        "C": "Share it with ServiceNow or an email recipient, or escalate for an eDiscovery (Premium) investigation",
+        "D": "Delete the user's mailbox"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Case actions include sending a notice, resolving as benign, sharing with ServiceNow/email, and escalating to eDiscovery (Premium). Deleting a mailbox is not an IRM case action."
+    }
+  },
+  {
+    "id": "7cfb9ceb-06c0-4de2-a2c4-61738286c031",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "scenario": "An IRM investigation uncovers serious misconduct that legal needs to pursue formally.",
+      "question": "What case action supports this?",
+      "options": {
+        "A": "Escalate the case for an eDiscovery (Premium) investigation",
+        "B": "Resolve the case as benign",
+        "C": "Apply a sensitivity label",
+        "D": "Delete the alert"
+      },
+      "correct": "A",
+      "explanation": "For a case requiring formal legal follow-up, you can escalate it to an eDiscovery (Premium) investigation to preserve and examine the relevant content. Resolving as benign or deleting the alert would end the investigation."
+    }
+  },
+  {
+    "id": "4e34d91f-a9c2-41bd-8f4b-21e699d20e6e",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "What is the purpose of the Insider Risk Management Users dashboard?",
+      "options": {
+        "A": "To view users with triggering indicators, risk scores, and active alerts, bridging policies and cases",
+        "B": "To manage the tenant's billing",
+        "C": "To configure sensitivity labels",
+        "D": "To reset user passwords"
+      },
+      "correct": "A",
+      "explanation": "The Users dashboard shows users with triggering events, risk scores, and active insider risk alerts, helping analysts and investigators understand risk activity between policy creation and case management. It isn't for billing, labels, or passwords."
+    }
+  },
+  {
+    "id": "15034e53-b0c2-4d76-98dc-3faa95c8ee4a",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "Which organizational stakeholders does Microsoft recommend involving in an IRM program? Select all that apply.",
+      "options": {
+        "A": "IT and Compliance",
+        "B": "Human Resources and Legal",
+        "C": "Privacy and Security",
+        "D": "External competitors"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Effective IRM involves IT, Compliance, Privacy, Security, HR, and Legal stakeholders to act appropriately on alerts and cases while respecting privacy. External competitors would never be involved."
+    }
+  },
+  {
+    "id": "47141aee-ddef-405d-900d-44dac0303fc1",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "How can Insider Risk Management analytics help when getting started?",
+      "options": {
+        "A": "They scan for potential risks and recommend quick policies (e.g., data leak or data theft by departing users) based on the results",
+        "B": "They encrypt all analyzed content",
+        "C": "They permanently delete risky users' accounts",
+        "D": "They replace the need for any policies"
+      },
+      "correct": "A",
+      "explanation": "Analytics evaluate potential insider risks in your tenant and recommend quick policies based on the findings, accelerating setup. They inform policy creation rather than encrypting content or deleting accounts."
+    }
+  },
+  {
+    "id": "6fda6033-7a86-43b2-bfbe-8854c8713130",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-2"],
+    "content": {
+      "question": "How does Insider Risk Management integrate with Data Loss Prevention?",
+      "options": {
+        "A": "High-severity DLP incidents can be used as signals to trigger insider risk alerts",
+        "B": "DLP replaces Insider Risk Management",
+        "C": "DLP disables IRM policies",
+        "D": "They cannot be used together"
+      },
+      "correct": "A",
+      "explanation": "IRM can consume signals from DLP — for example, using high-severity DLP policy incidents as indicators that contribute to a user's insider risk score. The solutions complement each other."
+    }
+  },
+  {
+    "id": "760195ad-28f0-4490-a7c5-85eb918a1fa5",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Understand Microsoft Purview Insider Risk Management",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-explore-insider-risk-management", "path:irm", "primary-path:irm", "order:17", "level-1"],
+    "content": {
+      "question": "Which safeguards help protect user privacy during insider risk investigations?",
+      "options": {
+        "A": "Pseudonymization of users by default, role-based access control, and audit logs",
+        "B": "Publishing all findings to the whole company",
+        "C": "Removing all access controls",
+        "D": "Disabling audit logging"
+      },
+      "correct": "A",
+      "explanation": "IRM safeguards privacy through default pseudonymization, RBAC that limits who can see what, and audit logs that record investigator actions — so investigations respect user privacy while still enabling risk management."
+    }
+  },
+  {
+    "id": "4008dde0-f091-4a6b-ba68-3887c16318a6",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "question": "What is the first required step to prepare Insider Risk Management?",
+      "options": {
+        "A": "Assign permissions by adding users to the appropriate Insider Risk Management role groups",
+        "B": "Delete all retention policies",
+        "C": "Disable auditing",
+        "D": "Encrypt every mailbox"
+      },
+      "correct": "A",
+      "explanation": "Before using IRM tools, you must assign permissions — the easiest way is to add users to the appropriate IRM role groups on the Role groups page. Without the right role, users can't access IRM features."
+    }
+  },
+  {
+    "id": "909bec88-a9a8-4434-b659-bbaf6dcdcbab",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "question": "Which are built-in Insider Risk Management role groups? Select all that apply.",
+      "options": {
+        "A": "Insider Risk Management Admins",
+        "B": "Insider Risk Management Analysts",
+        "C": "Insider Risk Management Investigators",
+        "D": "Insider Risk Management Billing"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "IRM provides role groups including Insider Risk Management (full), Admins, Analysts, Investigators, and Auditors, which separate duties by least privilege. There is no 'Billing' role group for IRM."
+    }
+  },
+  {
+    "id": "24e6f945-1d90-4d8f-892d-3d4954d2f232",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "question": "Why must the Microsoft 365 audit log be enabled for Insider Risk Management?",
+      "options": {
+        "A": "IRM uses the audit logs to detect user activities and generate policy and analytics insights",
+        "B": "To encrypt the audit data",
+        "C": "To delete user accounts automatically",
+        "D": "It isn't needed; IRM works without auditing"
+      },
+      "correct": "A",
+      "explanation": "IRM relies on Microsoft 365 audit logs as a source of the user activities that policies and analytics evaluate. Auditing is on by default, but if it was disabled it must be turned back on for IRM to work."
+    }
+  },
+  {
+    "id": "2132b464-7218-44b7-a084-dfdd41891871",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "scenario": "A newly configured IRM policy isn't producing any insights or alerts, and the team discovers that audit log search was turned off in the tenant.",
+      "question": "What should they do?",
+      "options": {
+        "A": "Turn on the Microsoft 365 audit log so IRM has activity signals to evaluate",
+        "B": "Delete the policy",
+        "C": "Remove all role group members",
+        "D": "Apply a sensitivity label"
+      },
+      "correct": "A",
+      "explanation": "IRM depends on the audit log for activity signals. If auditing was disabled, enabling it restores the data IRM needs; it can take a couple of hours to prepare after being turned on."
+    }
+  },
+  {
+    "id": "ce96dcd4-1cff-45a7-a79d-00b80775907d",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "question": "What does the HR data connector import for Insider Risk Management?",
+      "options": {
+        "A": "HR events such as resignation, termination dates, and job-level changes, used to generate risk indicators",
+        "B": "Sensitivity labels",
+        "C": "Retention policies",
+        "D": "The tenant's encryption keys"
+      },
+      "correct": "A",
+      "explanation": "The HR connector imports employment events (resignations, terminations, job-level changes) that templates like Data theft by departing users and risky-user templates use as triggering events and indicators."
+    }
+  },
+  {
+    "id": "5cae8b2e-e286-47b2-bf89-3f35578a7f39",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-3"],
+    "content": {
+      "question": "What does configuring the HR data connector involve? Select all that apply.",
+      "options": {
+        "A": "Creating a CSV file containing the HR data",
+        "B": "Creating an app in Microsoft Entra for authentication",
+        "C": "Creating the HR connector in the Purview portal and running a scheduled script to upload the data",
+        "D": "Installing the connector on every user's phone"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Setting up the HR connector means building a CSV of HR data, registering an Entra app for auth, creating the connector in the Purview portal, and running a script (on a schedule) to ingest the CSV. It isn't installed on user devices."
+    }
+  },
+  {
+    "id": "1b93b7af-75e8-4655-8af7-05b22249b2af",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "scenario": "A departing-users policy shows a health warning: 'HR connector hasn't uploaded data recently.'",
+      "question": "What does this indicate?",
+      "options": {
+        "A": "The HR connector hasn't imported data in more than 7 days — check that it's configured correctly and sending data (or switch to the Entra account-deleted trigger)",
+        "B": "The policy is working perfectly",
+        "C": "The audit log is full",
+        "D": "The tenant has no users"
+      },
+      "correct": "A",
+      "explanation": "This policy-health warning means the HR connector hasn't sent data in over 7 days, so departing-user scoring may be stale. Fix the connector, or use the 'User account deleted from Microsoft Entra' triggering event instead."
+    }
+  },
+  {
+    "id": "6026d1d9-f187-475d-96a8-ec8b81539b23",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "question": "Which integration is required for the 'Security policy violations' family of IRM templates?",
+      "options": {
+        "A": "Microsoft Defender for Endpoint (active subscription + alert sharing configured with the Purview portal)",
+        "B": "A retention policy",
+        "C": "A sensitivity label",
+        "D": "Exchange mail flow rules"
+      },
+      "correct": "A",
+      "explanation": "Security-policy-violation templates detect things like defense evasion and unwanted software via Microsoft Defender for Endpoint, so you need an active MDE subscription and must configure MDE alert sharing with the Purview portal."
+    }
+  },
+  {
+    "id": "a5f83d87-a5c8-4189-aa59-b3143089cbf6",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-3"],
+    "content": {
+      "scenario": "An admin wants to use the 'Security policy violations' template but it shows a warning that Defender for Endpoint alerts aren't being shared with the Purview portal.",
+      "question": "What must they do?",
+      "options": {
+        "A": "Configure sharing of Microsoft Defender for Endpoint alerts with the Microsoft Purview portal",
+        "B": "Delete the policy and start over with a retention label",
+        "C": "Turn off the audit log",
+        "D": "Remove all priority user groups"
+      },
+      "correct": "A",
+      "explanation": "The template depends on MDE signals, so you must configure MDE alert sharing with the Purview portal (and have an active MDE subscription). The other actions don't address the missing integration."
+    }
+  },
+  {
+    "id": "26e61354-8679-445d-a67b-f4e4544673b4",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "question": "What is the purpose of a priority user group in Insider Risk Management?",
+      "options": {
+        "A": "To give users with critical roles or high access closer inspection and more sensitive risk scoring (increasing the likelihood and severity of alerts)",
+        "B": "To exempt those users from all monitoring",
+        "C": "To grant those users admin rights",
+        "D": "To delete those users' data"
+      },
+      "correct": "A",
+      "explanation": "Priority user groups focus more sensitive scoring on higher-risk users (executives, privileged access, risk history), so their activities are more likely to generate alerts and at higher severity. They don't exempt users or grant rights."
+    }
+  },
+  {
+    "id": "bb538ab1-3808-45ac-9661-30163b66e24f",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-3"],
+    "content": {
+      "question": "Which statements about priority user groups are correct? Select all that apply.",
+      "options": {
+        "A": "They are required by the 'Data leaks by priority users' and 'Security policy violations by priority users' templates",
+        "B": "You can restrict which reviewers (users or role groups) can view their users, alerts, cases, and reports",
+        "C": "A single priority user group can contain up to 10,000 users",
+        "D": "Adding a user to one disables all auditing for that user"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Priority user groups are required by the 'by priority users' templates, support restricting reviewers for sensitive scoping, and can hold up to 10,000 users. They don't disable auditing."
+    }
+  },
+  {
+    "id": "dd2bd818-5d2c-4fd8-bf7c-ef6f1000e3bd",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "scenario": "Executives working on a confidential project need extra scrutiny, and only two named reviewers should see their alerts and cases.",
+      "question": "How should this be set up?",
+      "options": {
+        "A": "Create a priority user group for them (assigning the two reviewers), then use a 'by priority users' policy template",
+        "B": "Give every analyst access to review them",
+        "C": "Exclude them from all policies",
+        "D": "Apply a sensitivity label to their mailboxes"
+      },
+      "correct": "A",
+      "explanation": "A priority user group lets you scope more sensitive scoring to these executives and restrict review access to the two assigned reviewers; pairing it with a 'by priority users' template applies that heightened detection."
+    }
+  },
+  {
+    "id": "20e4e0d0-a35a-4495-a096-aac36883d258",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "question": "Which role group can create a priority user group?",
+      "options": {
+        "A": "Insider Risk Management or Insider Risk Management Admins",
+        "B": "Any user in the organization",
+        "C": "Billing Administrator",
+        "D": "Only external guests"
+      },
+      "correct": "A",
+      "explanation": "You must be a member of the Insider Risk Management or Insider Risk Management Admins role group to create or update a priority user group. Ordinary users and unrelated roles can't."
+    }
+  },
+  {
+    "id": "08526a83-8162-47a7-ac09-93bc17e97976",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-3"],
+    "content": {
+      "scenario": "An IRM policy uses device indicators (e.g., copying files to USB), but a policy-health warning says 'No devices are onboarded.'",
+      "question": "What is required?",
+      "options": {
+        "A": "Onboard devices to the Microsoft Purview portal (endpoint/device monitoring) so device activities can be detected",
+        "B": "Remove the device indicators and do nothing else",
+        "C": "Disable the audit log",
+        "D": "Delete the HR connector"
+      },
+      "correct": "A",
+      "explanation": "Device-based indicators need onboarded devices. The warning means device indicators are selected but no devices are onboarded, so you must onboard devices to the Purview portal for those activities to be captured."
+    }
+  },
+  {
+    "id": "c2bd9f3d-49b5-4d4f-8452-7bad8df8b1ce",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-3"],
+    "content": {
+      "question": "Which are preparation/configuration steps for Insider Risk Management? Select all that apply.",
+      "options": {
+        "A": "Assign IRM permissions (role groups)",
+        "B": "Enable the Microsoft 365 audit log",
+        "C": "Configure connectors (HR) and Defender for Endpoint integration, and onboard devices, where the chosen templates need them",
+        "D": "Delete all sensitivity labels in the tenant"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Preparing IRM means assigning permissions, enabling auditing, and configuring the prerequisites the templates require (HR connector, MDE integration, device onboarding, priority user groups). Deleting labels is unrelated and harmful."
+    }
+  },
+  {
+    "id": "f628e982-f1d4-43e5-be00-e155fc0c81fd",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "scenario": "A new IRM policy shows a health warning: 'No indicators have been selected for this policy.'",
+      "question": "What must the admin do?",
+      "options": {
+        "A": "Edit the policy and select one or more appropriate policy indicators",
+        "B": "Nothing — indicators are optional",
+        "C": "Delete the audit log",
+        "D": "Remove all users from the policy"
+      },
+      "correct": "A",
+      "explanation": "Global indicators are off by default, so a policy with none selected can't detect anything. The fix is to edit the policy and enable the relevant indicators."
+    }
+  },
+  {
+    "id": "d9274b68-178d-43fc-ba5f-cd82b44ff23f",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-3"],
+    "content": {
+      "question": "What does sharing Insider Risk Management user risk levels with Microsoft Defender and DLP provide?",
+      "options": {
+        "A": "User-risk context (based on IRM's 90–120 day activity analysis) that helps analysts prioritize Defender and DLP alerts",
+        "B": "Automatic deletion of risky users",
+        "C": "Encryption of all alerts",
+        "D": "Removal of the audit log"
+      },
+      "correct": "A",
+      "explanation": "IRM analyzes user activity over ~90–120 days to derive a risk level; sharing that level with Defender and DLP alerts (and Security Copilot) adds unique user context so analysts can prioritize investigations. It doesn't delete users or encrypt alerts."
+    }
+  },
+  {
+    "id": "b443adee-6d4b-4887-8c27-662e7ee0b94d",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-3"],
+    "content": {
+      "question": "Which messages are examples of Insider Risk Management policy-health warnings? Select all that apply.",
+      "options": {
+        "A": "HR connector hasn't uploaded data recently (or isn't configured)",
+        "B": "No indicators have been selected for this policy",
+        "C": "No devices are onboarded (when device indicators are used), or MDE alerts aren't being shared",
+        "D": "The tenant has too many licensed users"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Policy-health warnings flag missing prerequisites: a stale/misconfigured HR connector, no indicators selected, no onboarded devices, no shared MDE alerts, or no assigned priority user groups. A high user count isn't a health warning."
+    }
+  },
+  {
+    "id": "07d5fa82-bbed-4351-9246-3d7c7e714693",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-3"],
+    "content": {
+      "scenario": "An organization wants to use the 'Risky AI usage' IRM policy template to detect risky prompts and AI interactions in users' browsers.",
+      "question": "Which prerequisite is required?",
+      "options": {
+        "A": "The Microsoft Insider risk / Purview browser extension installed on users' devices, plus at least one browsing indicator selected",
+        "B": "A retention label on every file",
+        "C": "Preservation Lock",
+        "D": "An on-premises Information Protection scanner"
+      },
+      "correct": "A",
+      "explanation": "The Risky AI usage template depends on browser signal detection, so the Microsoft Insider risk extension (Edge) or Purview extension (Chrome) must be installed and at least one browsing indicator selected. Retention, Preservation Lock, and the scanner are unrelated."
+    }
+  },
+  {
+    "id": "0b4d8bd2-19d6-43be-b73f-11b0aa57d25c",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Prepare for Microsoft Purview Insider Risk Management",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-prepare-insider-risk-management", "path:irm", "primary-path:irm", "order:18", "level-2"],
+    "content": {
+      "question": "How do the 'recommended actions' and analytics help when preparing IRM?",
+      "options": {
+        "A": "They guide setup (permissions, choosing indicators, creating a policy) and scan for potential risks to recommend quick policies",
+        "B": "They automatically fire every employee flagged with any activity",
+        "C": "They encrypt the tenant",
+        "D": "They replace the need for the audit log"
+      },
+      "correct": "A",
+      "explanation": "Recommended actions walk you through setup steps (permissions, indicators, policy creation), and analytics evaluate your tenant to suggest quick policies — accelerating a correct configuration. They don't take punitive action, encrypt data, or remove the audit-log requirement."
+    }
+  },
+  {
+    "id": "c5be7c60-c8a5-4b0c-a5ff-bb307f5da7c4",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-1"],
+    "content": {
+      "question": "What does an Insider Risk Management policy define?",
+      "options": {
+        "A": "Which users are in scope and which risk indicators are configured to generate alerts",
+        "B": "The tenant's encryption keys",
+        "C": "The retention period for all mailboxes",
+        "D": "The device's wallpaper"
+      },
+      "correct": "A",
+      "explanation": "An IRM policy, built from a template, defines the in-scope users and the risk indicators (and triggering events, thresholds, and priorities) used to score activity and generate alerts. It isn't about keys, retention, or device settings."
+    }
+  },
+  {
+    "id": "e22db4f6-5ad1-45a9-a063-fa4aa5e90dc6",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "question": "Which types of events/indicators does Insider Risk Management use? Select all that apply.",
+      "options": {
+        "A": "Triggering events — determine whether a user is actively evaluated by a policy",
+        "B": "Global settings indicators — define which indicators are available and which signals are collected",
+        "C": "Policy indicators — score an in-scope user's activity (after a triggering event)",
+        "D": "Billing indicators — track license usage"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "IRM distinguishes triggering events (bring a user into active evaluation), global settings indicators (available indicators/collected signals), and policy indicators (score risk after a trigger). 'Billing indicators' aren't part of IRM."
+    }
+  },
+  {
+    "id": "01310d37-bbaa-48ff-9c3f-fd780a7dcec8",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "question": "What is the role of a triggering event in an IRM policy?",
+      "options": {
+        "A": "It determines whether an in-scope user is actively evaluated; without it, the policy doesn't assess that user for risk",
+        "B": "It encrypts the user's files",
+        "C": "It deletes the user's account",
+        "D": "It is optional and has no effect"
+      },
+      "correct": "A",
+      "explanation": "A user added to a policy isn't evaluated until a triggering event occurs (e.g., a termination date, or a high-severity DLP alert). Only then do the policy indicators begin scoring the user's activity."
+    }
+  },
+  {
+    "id": "2928774f-653f-4e05-926c-90922aba6eac",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "scenario": "A user is added to a 'Data theft by departing users' policy (HR connector configured), but the policy isn't scoring their activity.",
+      "question": "What is the most likely reason?",
+      "options": {
+        "A": "No triggering event has occurred yet — the user has no reported termination/resignation date",
+        "B": "The policy is broken",
+        "C": "Indicators can't be used for departing users",
+        "D": "The user must be an administrator"
+      },
+      "correct": "A",
+      "explanation": "The departing-users policy only begins evaluating a user once a triggering event (a termination/resignation date from the HR connector, or an Entra account deletion) occurs. Until then, the user isn't assessed for risk."
+    }
+  },
+  {
+    "id": "a31815c2-538e-4d73-b041-d62d0435c814",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "question": "When do policy indicators start contributing to a user's risk score?",
+      "options": {
+        "A": "Only after a triggering event occurs for that user",
+        "B": "Immediately when the policy is created, for everyone",
+        "C": "Never — indicators don't affect risk scores",
+        "D": "Only on weekends"
+      },
+      "correct": "A",
+      "explanation": "Policy indicators are activated for a user only after a triggering event brings them into active evaluation. Before that, their activity may be visible in Activity explorer but isn't scored by the policy."
+    }
+  },
+  {
+    "id": "06253150-e06b-4c31-be48-02ba76256b8e",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "scenario": "An organization wants its 'Data leaks' IRM policy to begin scoring a user only once that user triggers a serious DLP violation.",
+      "question": "Which triggering event supports this?",
+      "options": {
+        "A": "A high-severity DLP policy alert for the user",
+        "B": "The user logging in",
+        "C": "The user opening Outlook",
+        "D": "A retention label being applied"
+      },
+      "correct": "A",
+      "explanation": "Data leaks policies can use a high-severity DLP alert as the triggering event, so IRM begins scoring the user's activity once they cause such a DLP violation. Routine actions like logging in aren't triggering events."
+    }
+  },
+  {
+    "id": "6d346b83-1474-43dd-b0cc-a7da55e7ffb6",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "question": "What effect does prioritizing content in an IRM policy have?",
+      "options": {
+        "A": "Risk scores for qualifying activities involving the prioritized content are increased",
+        "B": "The prioritized content is deleted",
+        "C": "The prioritized content is encrypted",
+        "D": "The policy ignores that content"
+      },
+      "correct": "A",
+      "explanation": "Content priorities focus a policy on what matters most (specific sites, SITs, labels, file types); activities involving prioritized content receive higher risk scores, so the most sensitive data draws more attention."
+    }
+  },
+  {
+    "id": "e211c666-5f54-438d-89ed-7d9910a41220",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "question": "Which kinds of content can you prioritize in an IRM policy? Select all that apply.",
+      "options": {
+        "A": "Specific SharePoint sites and Microsoft Teams",
+        "B": "Sensitive information types",
+        "C": "Sensitivity labels (and file types/extensions)",
+        "D": "The user's monitor brightness"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Content priorities can target specific SharePoint sites and Teams, sensitive information types, sensitivity labels, and file types. Screen brightness is unrelated."
+    }
+  },
+  {
+    "id": "fe69ebf4-c21b-4e54-b003-7fbcc034456e",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "scenario": "A policy should pay special attention to documents labeled 'Highly Confidential' and matching a 'Project X' sensitive information type.",
+      "question": "How do you configure this in the policy?",
+      "options": {
+        "A": "Prioritize that content (the label and SIT) so related activities score higher",
+        "B": "Delete the labeled documents",
+        "C": "Exclude the label from the policy",
+        "D": "Turn off the audit log"
+      },
+      "correct": "A",
+      "explanation": "You use content priorities to specify the sensitivity label and SIT; activities involving that prioritized content then receive higher risk scores. You can also choose to get alerts only for activity that includes priority content."
+    }
+  },
+  {
+    "id": "5856d55e-ed06-43b7-8e0f-cb1802d33a18",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "question": "What does the 'Get alerts only for activity that includes priority content' option do?",
+      "options": {
+        "A": "Restricts scoring/alerts to activities involving the prioritized content, reducing noise from non-priority activity",
+        "B": "Alerts on every activity in the tenant",
+        "C": "Disables all alerts",
+        "D": "Deletes priority content"
+      },
+      "correct": "A",
+      "explanation": "This option narrows the policy so only activities involving prioritized content generate alerts, cutting down noise. (Note: cumulative exfiltration activity is always scored, regardless of this setting.)"
+    }
+  },
+  {
+    "id": "9f80544b-74b3-4cbc-94a4-bb091ee7b321",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "question": "What is sequence detection in Insider Risk Management?",
+      "options": {
+        "A": "Detection of two or more potentially risky activities performed one after another that together suggest elevated risk",
+        "B": "Detection of a single isolated event only",
+        "C": "A way to encrypt files",
+        "D": "A retention setting"
+      },
+      "correct": "A",
+      "explanation": "A sequence is a chain of two or more related risky activities (in order), which can indicate higher risk than any single event. Sequence insights appear on the User activity tab of a case."
+    }
+  },
+  {
+    "id": "e985edaf-a42e-4c9e-bda0-04966664bf6a",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "question": "Which categories of activity does sequence detection organize risks into? Select all that apply.",
+      "options": {
+        "A": "Collection (e.g., downloading files)",
+        "B": "Exfiltration (e.g., emailing attachments externally)",
+        "C": "Obfuscation (e.g., renaming files) and Clean-up (e.g., deleting files)",
+        "D": "Encryption of the entire tenant"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Sequence detection groups activities into Collection, Exfiltration, Obfuscation, and Clean-up, mapping the steps of a potential data-theft sequence. Tenant-wide encryption is not a sequence category."
+    }
+  },
+  {
+    "id": "d9ef5816-f8a9-47a3-b863-9fbbfeb14145",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "scenario": "Security wants to detect when a user downloads many files from SharePoint and then, shortly after, emails them to an external address.",
+      "question": "Which detection capability catches this pattern?",
+      "options": {
+        "A": "Sequence detection (download from Microsoft 365, then exfiltrate)",
+        "B": "A single-event alert on login",
+        "C": "A retention policy",
+        "D": "A sensitivity label footer"
+      },
+      "correct": "A",
+      "explanation": "Sequence detection identifies ordered chains like 'download then exfiltrate', surfacing the connected risk that isolated events might miss. Retention and labels don't detect behavioral sequences."
+    }
+  },
+  {
+    "id": "4f8f1579-6f8b-46fa-8840-8727dbc4b22c",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "question": "What does cumulative exfiltration detection identify?",
+      "options": {
+        "A": "When a user's exfiltration activity over time exceeds the norm for your organization (and their peers), using ML over the past ~30 days",
+        "B": "A single file download",
+        "C": "The user's mailbox size",
+        "D": "Encryption status of files"
+      },
+      "correct": "A",
+      "explanation": "Cumulative exfiltration detection uses machine learning to flag users whose total exfiltration across multiple activity types exceeds organizational and peer-group norms over about 30 days — catching slow or spread-out leakage that single alerts miss."
+    }
+  },
+  {
+    "id": "4da30e12-4815-471c-a5a9-7eb02c66666a",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "question": "How does cumulative exfiltration detection interact with the 'only score priority content' setting?",
+      "options": {
+        "A": "Cumulative exfiltration activity is always scored, regardless of whether it involves prioritized content",
+        "B": "It is only scored when priority content is involved",
+        "C": "It is never scored",
+        "D": "It disables all other indicators"
+      },
+      "correct": "A",
+      "explanation": "The 'only score activities containing priority content' option doesn't apply to cumulative exfiltration — that activity always receives a risk score. (Priority content still raises the score.)"
+    }
+  },
+  {
+    "id": "5f7303b4-d813-4411-b719-01b1f478ad94",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "scenario": "A departing employee slowly downloads and shares small amounts of data across many days, staying under any single-event threshold.",
+      "question": "Which detection is most likely to catch this?",
+      "options": {
+        "A": "Cumulative exfiltration detection (activity exceeds the user's/organization's norms over time)",
+        "B": "A single high-threshold alert",
+        "C": "A retention policy",
+        "D": "Preservation Lock"
+      },
+      "correct": "A",
+      "explanation": "Low-and-slow exfiltration spread over days can evade single-event thresholds, but cumulative exfiltration detection compares total activity to norms over ~30 days and flags the aggregate — exactly this scenario."
+    }
+  },
+  {
+    "id": "34dc8dcf-c769-4ffb-b580-d0cf697f6afb",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-3"],
+    "content": {
+      "question": "Which threshold options can you choose for policy indicators? Select all that apply.",
+      "options": {
+        "A": "Use default (recommended) thresholds",
+        "B": "Specify custom thresholds per indicator",
+        "C": "Use anomalous thresholds ('activity above the user's usual for the day') for supported indicators",
+        "D": "Thresholds based on the user's salary"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "You can use default thresholds, custom thresholds per indicator, or (where supported) anomalous thresholds that adapt to each user's usual daily activity. Real-time analytics can also recommend thresholds. Salary isn't a threshold input."
+    }
+  },
+  {
+    "id": "0c79f6e7-5a39-4a06-8cd1-49ac4846ab06",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "question": "How can the scope of an IRM policy be defined? Select all that apply.",
+      "options": {
+        "A": "All users in the organization",
+        "B": "Specific users or groups",
+        "C": "Admin units (when configured for the tenant)",
+        "D": "Only external guest accounts"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "In the policy workflow you can scope to all users, specific users/groups, or admin units (if your tenant uses them and your role allows). Restricting to external guests only isn't a standard scoping choice."
+    }
+  },
+  {
+    "id": "bc53f964-d7a8-4995-a700-f324a9981a19",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "question": "What do risk score boosters do?",
+      "options": {
+        "A": "Increase risk scores for selected indicators in specific situations (e.g., activity above normal, or by priority/risky users)",
+        "B": "Encrypt the user's files",
+        "C": "Lower all risk scores to zero",
+        "D": "Delete alerts"
+      },
+      "correct": "A",
+      "explanation": "Risk score boosters raise the score for selected indicators under conditions such as unusually high activity, prior alerts, or priority-user status, helping surface higher-importance activity. They apply only to the indicators you've selected."
+    }
+  },
+  {
+    "id": "17237995-11b7-48e5-96ec-e3829f4bd707",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Create and manage Insider Risk Management policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-create-manage-insider-risk-policy", "path:irm", "primary-path:irm", "order:19", "level-2"],
+    "content": {
+      "question": "Which statement about managing an IRM policy is correct?",
+      "options": {
+        "A": "You can't change the policy's name after it's created, and the Review page shows suggestions/warnings before you submit",
+        "B": "You can rename the policy at any time",
+        "C": "Policies activate instantly with no review step",
+        "D": "A policy needs no template"
+      },
+      "correct": "A",
+      "explanation": "The policy name is fixed once created, and the final Review page surfaces any warnings (e.g., missing prerequisites) before you submit to create and activate the policy. Every policy requires a template."
+    }
   }
 ]

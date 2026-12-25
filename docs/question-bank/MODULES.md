@@ -58,9 +58,9 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 
 | ✓ | order | Module (`topic`) | module slug | target | done |
 |---|---|---|---|---|---|
-| [ ] | 17 | Understand Microsoft Purview Insider Risk Management | `purview-explore-insider-risk-management` | 20 | 0 |
-| [ ] | 18 | Prepare for Microsoft Purview Insider Risk Management | `purview-prepare-insider-risk-management` | 20 | 0 |
-| [ ] | 19 | Create and manage Insider Risk Management policies | `purview-create-manage-insider-risk-policy` | 20 | 0 |
+| [x] | 17 | Understand Microsoft Purview Insider Risk Management | `purview-explore-insider-risk-management` | 20 | 20 |
+| [x] | 18 | Prepare for Microsoft Purview Insider Risk Management | `purview-prepare-insider-risk-management` | 20 | 20 |
+| [x] | 19 | Create and manage Insider Risk Management policies | `purview-create-manage-insider-risk-policy` | 20 | 20 |
 | [ ] | 20 | Investigate insider risk alerts and related activity | `purview-insider-risk-investigate-alerts` | 20 | 0 |
 | [ ] | 21 | Implement Adaptive Protection in Microsoft Purview | `m365-compliance-irm-adaptive-protection` | 20 | 0 |
 
@@ -75,7 +75,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 
 ---
 
-**Totals:** 25 modules · target ~500 items · **320 authored** (modules 1-16). ✅ Information Protection path (`ip`) complete. ✅ DLP path (`dlp`) complete. ✅ Retention path (`retention`) complete. → Skill areas 1 & 2 done (information-protection + dlp-retention). Remaining: Insider Risk (5) + AI (4).
+**Totals:** 25 modules · target ~500 items · **380 authored** (modules 1-19). ✅ Information Protection (`ip`), ✅ DLP (`dlp`), ✅ Retention (`retention`) complete. Insider Risk (`irm`): 3 of 5 modules. Remaining: Insider Risk (2) + AI (4). All three domains now populated.
 
 Module titles and slugs are taken from the SC-401-tagged learning paths on
 Microsoft Learn. Verify each module's units with the Learn MCP before authoring
