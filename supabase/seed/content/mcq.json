@@ -7731,5 +7731,409 @@
       "correct": "A",
       "explanation": "The policy name is fixed once created, and the final Review page surfaces any warnings (e.g., missing prerequisites) before you submit to create and activate the policy. Every policy requires a template."
     }
+  },
+  {
+    "id": "cde4b0e8-975c-4aea-aac7-cbea9d07a45f",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-1"],
+    "content": {
+      "question": "What status does a newly generated insider risk alert have?",
+      "options": {
+        "A": "Needs review",
+        "B": "Resolved",
+        "C": "Dismissed",
+        "D": "Encrypted"
+      },
+      "correct": "A",
+      "explanation": "New alerts that require investigation are assigned a 'Needs review' status until a reviewer triages them. Confirmed, Dismissed, and Resolved are later statuses."
+    }
+  },
+  {
+    "id": "e6ceedf6-6a7c-4805-87c6-5dc8569cb10b",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "Which are valid insider risk alert status values? Select all that apply.",
+      "options": {
+        "A": "Needs review",
+        "B": "Confirmed (confirmed and assigned to a case)",
+        "C": "Dismissed (as benign) and Resolved (part of a closed case)",
+        "D": "Encrypted"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Alert statuses are Needs review, Confirmed, Dismissed, and Resolved. 'Encrypted' is not an alert status."
+    }
+  },
+  {
+    "id": "abdda2a7-83f1-4265-849b-915be3832ded",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "How is an insider risk alert's severity level determined?",
+      "options": {
+        "A": "The system calculates it from the risk score (activity type, frequency, history, boosters); it can't be customized",
+        "B": "The reviewer types in any number they want",
+        "C": "It is always High",
+        "D": "It is based on the user's job title only"
+      },
+      "correct": "A",
+      "explanation": "Alert risk severity (High/Medium/Low) is programmatically assigned from the computed risk score and can't be customized. It reflects the type, frequency, and history of risk activity plus any boosters."
+    }
+  },
+  {
+    "id": "41887174-e602-437e-8f1a-e716a941e194",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "What can happen to an alert's severity if it isn't triaged and risk activity keeps accruing?",
+      "options": {
+        "A": "The severity level can increase over time",
+        "B": "The alert is automatically deleted",
+        "C": "The severity is locked forever",
+        "D": "The user is automatically fired"
+      },
+      "correct": "A",
+      "explanation": "If you don't triage an alert and more risk activity accumulates, the risk score rises and the alert's severity level can increase — a reason to prioritize untriaged alerts."
+    }
+  },
+  {
+    "id": "4b148804-722a-4a58-abcf-2466492fae58",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "Which actions can you take when triaging an insider risk alert? Select all that apply.",
+      "options": {
+        "A": "Confirm the alert and create a new case",
+        "B": "Confirm the alert and add it to an existing case",
+        "C": "Dismiss the alert (as benign)",
+        "D": "Permanently delete the user's account"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Triage lets you confirm the alert into a new or existing case, or dismiss it as benign (optionally classifying it as True/False/Benign positive). Deleting an account is not an alert triage action."
+    }
+  },
+  {
+    "id": "ac91b889-6b2e-441b-90cb-310a3d4e47bf",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "scenario": "After reviewing an alert, an analyst determines the activity was expected and poses no real risk.",
+      "question": "What should they do?",
+      "options": {
+        "A": "Dismiss the alert as benign, optionally recording a reason/notes",
+        "B": "Create a case and escalate to legal",
+        "C": "Increase the alert's severity manually",
+        "D": "Delete the policy"
+      },
+      "correct": "A",
+      "explanation": "A benign alert is dismissed during triage, and you can record a dismissal reason and notes (visible in the user's alert history) for future context. Escalation is for genuine risk, and severity can't be set manually."
+    }
+  },
+  {
+    "id": "052d67b2-882d-4864-bda9-348f57d21375",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "How can you record the outcome of your review of an alert?",
+      "options": {
+        "A": "Classify it as True Positive, False Positive, or Benign Positive",
+        "B": "Rename the user",
+        "C": "Change the tenant region",
+        "D": "Delete the audit log"
+      },
+      "correct": "A",
+      "explanation": "You can classify an alert as True Positive, False Positive, or Benign Positive to capture the result of your investigation, which helps reporting and future tuning."
+    }
+  },
+  {
+    "id": "e64e7625-e111-472d-a4af-d9213ac9bb8d",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "scenario": "An analyst has a large backlog of low-value alerts that are all clearly benign and wants to clear them efficiently.",
+      "question": "What can they do?",
+      "options": {
+        "A": "Select multiple 'Needs review' alerts and dismiss them in bulk (up to 400 at a time)",
+        "B": "Delete the alerts dashboard",
+        "C": "Dismiss them one at a time only — there is no bulk option",
+        "D": "Turn off all policies"
+      },
+      "correct": "A",
+      "explanation": "The 'Dismiss alerts' command lets you select and dismiss up to 400 'Needs review' alerts at once, saving triage time. (You must be in an IRM, Analysts, or Investigators role group.)"
+    }
+  },
+  {
+    "id": "7dc85410-eae5-4b10-a3c2-8329dd2ced00",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-3"],
+    "content": {
+      "question": "Which are examples of 'risk factors' shown on an insider risk alert? Select all that apply.",
+      "options": {
+        "A": "Cumulative exfiltration activities",
+        "B": "Activities include priority content",
+        "C": "Sequence activities, or member of a priority user group",
+        "D": "The user's shoe size"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Risk factors include cumulative exfiltration activities, activities involving priority content, sequence activities, activities involving unallowed domains, membership in a priority user group, and potential high-impact user. Shoe size is irrelevant."
+    }
+  },
+  {
+    "id": "618adf48-9021-4038-9ec6-6558f00a4258",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "When should you create a case from an alert?",
+      "options": {
+        "A": "When the alert requires deeper review and investigation of the activity details and circumstances",
+        "B": "Only when the alert is benign",
+        "C": "Never — cases aren't used in IRM",
+        "D": "Only to delete the alert"
+      },
+      "correct": "A",
+      "explanation": "Confirming an alert into a case is for genuine risk that needs deeper investigation; the case synthesizes alerts, user activity, and content for the (single) user so reviewers can investigate and act."
+    }
+  },
+  {
+    "id": "eae983ac-c76b-4bba-a882-1d72c5632431",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "What does the User activity tab (chart) provide during investigation?",
+      "options": {
+        "A": "An interactive timeline/bubble chart plotting a user's risky activities over time by risk level, with the sequence of risk events and current risk score",
+        "B": "The user's calendar availability",
+        "C": "The tenant's billing history",
+        "D": "A list of installed printers"
+      },
+      "correct": "A",
+      "explanation": "The User activity tab visualizes all of a user's potentially risky activities over time by risk level (default last 3 months, filterable to 6M/3M/1M), including sequences and the current risk score — one of IRM's most powerful investigation tools."
+    }
+  },
+  {
+    "id": "67afabad-7434-4c6b-8c2c-26c4a677b4d3",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "scenario": "An investigator wants to see the full chronology and sequence of a flagged user's risky activities to judge the overall scope of a case.",
+      "question": "Which tool should they use?",
+      "options": {
+        "A": "The User activity tab (bubble chart) in the case",
+        "B": "The device BIOS",
+        "C": "A retention policy",
+        "D": "A sensitivity label"
+      },
+      "correct": "A",
+      "explanation": "The User activity chart plots the user's activities over time and risk level, surfacing sequences and letting investigators drill into details to understand the scope of the case."
+    }
+  },
+  {
+    "id": "08295600-e025-4dfc-b035-53f6739f993d",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "What does Content explorer show within an insider risk case?",
+      "options": {
+        "A": "The data files and email messages associated with the alert activities, filterable by source, file type, tags, and more",
+        "B": "The user's social media feed",
+        "C": "The device's installed apps",
+        "D": "The tenant's DNS records"
+      },
+      "correct": "A",
+      "explanation": "Content explorer automatically captures the files and emails tied to the alert activities so reviewers can examine the actual content involved, filtering by data source, file type, tags, and other attributes."
+    }
+  },
+  {
+    "id": "ffedb7b2-9f6b-4896-ada6-29984ce486d6",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-3"],
+    "content": {
+      "question": "Which tools are available when investigating an insider risk case? Select all that apply.",
+      "options": {
+        "A": "User activity (interactive chart)",
+        "B": "Content explorer (files and emails tied to activities)",
+        "C": "Activity explorer and Case notes",
+        "D": "The device BIOS setup utility"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "A case investigation uses the User activity chart, Content explorer, Activity explorer, and Case notes (plus forensic evidence where enabled). The BIOS is unrelated."
+    }
+  },
+  {
+    "id": "869d391e-2031-49ed-be89-a20cd5595760",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-3"],
+    "content": {
+      "question": "What does the Forensic evidence tab provide?",
+      "options": {
+        "A": "Visual captures (e.g., screen recordings/screenshots) associated with risk activities, from forensic evidence detection",
+        "B": "The user's password",
+        "C": "A list of retention labels",
+        "D": "The tenant's encryption keys"
+      },
+      "correct": "A",
+      "explanation": "Forensic evidence lets investigators review visual captures tied to risk activities (captured by the forensic evidence detection capability, which must be configured and is opt-in). It doesn't expose passwords, labels, or keys."
+    }
+  },
+  {
+    "id": "c240f661-264d-4eb2-ae97-74b57819be9b",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-3"],
+    "content": {
+      "scenario": "An investigator wants to examine a specific user's activities over a defined period without formally adding them to an IRM policy.",
+      "question": "Which capability supports this?",
+      "options": {
+        "A": "User activity reports — investigate a user's activities for a time period without assigning them to a policy",
+        "B": "Creating a DLP policy",
+        "C": "Applying a retention label",
+        "D": "Running a disposition review"
+      },
+      "correct": "A",
+      "explanation": "User activity reports let investigators review a chosen user's activities for a defined period without temporarily or explicitly assigning them to a policy; they can then dismiss activities, share the report, or assign the user to a policy. (Reports can take up to ~10 hours to generate.)"
+    }
+  },
+  {
+    "id": "05777b70-e012-43b8-a383-02f560ef3cbd",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "How does the content preview feature help during triage?",
+      "options": {
+        "A": "It lets reviewers view relevant SharePoint/Exchange/OneDrive files to confirm sensitive data and identify false positives",
+        "B": "It deletes the files",
+        "C": "It encrypts the alert",
+        "D": "It emails the files externally"
+      },
+      "correct": "A",
+      "explanation": "When content preview is available, reviewers can inspect the actual files involved in an alert (from SharePoint, Exchange, OneDrive) to verify whether sensitive data is present and decide if the alert is a false positive or warrants escalation."
+    }
+  },
+  {
+    "id": "4a275d72-1f04-4a3b-876e-da3e6724a12f",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-3"],
+    "content": {
+      "question": "After investigating a case, which actions can a reviewer take? Select all that apply.",
+      "options": {
+        "A": "Resolve the case",
+        "B": "Send the user a notice (from customizable notice templates)",
+        "C": "Escalate for a data/user investigation (e.g., eDiscovery) or share with stakeholders",
+        "D": "Format the user's hard drive"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Case actions include resolving the case, sending a reminder notice (notice templates), and escalating to an eDiscovery investigation or sharing with other stakeholders/ServiceNow. Formatting a disk is not an IRM action."
+    }
+  },
+  {
+    "id": "bca5c72b-6ec4-40cf-be9d-e5a4465bcf37",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "Which role groups allow a user to dismiss insider risk alerts?",
+      "options": {
+        "A": "Insider Risk Management, Insider Risk Management Analysts, or Insider Risk Management Investigators",
+        "B": "Any user in the organization",
+        "C": "Billing Administrator only",
+        "D": "External guests"
+      },
+      "correct": "A",
+      "explanation": "To dismiss alerts you must be a member of the Insider Risk Management, Insider Risk Management Analysts, or Insider Risk Management Investigators role group — consistent with IRM's least-privilege model."
+    }
+  },
+  {
+    "id": "1e83fe39-dd94-4421-b38e-9284bb4a28cd",
+    "type": "mcq",
+    "domain": "risk-management",
+    "topic": "Investigate insider risk alerts and related activity",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-insider-risk-investigate-alerts", "path:irm", "primary-path:irm", "order:20", "level-2"],
+    "content": {
+      "question": "What is the purpose of the Insider Risk Management audit log?",
+      "options": {
+        "A": "To record the actions taken by users in IRM role groups, enabling independent review of investigator activity",
+        "B": "To store users' passwords",
+        "C": "To encrypt all alerts",
+        "D": "To delete resolved cases"
+      },
+      "correct": "A",
+      "explanation": "The IRM audit log captures actions taken on IRM features by role-group members, so an independent reviewer can verify how investigators and analysts handled alerts and cases — important for accountability given the sensitivity of the data."
+    }
   }
 ]

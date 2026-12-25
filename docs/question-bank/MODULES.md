@@ -61,7 +61,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 | [x] | 17 | Understand Microsoft Purview Insider Risk Management | `purview-explore-insider-risk-management` | 20 | 20 |
 | [x] | 18 | Prepare for Microsoft Purview Insider Risk Management | `purview-prepare-insider-risk-management` | 20 | 20 |
 | [x] | 19 | Create and manage Insider Risk Management policies | `purview-create-manage-insider-risk-policy` | 20 | 20 |
-| [ ] | 20 | Investigate insider risk alerts and related activity | `purview-insider-risk-investigate-alerts` | 20 | 0 |
+| [x] | 20 | Investigate insider risk alerts and related activity | `purview-insider-risk-investigate-alerts` | 20 | 20 |
 | [ ] | 21 | Implement Adaptive Protection in Microsoft Purview | `m365-compliance-irm-adaptive-protection` | 20 | 0 |
 
 ## Path: Secure AI interactions and environments with Microsoft Purview  (`ai`) → `risk-management`
@@ -75,7 +75,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 
 ---
 
-**Totals:** 25 modules · target ~500 items · **380 authored** (modules 1-19). ✅ Information Protection (`ip`), ✅ DLP (`dlp`), ✅ Retention (`retention`) complete. Insider Risk (`irm`): 3 of 5 modules. Remaining: Insider Risk (2) + AI (4). All three domains now populated.
+**Totals:** 25 modules · target ~500 items · **400 authored** (modules 1-20). ✅ Information Protection (`ip`), ✅ DLP (`dlp`), ✅ Retention (`retention`) complete. Insider Risk (`irm`): 4 of 5 modules. Remaining: Insider Risk (1) + AI (4). All three domains now populated.
 
 Module titles and slugs are taken from the SC-401-tagged learning paths on
 Microsoft Learn. Verify each module's units with the Learn MCP before authoring
