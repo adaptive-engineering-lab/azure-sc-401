@@ -1643,5 +1643,1231 @@
       "correct": "A",
       "explanation": "Microsoft 365 classifies existing SharePoint and OneDrive content via the search crawler, so a new custom SIT only matches existing items after they are recrawled/reindexed (on schedule or manually requested). Custom SITs do apply to these workloads, and no conversion or deletion is involved."
     }
+  },
+  {
+    "id": "8209fdb6-dcce-4f94-979a-b05fc95b159d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-1"],
+    "content": {
+      "question": "What can a sensitivity label apply to the content it is assigned to?",
+      "options": {
+        "A": "Encryption and content markings (such as headers, footers, and watermarks)",
+        "B": "A new file extension only",
+        "C": "A permanent deletion schedule",
+        "D": "A change to the document's author"
+      },
+      "correct": "A",
+      "explanation": "A sensitivity label can enforce encryption and add visual content markings — headers, footers, and watermarks — among other protections. It does not change file extensions, delete content, or rewrite authorship."
+    }
+  },
+  {
+    "id": "3f09e311-f4fc-478c-a601-6f8723f5c1a5",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "question": "How many sensitivity labels can be applied to a single item such as a document or email?",
+      "options": {
+        "A": "Exactly one label at a time",
+        "B": "Any number of labels simultaneously",
+        "C": "Exactly two — one for content and one for the container",
+        "D": "None; labels only apply to containers"
+      },
+      "correct": "A",
+      "explanation": "You can apply just one sensitivity label to an item at a time. The label itself is reusable across many policies, but an individual document, email, or container carries a single label."
+    }
+  },
+  {
+    "id": "35ecaf00-c26a-4c35-8e9e-c37310dbb6a1",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "question": "Which scopes can you select when configuring a sensitivity label? Select all that apply.",
+      "options": {
+        "A": "Files & other data assets",
+        "B": "Emails",
+        "C": "Meetings",
+        "D": "Groups & sites (containers such as Teams and SharePoint)"
+      },
+      "correct": ["A", "B", "C", "D"],
+      "explanation": "A label's scope determines where it can be configured and seen: Files & other data assets, Emails, Meetings, and Groups & sites. If a scope isn't selected, you can't configure its settings and the label won't appear in those apps."
+    }
+  },
+  {
+    "id": "768bb126-cd6e-4f92-9a76-df4ac74d39b0",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "scenario": "An administrator wants a label to be available for Teams meetings and calendar items.",
+      "question": "What scope dependency must they satisfy?",
+      "options": {
+        "A": "Meetings can't be selected unless Files & other data assets and Emails are also selected",
+        "B": "Meetings requires the Groups & sites scope only",
+        "C": "Meetings has no dependencies and can be selected alone",
+        "D": "Meetings requires disabling the Emails scope"
+      },
+      "correct": "A",
+      "explanation": "The Meetings scope depends on both Files & other data assets and Emails being selected, because meeting protection builds on item and email labeling. It is not standalone and does not require disabling Emails."
+    }
+  },
+  {
+    "id": "4062b3c5-0fb6-4dbb-b66e-49c355ccede7",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-3"],
+    "content": {
+      "scenario": "On the Labels page, an admin is ordering labels named Public, General, Confidential, and Highly Confidential.",
+      "question": "How should the list be ordered, and why does order matter?",
+      "options": {
+        "A": "Least restrictive at the top, most restrictive at the bottom — the order sets label priority",
+        "B": "Most restrictive at the top, because the first label always wins",
+        "C": "Alphabetically, because order has no effect",
+        "D": "Newest label first, regardless of sensitivity"
+      },
+      "correct": "A",
+      "explanation": "Label order sets priority: put the least restrictive label (Public) at the top and the most restrictive (Highly Confidential) at the bottom. This priority defines what counts as a 'lower' sensitivity for the justification-on-downgrade setting."
+    }
+  },
+  {
+    "id": "102631d8-9bd2-4843-b00c-034a5b044369",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-1"],
+    "content": {
+      "question": "After creating and configuring sensitivity labels, how do you make them available to users?",
+      "options": {
+        "A": "Publish them with a label policy assigned to the chosen users and groups",
+        "B": "They appear automatically for everyone as soon as they're created",
+        "C": "Email each label definition to users",
+        "D": "Convert them into retention labels"
+      },
+      "correct": "A",
+      "explanation": "Creating a label only defines it; you must publish it via a label policy to specific users and groups for it to appear in their apps and for the policy settings to apply. Labels aren't visible until published."
+    }
+  },
+  {
+    "id": "539d4ef5-571d-472f-8681-4c812770407d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "scenario": "Users report that the sensitivity labels an admin configured yesterday don't appear in their Office apps.",
+      "question": "What is the most likely cause?",
+      "options": {
+        "A": "The labels haven't been published to those users through a label policy",
+        "B": "The labels were deleted",
+        "C": "Office apps never support sensitivity labels",
+        "D": "The users need to reinstall Windows"
+      },
+      "correct": "A",
+      "explanation": "Labels become visible only when a label policy that includes them is published to the user. The usual cause of 'labels not showing' is a missing or mis-scoped label policy, not deletion, app incompatibility, or an OS issue."
+    }
+  },
+  {
+    "id": "d5d39afd-ee5d-47f3-a3da-db6e96443c48",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "scenario": "An admin wants to pilot labels with a small group first, then later roll them out to everyone.",
+      "question": "How does label reusability support this?",
+      "options": {
+        "A": "A single label is defined once and can be included in several label policies, so you can publish to a pilot group, then to all users",
+        "B": "Each policy needs its own separate copy of the label",
+        "C": "A label can only ever be in one policy",
+        "D": "Piloting requires deleting and recreating the labels"
+      },
+      "correct": "A",
+      "explanation": "Labels are reusable: define a label once, then include it in multiple policies. You can assign one policy to a pilot group and later create another policy for all users with the same labels — no duplication or recreation needed."
+    }
+  },
+  {
+    "id": "7b8fb4a5-2c9f-4b92-9203-90256e66c34a",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "question": "Which visual content markings can a sensitivity label apply? Select all that apply.",
+      "options": {
+        "A": "A header",
+        "B": "A footer",
+        "C": "A watermark",
+        "D": "A change to the file's creation date"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Content marking adds a header, footer, and/or watermark to labeled content — for example, a 'Classified as Confidential' footer. Altering the file's creation date is not a content marking."
+    }
+  },
+  {
+    "id": "1807a06c-0abd-4a86-ac6c-fec8d48b0408",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "question": "What does the label policy setting 'Require a justification for changing a label' do?",
+      "options": {
+        "A": "Prompts users to give a reason when they remove a label or lower its sensitivity, for files, emails, and meetings",
+        "B": "Blocks all label changes entirely",
+        "C": "Requires justification only when raising sensitivity",
+        "D": "Applies to groups and sites but not to files"
+      },
+      "correct": "A",
+      "explanation": "This setting prompts for a justification when a user removes a label or replaces it with a lower-priority one, for files, emails, and meetings (not groups/sites). Admins can read the justification in Activity explorer. It targets downgrades, not increases, and does not fully block changes."
+    }
+  },
+  {
+    "id": "c8a321e6-4df9-43f4-93c0-74888232c588",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "scenario": "Justification-on-downgrade is enabled. A compliance officer wants to review who downgraded labels and the reasons they gave.",
+      "question": "Where can they read those justification reasons?",
+      "options": {
+        "A": "Activity explorer",
+        "B": "The label creation wizard",
+        "C": "The Microsoft Entra sign-in logs",
+        "D": "The recycle bin"
+      },
+      "correct": "A",
+      "explanation": "Administrators read the label change along with the user's justification reason in Activity explorer, which records label activities over time. The label wizard, sign-in logs, and recycle bin do not hold this information."
+    }
+  },
+  {
+    "id": "848a96f4-ade5-4e6c-a076-84918ec5c69a",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "question": "What does 'mandatory labeling' (require users to apply a label) enforce?",
+      "options": {
+        "A": "A label must be applied before users can save files, send emails or meeting invites, or create new groups or sites",
+        "B": "Every file is automatically encrypted",
+        "C": "Users can never change a label once applied",
+        "D": "Labels are hidden from users"
+      },
+      "correct": "A",
+      "explanation": "Mandatory labeling requires a label to be assigned before the user can save a document, send an email or meeting invite, or create a group or site. The label can be applied manually, automatically, or by default. It isn't the same as forced encryption or locking labels."
+    }
+  },
+  {
+    "id": "efe2c513-df97-426b-a313-39a6b2f3deaf",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-3"],
+    "content": {
+      "question": "Which settings are configured on a label POLICY (rather than on the label itself)? Select all that apply.",
+      "options": {
+        "A": "A default label for documents or emails",
+        "B": "Requiring a justification for lowering a label's sensitivity",
+        "C": "Requiring users to apply a label (mandatory labeling)",
+        "D": "The encryption permissions the label enforces"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Default label, justification-on-downgrade, and mandatory labeling are label POLICY settings — they govern how published labels behave for assigned users. Encryption permissions are configured on the LABEL itself, as part of what the label does."
+    }
+  },
+  {
+    "id": "59790c5c-e347-431d-b5f2-137fc65f1043",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-3"],
+    "content": {
+      "scenario": "An admin is considering setting a default label that applies encryption to all new documents.",
+      "question": "What caution applies to choosing an encrypting label as the default?",
+      "options": {
+        "A": "It can hinder sharing with external users who can't open encrypted content or can't be authorized, and may cause inaccurate labeling",
+        "B": "Default labels are not allowed to include any protection",
+        "C": "A default label can only be a sublabel",
+        "D": "Encryption defaults guarantee perfect classification accuracy"
+      },
+      "correct": "A",
+      "explanation": "Microsoft cautions against defaulting to an encrypting label: external recipients may lack supporting apps or an authorizable account, and a blanket default without training can mislabel content. Default labels can include protection, but doing so for encryption needs care."
+    }
+  },
+  {
+    "id": "9698e4db-d03c-4f89-8895-f761a6b24cf8",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "question": "What is true about a parent label (a label that has sublabels)?",
+      "options": {
+        "A": "A parent label can't be applied to content; only its sublabels can be applied",
+        "B": "A parent label is applied first, then every sublabel is also applied",
+        "C": "A parent label encrypts content automatically",
+        "D": "Parent labels can only be used in Outlook"
+      },
+      "correct": "A",
+      "explanation": "Parent labels exist to group sublabels and can't be applied to content themselves — users (and auto-labeling) must select a sublabel. Selecting a parent label for auto-labeling results in nothing being labeled."
+    }
+  },
+  {
+    "id": "2e557273-11e1-48bf-9dc6-8f2ba03b5e0d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-3"],
+    "content": {
+      "scenario": "An auto-labeling policy runs successfully but labels no files, and no error appears in the portal.",
+      "question": "Which configuration mistake commonly causes this?",
+      "options": {
+        "A": "The policy was set to apply a parent label, which can't be applied to content",
+        "B": "The policy applied too many labels at once",
+        "C": "The label had a footer configured",
+        "D": "The label's priority was set too high"
+      },
+      "correct": "A",
+      "explanation": "A classic silent failure: selecting a parent label for auto-labeling. Parent labels can't be applied to content, so the policy runs but labels nothing. Choose a sublabel (or a standalone label) instead. Footers and priority don't cause this."
+    }
+  },
+  {
+    "id": "3a1ca79e-6a85-41e6-bc02-4de4b9fce05e",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "scenario": "Before applying sensitivity labels (including labels with encryption) to Office files stored in SharePoint and OneDrive, the admin wants to be sure the platform supports it.",
+      "question": "What must be done first?",
+      "options": {
+        "A": "Enable sensitivity labels for Office files in SharePoint and OneDrive",
+        "B": "Disable SharePoint search",
+        "C": "Delete all existing files in the libraries",
+        "D": "Convert the sites to public"
+      },
+      "correct": "A",
+      "explanation": "Sensitivity labels for Office files in SharePoint and OneDrive must be enabled before labels (especially encrypting ones) can be applied to and processed for files in those locations. The other actions are unnecessary or harmful."
+    }
+  },
+  {
+    "id": "fb0fdcb3-4244-4ba0-bc9e-d56cd9936123",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-3"],
+    "content": {
+      "question": "Which prerequisites should be confirmed before an auto-labeling policy can label content? Select all that apply.",
+      "options": {
+        "A": "Auditing is turned on for Microsoft 365 (required for simulation)",
+        "B": "Sensitivity labels are enabled for Office files in SharePoint and OneDrive",
+        "C": "The label's scope matches the target content (Files for files, Emails for emails) and the label is not a parent label",
+        "D": "All sensitivity labels in the tenant have been deleted"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Auto-labeling needs auditing on (for simulation), labels enabled for SharePoint/OneDrive files, and a correctly scoped, non-parent label. Deleting your labels would leave nothing to apply — the opposite of a prerequisite."
+    }
+  },
+  {
+    "id": "af2efb08-1095-4ffb-bb05-339761f0ea54",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-2"],
+    "content": {
+      "question": "What is the difference between removing a label from a policy and deleting a label?",
+      "options": {
+        "A": "Removing it from a policy just stops publishing it to those users; deleting the label removes the label definition itself",
+        "B": "They are identical operations",
+        "C": "Deleting a label only hides it temporarily",
+        "D": "Removing a label from a policy permanently erases all labeled content"
+      },
+      "correct": "A",
+      "explanation": "Taking a label out of a label policy stops it being offered to that policy's users, but the label still exists and can be published elsewhere. Deleting the label removes its definition entirely. Neither erases the content that was labeled."
+    }
+  },
+  {
+    "id": "a808d1c2-c0cf-4c25-ba89-b5c94a0d236d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and configure sensitivity labels with Microsoft Purview",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-protect-information", "path:ip", "primary-path:ip", "order:5", "level-1"],
+    "content": {
+      "question": "What are the main steps to deploy sensitivity labels? Select all that apply.",
+      "options": {
+        "A": "Create and name the labels according to your classification taxonomy",
+        "B": "Define what each label can do (content marking, encryption, etc.)",
+        "C": "Publish the labels using a label policy to the chosen users and groups",
+        "D": "Delete all built-in sensitive information types first"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Deploying labels means creating/naming them to your taxonomy, configuring what each label does, and publishing them via a label policy. Deleting built-in SITs is unrelated and would harm detection."
+    }
+  },
+  {
+    "id": "76d17429-20f1-4228-9ea8-6f4191bb2d47",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "What are the two methods for automatically applying sensitivity labels to Microsoft 365 content?",
+      "options": {
+        "A": "Client-side labeling (in Office apps as users work) and service-side labeling (via an auto-labeling policy)",
+        "B": "Manual labeling and deletion",
+        "C": "Encryption-only and watermark-only",
+        "D": "Retention labeling and disposition review"
+      },
+      "correct": "A",
+      "explanation": "Automatic labeling happens either client-side — in Word, Excel, PowerPoint, and Outlook as users create or edit — or service-side, via an auto-labeling policy for content at rest in SharePoint/OneDrive and in transit through Exchange. The other options aren't auto-labeling methods."
+    }
+  },
+  {
+    "id": "e3dbde23-6722-4a79-8669-b2261573250f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "What is a characteristic of client-side auto-labeling?",
+      "options": {
+        "A": "It can recommend or automatically apply a label in Office apps, and the user can accept or reject it",
+        "B": "It never involves the user and runs only in Exchange",
+        "C": "It applies labels only to SharePoint files at rest",
+        "D": "It requires an auto-labeling policy and no Office app support"
+      },
+      "correct": "A",
+      "explanation": "Client-side labeling runs in Word, Excel, PowerPoint, and Outlook and can either recommend a label (user accepts/rejects) or apply it automatically, with the user able to override — helping ensure correct labeling. Running without user interaction at rest/in transit describes service-side labeling."
+    }
+  },
+  {
+    "id": "bc4039bb-2ef8-405c-834e-083754e7d39f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "Where does service-side auto-labeling (an auto-labeling policy) apply labels?",
+      "options": {
+        "A": "To content at rest in SharePoint and OneDrive and in transit through Exchange, with no user interaction",
+        "B": "Only inside the Word desktop app",
+        "C": "Only to content a user is actively editing",
+        "D": "Only to printed documents"
+      },
+      "correct": "A",
+      "explanation": "Service-side labeling applies to documents at rest in SharePoint and OneDrive and to email in transit through Exchange, without user involvement — ideal for organization-wide enforcement. It is the counterpart to client-side labeling, which happens as users edit."
+    }
+  },
+  {
+    "id": "ac68d2f5-c7a7-47b7-8f38-b7eb8d7926f1",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "Which are valid ways a sensitivity label can be assigned to a document or email? Select all that apply.",
+      "options": {
+        "A": "Manually by the user",
+        "B": "Automatically, based on conditions you configure",
+        "C": "By default, through a label policy",
+        "D": "Based on the file's size in kilobytes"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Labels can be applied manually, automatically (by matching conditions), or by default via a label policy — and mandatory labeling can force one of these before saving/sending. File size is not a labeling method."
+    }
+  },
+  {
+    "id": "18fd529c-2370-48e2-bb5e-d5577bf98143",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "scenario": "Contoso needs to label millions of existing documents already stored across SharePoint and OneDrive, consistently and without asking users to do anything.",
+      "question": "Which approach fits best?",
+      "options": {
+        "A": "A service-side auto-labeling policy",
+        "B": "Client-side labeling in Word",
+        "C": "Asking each user to label their own files",
+        "D": "A retention policy"
+      },
+      "correct": "A",
+      "explanation": "Service-side auto-labeling policies apply labels to data at rest in SharePoint and OneDrive at scale with no user interaction — exactly this scenario. Client-side labeling depends on users editing files, and a retention policy governs lifecycle, not classification."
+    }
+  },
+  {
+    "id": "89e7d0ba-c759-4304-91ea-da78d52d8941",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "scenario": "Contoso wants Word to suggest a 'Confidential' label to authors the moment a document contains 10 or more credit-card numbers, while letting the author decide.",
+      "question": "Which labeling method provides this?",
+      "options": {
+        "A": "Client-side auto-labeling configured to recommend the label",
+        "B": "A service-side auto-labeling policy only",
+        "C": "A container label on the SharePoint site",
+        "D": "Mandatory labeling with no conditions"
+      },
+      "correct": "A",
+      "explanation": "Client-side auto-labeling can recommend a label in Office apps based on conditions, prompting the author who can accept or reject it — matching the requirement. Service-side labeling acts without user interaction, and a container label protects the site, not the document content."
+    }
+  },
+  {
+    "id": "e2a1eb69-4141-4d65-8e2f-c303e01dbf55",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "What does applying a sensitivity label to a container (a Team, Microsoft 365 group, or SharePoint site) do?",
+      "options": {
+        "A": "It applies protection settings to the container itself (privacy, external access, etc.), not to the individual items inside it",
+        "B": "It encrypts every file inside the container",
+        "C": "It applies a label to each document in the site",
+        "D": "It deletes the container after 30 days"
+      },
+      "correct": "A",
+      "explanation": "A container label governs the workspace — privacy, external user access, external sharing, device access — but does not label or encrypt the items stored within it. Labeling items is a separate, item-level action."
+    }
+  },
+  {
+    "id": "1dd6c6ac-d56b-4d68-9485-a52a9413fc93",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-3"],
+    "content": {
+      "question": "Which settings can a container (Groups & sites) sensitivity label control? Select all that apply.",
+      "options": {
+        "A": "Privacy (public or private)",
+        "B": "External user access to the group or team",
+        "C": "External sharing from the SharePoint site and access from unmanaged devices",
+        "D": "A watermark stamped on every document in the site"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Container labels control privacy, external user access, external sharing, and unmanaged-device access (the latter via Microsoft Entra Conditional Access). They do not stamp watermarks on items — content marking is an item-level label setting, and container labels don't label the items."
+    }
+  },
+  {
+    "id": "d701e74d-96aa-457f-92e6-57d0dd623941",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-3"],
+    "content": {
+      "scenario": "Security wants to block access to a sensitive SharePoint site from unmanaged (non-compliant) devices by applying a container sensitivity label.",
+      "question": "Which dependency must be configured for the unmanaged-device setting to work?",
+      "options": {
+        "A": "Microsoft Entra Conditional Access",
+        "B": "A document fingerprint",
+        "C": "An EDM schema",
+        "D": "A keyword dictionary"
+      },
+      "correct": "A",
+      "explanation": "The container label's unmanaged-device (and authentication context) settings work in conjunction with Microsoft Entra Conditional Access, which must be configured for them to take effect. Fingerprints, EDM, and keyword dictionaries are content-detection tools, unrelated to device access."
+    }
+  },
+  {
+    "id": "d77100f5-1360-45dc-bfef-0f1729ce29ee",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "scenario": "A user selects a sensitivity label from the Sensitivity dropdown when creating a new team in Microsoft Teams.",
+      "question": "What happens to the connected resources?",
+      "options": {
+        "A": "The service automatically applies the same label to the Microsoft 365 group and the connected SharePoint team site",
+        "B": "Only the Teams chat is labeled; the group and site are unaffected",
+        "C": "The label is discarded after the team is created",
+        "D": "Each channel must be labeled separately by an admin"
+      },
+      "correct": "A",
+      "explanation": "When a label is applied to a team, the service applies the same label to the underlying Microsoft 365 group and the connected SharePoint team site, keeping the container's protection consistent. The privacy setting may also change to reflect the label."
+    }
+  },
+  {
+    "id": "d9ba6fc6-d871-494a-a1ed-353cbda4fcbf",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "scenario": "An admin created a label whose only scope is Groups & sites, and now users say it never appears when they label documents in Word.",
+      "question": "Why is that expected?",
+      "options": {
+        "A": "A label scoped only to Groups & sites isn't shown in Office apps and can't be applied to files or emails",
+        "B": "The label must be deleted and recreated",
+        "C": "Word doesn't support any sensitivity labels",
+        "D": "The user lacks a mailbox"
+      },
+      "correct": "A",
+      "explanation": "Scope determines where a label appears. A label scoped only to Groups & sites protects containers and is not offered in Office apps for files and emails. To label documents, the label needs the Files & other data assets scope."
+    }
+  },
+  {
+    "id": "75df15a4-c48c-4c09-944e-e413b8667825",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "scenario": "Two users need to edit an encrypted, labeled document at the same time, but co-authoring isn't working.",
+      "question": "What enables simultaneous editing of files encrypted by sensitivity labels?",
+      "options": {
+        "A": "Enabling co-authoring for files encrypted with sensitivity labels",
+        "B": "Removing the label from the document",
+        "C": "Converting the file to a PDF",
+        "D": "Disabling encryption for the whole tenant"
+      },
+      "correct": "A",
+      "explanation": "Co-authoring on encrypted labeled files requires the tenant feature 'co-authoring for files encrypted with sensitivity labels' to be enabled. The alternatives would remove protection or the collaboration capability rather than enable it safely."
+    }
+  },
+  {
+    "id": "9e6c1f37-da96-447e-80bc-925bfdbbdcbb",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "Which clients and platforms support applying sensitivity labels? Select all that apply.",
+      "options": {
+        "A": "Word, Excel, and PowerPoint (desktop and web)",
+        "B": "Outlook (desktop and web)",
+        "C": "Office apps on Windows, macOS, iOS, and Android",
+        "D": "Windows Notepad"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Sensitivity labeling is supported in Word, Excel, PowerPoint, and Outlook, on the desktop and the web, across Windows, macOS, iOS, and Android. Plain-text editors like Notepad don't support sensitivity labels."
+    }
+  },
+  {
+    "id": "5c4004c6-b1c7-407b-abbd-2101aa77f313",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "What can the protection settings of a sensitivity label do? Select all that apply.",
+      "options": {
+        "A": "Apply encryption to the content",
+        "B": "Add content markings such as headers, footers, and watermarks",
+        "C": "Restrict what actions specified people can take on the content (via encryption permissions)",
+        "D": "Permanently delete the content after 30 days"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "A label can encrypt content, add visual markings, and — through encryption permissions — restrict actions such as edit, copy, or print for specified people. Deleting content on a schedule is the job of retention/disposition, not a sensitivity label."
+    }
+  },
+  {
+    "id": "d4baeb1f-df64-4cd9-8da2-2de4beb2d5e9",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "How does Microsoft 365 Copilot interact with sensitivity labels?",
+      "options": {
+        "A": "It respects label permissions and content Copilot generates can inherit the sensitivity label of referenced items",
+        "B": "It ignores sensitivity labels entirely",
+        "C": "It removes labels from any content it reads",
+        "D": "It can only read Public-labeled content"
+      },
+      "correct": "A",
+      "explanation": "Microsoft 365 Copilot honors the access permissions enforced by sensitivity labels (it won't surface content a user can't access), and content it generates can inherit the label — typically the most restrictive — of the items it draws on. It neither ignores nor strips labels."
+    }
+  },
+  {
+    "id": "13fe1f55-d54e-4aef-a373-1f43f58f430b",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-3"],
+    "content": {
+      "scenario": "A user asks Microsoft 365 Copilot to summarize several documents, one of which carries a 'Highly Confidential' label, into a new document.",
+      "question": "What should happen to the generated summary?",
+      "options": {
+        "A": "It inherits the most restrictive label (Highly Confidential) from the referenced content",
+        "B": "It is created with no label at all",
+        "C": "It is automatically labeled Public",
+        "D": "It strips the label from the source documents"
+      },
+      "correct": "A",
+      "explanation": "Copilot-generated content inherits the sensitivity label of the content it references, applying the most restrictive one — here, Highly Confidential — so protection carries forward. Copilot does not downgrade to Public or remove labels from sources."
+    }
+  },
+  {
+    "id": "825d26fd-9074-403d-b9e8-8d4144856594",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "scenario": "Legal wants meeting invites for board meetings to be labeled and encrypted, with Teams meeting options enforced.",
+      "question": "What does labeling for meetings protect?",
+      "options": {
+        "A": "The meeting invite and responses (calendar items), with optional encryption and enforced Teams meeting/chat options",
+        "B": "Only the recorded video of the meeting",
+        "C": "Only documents attached after the meeting",
+        "D": "Nothing — labels can't apply to meetings"
+      },
+      "correct": "A",
+      "explanation": "The Meetings scope lets a label protect calendar items — the invite and responses — optionally encrypting them and enforcing Teams-specific meeting and chat options. The Meetings scope requires the Files & other data assets and Emails scopes as well."
+    }
+  },
+  {
+    "id": "fa4b7ed4-157b-450f-86ab-d4a89396cdd6",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "What does extending sensitivity labels to Power BI let you do?",
+      "options": {
+        "A": "Apply and view labels on reports, dashboards, and semantic models, and protect the data when it's exported/saved outside the service",
+        "B": "Replace Power BI's own permissions model entirely",
+        "C": "Label only printed reports",
+        "D": "Nothing; Power BI can't use sensitivity labels"
+      },
+      "correct": "A",
+      "explanation": "When the capability is enabled, you can apply and view sensitivity labels in Power BI and carry protection to data exported from the service (for example, to Excel or PDF). It complements, not replaces, Power BI permissions."
+    }
+  },
+  {
+    "id": "68613540-dddd-4047-ba3f-7aceeff3b307",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-2"],
+    "content": {
+      "question": "Why is automatically applying sensitivity labels valuable? Select all that apply.",
+      "options": {
+        "A": "You don't need to train every user on when to use each classification",
+        "B": "You don't have to rely on users to classify all content correctly",
+        "C": "Protection can be applied consistently without manual action",
+        "D": "It removes the need to define any sensitivity labels"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Auto-labeling reduces reliance on user training and manual accuracy and enforces consistent protection at scale. It still requires labels to be defined — it applies your labels automatically rather than removing the need for them."
+    }
+  },
+  {
+    "id": "61d186f9-065f-4416-8607-e635bd889e78",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Apply sensitivity labels for data protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:apply-manage-sensitivity-labels", "path:ip", "primary-path:ip", "order:6", "level-3"],
+    "content": {
+      "scenario": "An admin configures a default sensitivity label on a SharePoint document library and selects the option to extend protection to unencrypted files on download.",
+      "question": "What is the effect when a user downloads a file from that library?",
+      "options": {
+        "A": "The current SharePoint permissions travel with the labeled file after download",
+        "B": "The file is deleted from SharePoint",
+        "C": "The file loses its label on download",
+        "D": "The download is blocked for all users"
+      },
+      "correct": "A",
+      "explanation": "With a default library label plus 'extend protection' for unencrypted files, the file's SharePoint permissions follow it when downloaded, so access control persists outside the site. It doesn't delete the file, strip the label, or block downloads outright."
+    }
+  },
+  {
+    "id": "4f14e766-5a94-4351-a5f7-d50ac0d07049",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-1"],
+    "content": {
+      "question": "What is the Microsoft Purview Information Protection scanner used for?",
+      "options": {
+        "A": "To discover, classify, and protect files in on-premises data stores from a service running on Windows Server",
+        "B": "To scan cloud-only SaaS apps like Salesforce",
+        "C": "To replace Microsoft Entra Conditional Access",
+        "D": "To defragment on-premises hard drives"
+      },
+      "correct": "A",
+      "explanation": "The information protection scanner runs as a Windows Server service to discover, classify, and protect files in on-premises stores (file shares and SharePoint Server) using sensitivity labels. Cloud SaaS discovery is Defender for Cloud Apps' job, not the scanner's."
+    }
+  },
+  {
+    "id": "02e3b4c1-4726-412e-8914-77539110d54d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "question": "Which data stores can the information protection scanner scan? Select all that apply.",
+      "options": {
+        "A": "UNC paths for network shares using SMB",
+        "B": "Network shares using NFS (in preview)",
+        "C": "SharePoint Server document libraries and folders",
+        "D": "OneDrive for Business locations"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The scanner supports UNC network shares (SMB, and NFS in preview) and SharePoint Server document libraries/folders. Scanning OneDrive locations as repositories is not supported — that content is handled by cloud labeling, not the on-premises scanner."
+    }
+  },
+  {
+    "id": "7e187744-8898-4e81-b75a-8e5afbf010ef",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "question": "How does the scanner process files?",
+      "options": {
+        "A": "It systematically crawls the configured data stores on a schedule (once or repeatedly); it is not real time",
+        "B": "It labels files instantly as users save them",
+        "C": "It only runs when a user manually opens each file",
+        "D": "It streams every file to Microsoft for processing"
+      },
+      "correct": "A",
+      "explanation": "The scanner is not real time — it crawls through files in the data stores you specify, on a cycle you configure to run once or continuously. It processes files server-side using IFilters, not per user-save or by uploading files to Microsoft."
+    }
+  },
+  {
+    "id": "52db806f-02d8-4a0f-b191-63168138f6d8",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "question": "What does the scanner use to decide how to label and protect files?",
+      "options": {
+        "A": "Sensitivity labels configured in the Microsoft Purview portal, applied via the Microsoft Purview Information Protection client",
+        "B": "A separate, scanner-only labeling system unrelated to Purview",
+        "C": "Retention labels only",
+        "D": "The file owner's mailbox rules"
+      },
+      "correct": "A",
+      "explanation": "The scanner relies on the same sensitivity labels you configure in the Purview portal and uses the Microsoft Purview Information Protection client to classify and protect files — so on-premises labeling stays consistent with the cloud. It does not use a separate system or retention labels."
+    }
+  },
+  {
+    "id": "9c871176-1aa4-41a2-8180-82a2125b96f2",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "scenario": "Contoso has millions of files on an on-premises Windows file server and wants to classify and protect the sensitive ones with its existing sensitivity labels.",
+      "question": "Which Microsoft Purview capability should they deploy?",
+      "options": {
+        "A": "The information protection scanner",
+        "B": "Microsoft Defender for Cloud Apps file policies",
+        "C": "An Exchange mail flow rule",
+        "D": "A retention label policy"
+      },
+      "correct": "A",
+      "explanation": "On-premises file shares are exactly what the information protection scanner handles. Defender for Cloud Apps covers cloud stores, a mail flow rule covers email, and retention governs lifecycle rather than classification/protection of on-prem files."
+    }
+  },
+  {
+    "id": "0d0e3573-2fa9-47e5-9ffa-f91f024040ad",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "question": "What are the requirements for the scanner's service account?",
+      "options": {
+        "A": "An Active Directory account synchronized to Microsoft Entra ID, used to run the service and download the scanner policy",
+        "B": "A personal Microsoft account",
+        "C": "A local account that is never synced anywhere",
+        "D": "A guest account in a partner tenant"
+      },
+      "correct": "A",
+      "explanation": "The scanner runs under a service account that must be an Active Directory account synchronized to Microsoft Entra ID, so it can authenticate and download the labeling policy. Personal, unsynced local, or guest accounts don't meet the requirement."
+    }
+  },
+  {
+    "id": "5c616081-91c1-40ad-855d-f8c841c9d396",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-3"],
+    "content": {
+      "scenario": "An admin is granting the scanner's service account the right permissions on the data repositories.",
+      "question": "Which permission requirements are correct? Select all that apply.",
+      "options": {
+        "A": "File shares: Read, Write, and Modify (to scan and apply classification/protection)",
+        "B": "SharePoint: Full Control",
+        "C": "Discovery mode only: Read is sufficient",
+        "D": "File shares: no permissions are required at all"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "To scan and protect, the account needs Read/Write/Modify on file shares and Full Control on SharePoint; for discovery-only runs, Read is enough. Some access is always required — the scanner can't read files with no permissions."
+    }
+  },
+  {
+    "id": "61d11ee7-9926-445e-985e-389329f6c718",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "scenario": "Contoso wants to run the scanner only to report on where sensitive data lives, without changing any files yet.",
+      "question": "What is the minimum repository permission the service account needs?",
+      "options": {
+        "A": "Read permission",
+        "B": "Full Control",
+        "C": "Write and Modify",
+        "D": "Owner / super user"
+      },
+      "correct": "A",
+      "explanation": "For discovery (reporting-only) runs, Read permission is sufficient because the scanner only inspects files, not changes them. Write/Modify or Full Control are needed only once you apply classification and protection."
+    }
+  },
+  {
+    "id": "1db40a9c-f4ed-4160-9dd5-faa4fbefc937",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "question": "By default, how is a newly created content scan job configured?",
+      "options": {
+        "A": "To run once, in reporting-only (discovery) mode",
+        "B": "To run continuously and enforce labels immediately",
+        "C": "To delete any file it finds",
+        "D": "To encrypt every file by default"
+      },
+      "correct": "A",
+      "explanation": "The default content scan job runs once and in reporting-only mode, so you can safely see what would happen before enforcing. You explicitly change the schedule and enforcement settings when you're ready to apply labels."
+    }
+  },
+  {
+    "id": "acc02f15-a4ab-407c-a2fc-a387b7bb3ee3",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-3"],
+    "content": {
+      "scenario": "After testing in discovery mode, an admin wants the scanner to continuously apply sensitivity labels to matching files.",
+      "question": "Which content scan job settings achieve this?",
+      "options": {
+        "A": "Set Schedule to Always and turn Enforce sensitivity labeling policy On",
+        "B": "Leave Enforce Off and Schedule Manual",
+        "C": "Delete the content scan job",
+        "D": "Set the default label to None"
+      },
+      "correct": "A",
+      "explanation": "To enforce labeling continuously, change the content scan job's Schedule to Always and set Enforce sensitivity labeling policy to On (then Scan now). Leaving Enforce Off keeps it in reporting mode; deleting the job or clearing the default label would stop labeling."
+    }
+  },
+  {
+    "id": "5cd49e9c-2cd6-40c0-b477-8fc288c6e60f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-3"],
+    "content": {
+      "scenario": "The scanner runs and produces reports of sensitive files, but it never actually applies any labels to them.",
+      "question": "What is the most likely cause?",
+      "options": {
+        "A": "The content scan job is still in reporting-only mode (Enforce is Off)",
+        "B": "Sensitivity labels can't be applied on-premises at all",
+        "C": "The scanner only works on cloud files",
+        "D": "The service account has too many permissions"
+      },
+      "correct": "A",
+      "explanation": "Producing reports but applying nothing is the signature of reporting-only mode. Turn Enforce sensitivity labeling policy On (and set the schedule) to have the scanner apply labels. The scanner does label on-prem files, and excess permissions wouldn't prevent enforcement."
+    }
+  },
+  {
+    "id": "00d09b78-e52e-4e6d-baae-4a97bda8e644",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-3"],
+    "content": {
+      "scenario": "A content scan job uses labels that reprotect or remove protection, and the scanner is failing to access already-encrypted files.",
+      "question": "What should the admin configure for the scanner's service account?",
+      "options": {
+        "A": "Make it a super user for the Azure Rights Management service (with the super user feature enabled)",
+        "B": "Remove its Entra ID synchronization",
+        "C": "Downgrade it to Read-only everywhere",
+        "D": "Delete the sensitivity labels"
+      },
+      "correct": "A",
+      "explanation": "To always access encrypted files for reprotecting or removing protection, the scanner account must be an Azure Rights Management super user, with the super user feature enabled. The other actions would reduce access or remove functionality."
+    }
+  },
+  {
+    "id": "9f811ad5-bb4b-4921-ba6c-ea48bb06271f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-3"],
+    "content": {
+      "question": "Which components are prerequisites for deploying the information protection scanner? Select all that apply.",
+      "options": {
+        "A": "A Windows Server computer to run the scanner service",
+        "B": "A SQL Server database for the scanner",
+        "C": "A synchronized Active Directory service account and the Information Protection client",
+        "D": "A Linux container host"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The scanner needs a Windows Server host, a SQL Server database (named with the cluster during Install-Scanner), and an AD service account synced to Entra ID, plus the Information Protection client and a suitable license. It does not run on a Linux container host."
+    }
+  },
+  {
+    "id": "8b46cc11-0c61-47d6-a3ff-fae419f0bfd9",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-1"],
+    "content": {
+      "question": "What is the purpose of running the scanner in discovery mode?",
+      "options": {
+        "A": "To create reports showing where sensitive data is and what would happen if files were labeled, without changing them",
+        "B": "To permanently encrypt all discovered files",
+        "C": "To delete sensitive files automatically",
+        "D": "To disable sensitivity labels"
+      },
+      "correct": "A",
+      "explanation": "Discovery (reporting-only) mode inspects files and reports what sensitive data exists and what labeling would do, without modifying the files — ideal for planning and validation before enforcement."
+    }
+  },
+  {
+    "id": "a4f3f80a-8c1b-4c03-b927-d9c45876c505",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-3"],
+    "content": {
+      "question": "When DLP rules are enabled with the scanner, what can a DLP policy do to matching on-premises files? Select all that apply.",
+      "options": {
+        "A": "Restrict or remove access to files that match the policy",
+        "B": "Quarantine files that match the policy",
+        "C": "Report on the matches for review",
+        "D": "Email every matching file to Microsoft support"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "On-premises DLP (with 'Enable DLP rules' on) can restrict/remove access, quarantine matching files, and report on matches to reduce exposure. It does not send your files to Microsoft."
+    }
+  },
+  {
+    "id": "d46b3cbd-3cfd-404c-a4ae-b77e0f3d6919",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-3"],
+    "content": {
+      "question": "What can the scanner do to the files it discovers? Select all that apply.",
+      "options": {
+        "A": "Classify and apply sensitivity labels based on content",
+        "B": "Apply protection (encryption) through the label",
+        "C": "Reprotect or remove protection (when configured, with super user rights)",
+        "D": "Defragment the server's disk"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The scanner can label files, apply encryption via the label, and — when configured and granted super user rights — reprotect or remove protection. Disk defragmentation is unrelated to classification and protection."
+    }
+  },
+  {
+    "id": "004391e2-0f54-4ee3-be7e-6d5cdc0681d0",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "scenario": "Before enforcing anything, a compliance team wants to understand how much sensitive information is sitting in their on-premises file shares.",
+      "question": "How should they run the scanner first?",
+      "options": {
+        "A": "In discovery (reporting-only) mode to generate reports of sensitive content",
+        "B": "In enforce mode with relabeling on",
+        "C": "With the service account removed",
+        "D": "Only against OneDrive"
+      },
+      "correct": "A",
+      "explanation": "Start in discovery/reporting-only mode to see what sensitive data exists and what labeling would do, before enforcing. Enforcing immediately would change files prematurely, and OneDrive isn't a supported repository for the scanner."
+    }
+  },
+  {
+    "id": "dc0f1365-6a1a-4cf5-8a8a-6ad894262d37",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "question": "When specifying repositories for a content scan job, which is true?",
+      "options": {
+        "A": "You can add UNC network share paths and SharePoint Server URLs, but wildcards and WebDav locations are not supported",
+        "B": "Only cloud SharePoint Online URLs are allowed",
+        "C": "Wildcards are required for every path",
+        "D": "Each repository must be a single file, not a folder"
+      },
+      "correct": "A",
+      "explanation": "Repositories are specified as UNC/local paths and SharePoint Server URLs; wildcards and WebDav aren't supported, and OneDrive isn't supported either. You scan folders/libraries, not just single files."
+    }
+  },
+  {
+    "id": "f2f04563-21dd-4ce7-aa95-ec55e56fd205",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "scenario": "Contoso has a very large volume of on-premises files and wants scans to complete faster and cover more stores.",
+      "question": "What scanner capability helps with this?",
+      "options": {
+        "A": "Scanner clusters with multiple nodes, to scale out scanning",
+        "B": "Running the scanner only on a single thread",
+        "C": "Switching to retention labels",
+        "D": "Disabling the SQL database"
+      },
+      "correct": "A",
+      "explanation": "The scanner supports multi-node clusters (deployed with the same cluster name and database), letting you scale out for faster scans and broader scope. The other options would reduce capability or break the scanner."
+    }
+  },
+  {
+    "id": "c4c6feeb-5af8-4c6f-917a-3cc5ecf3e989",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify and protect on-premises data with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-on-premises-data", "path:ip", "primary-path:ip", "order:7", "level-2"],
+    "content": {
+      "scenario": "An admin notices the scanner changed files' 'Date modified' and 'Modified by' values when it labeled them, which is confusing auditors.",
+      "question": "Which content scan job setting preserves those values during scanning and labeling?",
+      "options": {
+        "A": "Preserve 'Date modified', 'Last modified', and 'Modified by'",
+        "B": "Relabel files",
+        "C": "Enable DLP rules",
+        "D": "Set the default owner"
+      },
+      "correct": "A",
+      "explanation": "The 'Preserve Date modified / Last modified / Modified by' setting (on by default) keeps those file details unchanged while the scanner labels files, avoiding misleading audit metadata. The other settings control relabeling, DLP, and ownership, not metadata preservation."
+    }
   }
 ]
