@@ -87,6 +87,15 @@ export function App() {
     <AuthProvider>
       <ThemeProvider>
         <RouterProvider router={router} />
+        {/*
+         * Vercel Web Analytics: aggregate visitor and pageview counts, covering
+         * signed-in and guest users alike. Cookieless and no persistent
+         * identifier, so it needs no consent banner — see Privacy Policy §8.
+         *
+         * The beacon is served first-party from /_vercel/insights, so no
+         * third-party domain is contacted. It fails silently offline, which
+         * means PWA sessions run from the service-worker cache are not counted.
+         */}
         <Analytics />
       </ThemeProvider>
     </AuthProvider>

@@ -29,10 +29,46 @@ export type OptionLetter = 'A' | 'B' | 'C' | 'D';
  */
 export type McqOptions = { A: string; B: string; C?: string; D?: string };
 
+/**
+ * The correct answer(s) for an MCQ. A single letter is a classic single-answer
+ * question; an array of 2+ letters is a multi-select ("choose all that apply").
+ * The array form is how SC-401 "choose N" items are represented — same `mcq`
+ * type and data pipeline, with the renderer switching to checkboxes.
+ */
+export type McqCorrect = OptionLetter | OptionLetter[];
+
+/** True when an item is multi-select (its `correct` is an array of 2+ letters). */
+export function isMultiSelect(correct: McqCorrect): correct is OptionLetter[] {
+  return Array.isArray(correct);
+}
+
+/** The correct answer(s) as an array, whether the item is single or multi. */
+export function correctLetters(correct: McqCorrect): OptionLetter[] {
+  return Array.isArray(correct) ? correct : [correct];
+}
+
+/**
+ * Grade a selection against the key. Single-answer: the one chosen letter must
+ * match. Multi-select: the chosen set must equal the correct set exactly —
+ * every correct letter chosen and no extra ones (no partial credit).
+ */
+export function gradeMcq(correct: McqCorrect, selected: OptionLetter[]): boolean {
+  const key = correctLetters(correct);
+  return key.length === selected.length && key.every((l) => selected.includes(l));
+}
+
 export interface McqContent {
+  /**
+   * Optional situational setup shown above the question. SC-401 is
+   * scenario-heavy, so most items describe a context ("Your organization
+   * uses Microsoft Purview… users report…") and then ask a precise question.
+   * Leave unset for plain definitional items.
+   */
+  scenario?: string;
   question: string;
   options: McqOptions;
-  correct: OptionLetter;
+  /** A single letter (single-answer) or an array of 2+ letters (multi-select). */
+  correct: McqCorrect;
   explanation: string;
 }
 
@@ -72,7 +108,9 @@ export interface BaseQuestion {
 export const LEARNING_PATHS: Record<string, string> = {
   ip: 'Implement Microsoft Purview Information Protection',
   dlp: 'Implement and manage Microsoft Purview Data Loss Prevention',
+  retention: 'Implement and manage Microsoft 365 retention and recovery',
   irm: 'Implement and manage Microsoft Purview Insider Risk Management',
+  ai: 'Secure AI interactions and environments with Microsoft Purview',
 };
 
 /**

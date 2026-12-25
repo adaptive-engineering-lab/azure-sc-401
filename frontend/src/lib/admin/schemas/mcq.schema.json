@@ -60,6 +60,12 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "scenario": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500,
+          "description": "Optional situational setup for scenario-based items (SC-401 is scenario-heavy): describe the organization's Microsoft Purview / Microsoft 365 context and the problem, then put the precise ask in 'question'. Omit for plain definitional items."
+        },
         "question": {
           "type": "string",
           "minLength": 1,
@@ -96,11 +102,18 @@
           }
         },
         "correct": {
-          "enum": [
-            "A",
-            "B",
-            "C",
-            "D"
+          "description": "A single letter for a single-answer question, or an array of 2-4 unique letters for a multi-select ('choose all that apply') item.",
+          "oneOf": [
+            {
+              "enum": ["A", "B", "C", "D"]
+            },
+            {
+              "type": "array",
+              "items": { "enum": ["A", "B", "C", "D"] },
+              "minItems": 2,
+              "maxItems": 4,
+              "uniqueItems": true
+            }
           ]
         },
         "explanation": {

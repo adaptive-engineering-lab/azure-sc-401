@@ -6,14 +6,18 @@ import addFormats from 'ajv-formats';
 import type { LoadedItem } from './load-content.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+// Single source of truth for the item schemas: the frontend admin schemas.
+// (tools/seed/lib -> ../../.. = repo root -> frontend/src/lib/admin/schemas)
 const CONTRACTS_DIR = resolve(
   HERE,
   '..',
   '..',
   '..',
-  'specs',
-  '001-supabase-schema-and-seed',
-  'contracts',
+  'frontend',
+  'src',
+  'lib',
+  'admin',
+  'schemas',
 );
 
 const SCHEMA_FILES: Record<LoadedItem['type'], string> = {

@@ -1,7 +1,8 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchQuestionsByIds } from '../lib/questions/fetch';
-import type { Question } from '../lib/questions/types';
+import { isMultiSelect, correctLetters, gradeMcq } from '../lib/questions/types';
+import type { Question, McqCorrect } from '../lib/questions/types';
 import { useAppStore, type Rating } from '../lib/store';
 import { computeNextReview } from '../lib/spacing';
 import { findDueQuestionIds, DAILY_REVIEW_CAP } from '../lib/dashboard/due';
@@ -183,18 +184,14 @@ export default function DailyReviewPage() {
 
       {item.type === 'mcq' && (
         <McqCard
+          key={item.id}
+          scenario={item.content.scenario}
           question={item.content.question}
           options={item.content.options}
           correct={item.content.correct}
-          chosen={chosen as Letter | null}
-          showFeedback={showFeedback}
           explanation={item.content.explanation}
           source={<SourceLine topic={item.topic} tags={item.tags} />}
-          onPick={(letter) => {
-            setChosen(letter);
-            setShowFeedback(true);
-          }}
-          onNext={() => commit(chosen === item.content.correct ? 'correct' : 'missed')}
+          onDone={(isCorrect) => commit(isCorrect ? 'correct' : 'missed')}
         />
       )}
       {item.type === 'code-review' && (
@@ -220,50 +217,82 @@ export default function DailyReviewPage() {
   );
 }
 
+/**
+ * Self-contained MCQ card: owns its own selection + feedback state and reports
+ * only the final correctness via `onDone`. Handles both single-answer
+ * (click-to-submit) and multi-select (toggle picks, then Submit) items; the
+ * parent remounts it per question with `key`, so no external reset is needed.
+ */
 function McqCard({
+  scenario,
   question,
   options,
   correct,
-  chosen,
-  showFeedback,
   explanation,
   source,
-  onPick,
-  onNext,
+  onDone,
 }: {
+  scenario?: string;
   question: string;
   options: Partial<Record<Letter, string>>;
-  correct: Letter;
-  chosen: Letter | null;
-  showFeedback: boolean;
+  correct: McqCorrect;
   explanation: string;
   source: ReactNode;
-  onPick: (l: Letter) => void;
-  onNext: () => void;
+  onDone: (isCorrect: boolean) => void;
 }) {
+  const multi = isMultiSelect(correct);
+  const key = correctLetters(correct);
+  const [selected, setSelected] = useState<Letter[]>([]);
+  const [showFeedback, setShowFeedback] = useState(false);
+
+  function onOptionClick(letter: Letter) {
+    if (showFeedback) return;
+    if (multi) {
+      setSelected((s) => (s.includes(letter) ? s.filter((l) => l !== letter) : [...s, letter]));
+    } else {
+      setSelected([letter]);
+      setShowFeedback(true);
+    }
+  }
+
   return (
     <>
+      {scenario && (
+        <div className="mb-3 whitespace-pre-line rounded-md bg-bg-elevated/60 p-3 text-sm leading-relaxed text-fg-muted">
+          {scenario}
+        </div>
+      )}
       <h2 className="text-lg font-medium leading-snug">{question}</h2>
+      {multi && <p className="mt-1 text-xs text-fg-muted">Select all that apply</p>}
       <div className="mt-4 grid gap-2">
         {presentOptions(options).map((letter) => {
+          const picked = selected.includes(letter);
           let cls = 'bg-bg-elevated text-fg';
           if (showFeedback) {
-            if (letter === correct) cls = 'bg-success/20 text-success ring-1 ring-success';
-            else if (letter === chosen) cls = 'bg-error/20 text-error ring-1 ring-error';
+            if (key.includes(letter)) cls = 'bg-success/20 text-success ring-1 ring-success';
+            else if (picked) cls = 'bg-error/20 text-error ring-1 ring-error';
+          } else if (multi && picked) {
+            cls = 'bg-accent/15 text-fg ring-1 ring-accent';
           }
           return (
-            <button key={letter} type="button" disabled={showFeedback} onClick={() => onPick(letter)} className={`flex items-start gap-3 rounded-md px-4 py-3 text-left text-sm font-medium ${cls}`}>
+            <button key={letter} type="button" disabled={showFeedback} aria-pressed={multi ? picked : undefined} onClick={() => onOptionClick(letter)} className={`flex items-start gap-3 rounded-md px-4 py-3 text-left text-sm font-medium ${cls}`}>
               <span className="font-bold">{letter}.</span>
               <span className="flex-1">{options[letter]!}</span>
+              {multi && !showFeedback && <span className="text-xs text-fg-muted">{picked ? '✓' : ''}</span>}
             </button>
           );
         })}
       </div>
+      {multi && !showFeedback && (
+        <button type="button" disabled={selected.length === 0} onClick={() => setShowFeedback(true)} className="mt-3 w-full rounded-md bg-accent px-4 py-2 font-semibold text-accent-fg disabled:opacity-50">
+          Submit answer
+        </button>
+      )}
       {showFeedback && (
         <div className="mt-4 rounded-md bg-bg-elevated p-4">
-          <p className="text-sm"><strong>{chosen === correct ? 'Correct.' : 'Not quite.'}</strong> {explanation}</p>
+          <p className="text-sm"><strong>{gradeMcq(correct, selected) ? 'Correct.' : 'Not quite.'}</strong> {explanation}</p>
           {source}
-          <button type="button" onClick={onNext} className="mt-4 w-full rounded-md bg-accent px-4 py-2 font-semibold text-accent-fg">Next</button>
+          <button type="button" onClick={() => onDone(gradeMcq(correct, selected))} className="mt-4 w-full rounded-md bg-accent px-4 py-2 font-semibold text-accent-fg">Next</button>
         </div>
       )}
     </>

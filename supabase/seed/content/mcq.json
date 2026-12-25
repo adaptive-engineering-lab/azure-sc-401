@@ -1,1 +1,825 @@
-[]
+[
+  {
+    "id": "36355145-2728-4dcb-a6fa-c66061552a78",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-1"],
+    "content": {
+      "scenario": "Contoso is adopting a Zero Trust strategy for its Microsoft 365 data. Leadership asks the security team to summarize the core assumption that should guide every data-protection decision.",
+      "question": "Which principle best reflects the Zero Trust approach to protecting sensitive data?",
+      "options": {
+        "A": "Trust all traffic that originates from inside the corporate network",
+        "B": "Assume breach, and verify every request explicitly regardless of its origin",
+        "C": "Rely on perimeter firewalls as the primary data-protection control",
+        "D": "Grant standing administrative access so staff are never blocked"
+      },
+      "correct": "B",
+      "explanation": "Zero Trust is built on 'assume breach,' 'verify explicitly,' and 'use least-privilege access.' No request is trusted simply because of its network location; every access to data is authenticated, authorized, and inspected. Perimeter-only trust and standing broad access are the legacy models Zero Trust replaces."
+    }
+  },
+  {
+    "id": "88504b9e-7b04-4982-9b68-fd63cf589b70",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-1"],
+    "content": {
+      "question": "Why does an effective information-protection strategy classify data before applying protection?",
+      "options": {
+        "A": "Classification permanently encrypts every file it touches",
+        "B": "You cannot protect data consistently until you know what is sensitive and where it is",
+        "C": "Classification deletes content that is no longer needed",
+        "D": "Classification is only required for on-premises file shares"
+      },
+      "correct": "B",
+      "explanation": "Knowing your data — identifying and classifying what is sensitive and where it lives — is the foundation. Protection controls like labels and DLP are only as good as the classification that drives them. Classification by itself does not encrypt or delete content; those are downstream actions of labels and retention."
+    }
+  },
+  {
+    "id": "0d17e24c-f015-4549-b5c3-1263f357d28a",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "scenario": "A data protection lead is mapping Microsoft Purview capabilities to outcomes for a steering committee. They want to show which capabilities actively help protect and govern sensitive data across Microsoft 365.",
+      "question": "Which of the following are Microsoft Purview capabilities that help protect or govern sensitive data? Select all that apply.",
+      "options": {
+        "A": "Sensitivity labels",
+        "B": "Data loss prevention (DLP) policies",
+        "C": "Insider Risk Management",
+        "D": "Microsoft Entra Conditional Access sign-in frequency"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Sensitivity labels classify and protect content, DLP prevents risky sharing of sensitive data, and Insider Risk Management detects risky user activity involving data — all Microsoft Purview capabilities. Conditional Access sign-in frequency is a Microsoft Entra identity control; valuable for Zero Trust, but not a Purview data-protection capability."
+    }
+  },
+  {
+    "id": "92df4ef4-5301-4b9b-8bf0-d70418eee29e",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-1"],
+    "content": {
+      "question": "What does a Microsoft Purview sensitivity label primarily do when applied to a document?",
+      "options": {
+        "A": "Classifies the item and can enforce protection such as encryption and content markings that travel with it",
+        "B": "Permanently deletes the item after a fixed number of days",
+        "C": "Moves the item to an archive mailbox",
+        "D": "Blocks the author from ever editing the item again"
+      },
+      "correct": "A",
+      "explanation": "A sensitivity label classifies content and can apply protection — encryption, access restrictions, visual markings — that stays with the file wherever it goes. Time-based deletion and archiving are retention/data-lifecycle functions, not sensitivity labels."
+    }
+  },
+  {
+    "id": "05aa987e-98d0-483d-a3b2-43182480eb6e",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-1"],
+    "content": {
+      "scenario": "Users at Fabrikam occasionally email spreadsheets containing credit-card numbers to personal accounts. Management wants to detect and block this without manually reviewing every message.",
+      "question": "Which Microsoft Purview capability is designed to detect and prevent this kind of risky sharing of sensitive data?",
+      "options": {
+        "A": "Data loss prevention (DLP)",
+        "B": "Retention policies",
+        "C": "eDiscovery",
+        "D": "Trainable classifiers"
+      },
+      "correct": "A",
+      "explanation": "DLP inspects content for sensitive information (like credit-card numbers) across Exchange, SharePoint, OneDrive, Teams, and endpoints, and can warn or block risky sharing. Retention governs how long data is kept, eDiscovery supports investigations, and trainable classifiers categorize content but do not enforce sharing controls on their own."
+    }
+  },
+  {
+    "id": "f823c5c6-3151-4b01-85cf-95435e39b799",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "question": "What problem is Microsoft Purview Insider Risk Management designed to address?",
+      "options": {
+        "A": "Blocking inbound phishing email at the mail gateway",
+        "B": "Detecting and managing risky activities by internal users that could lead to data incidents",
+        "C": "Patching operating-system vulnerabilities on endpoints",
+        "D": "Encrypting data at rest in Azure Storage accounts"
+      },
+      "correct": "B",
+      "explanation": "Insider Risk Management correlates signals (such as mass downloads, departing-employee activity, or policy violations) to detect and help you respond to risks posed by internal users. Phishing defense, OS patching, and storage encryption are handled by other tools (Defender for Office 365, endpoint management, and Azure platform encryption)."
+    }
+  },
+  {
+    "id": "ae4cd040-d2fa-4e50-9b6a-32c451d44b9c",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "scenario": "Before rolling out protection, a security architect wants to understand the current state of classified content — where labeled and sensitive items are, and how labels are being used.",
+      "question": "Which Microsoft Purview tools help you monitor data classification and label usage? Select all that apply.",
+      "options": {
+        "A": "Content explorer",
+        "B": "Activity explorer",
+        "C": "Data explorer",
+        "D": "Message trace in Exchange"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Content explorer shows where labeled and sensitive items reside, Activity explorer shows label-related activities over time, and Data explorer provides visibility into classified data. Exchange message trace diagnoses mail flow, not classification or label usage."
+    }
+  },
+  {
+    "id": "8727e39d-6bc6-4471-87be-f12bd58e8d6f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "question": "Which statement best describes the Zero Trust principle of 'use least-privilege access'?",
+      "options": {
+        "A": "Give every user global administrator rights to reduce help-desk tickets",
+        "B": "Grant users only the access they need, for only as long as they need it",
+        "C": "Disable multifactor authentication for trusted users",
+        "D": "Allow anonymous access to SharePoint sites by default"
+      },
+      "correct": "B",
+      "explanation": "Least-privilege access limits users to just-enough and just-in-time permissions, reducing the blast radius if an account is compromised. Broad standing admin rights, weakened MFA, and anonymous access all increase risk and contradict Zero Trust."
+    }
+  },
+  {
+    "id": "49b77a0b-484d-4832-a099-29575827dc9d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "scenario": "A compliance manager argues that once a labeled document leaves SharePoint — downloaded, emailed externally, or copied to a USB drive — the organization loses all control over it.",
+      "question": "Why is that argument not fully correct for content protected with a sensitivity label that applies encryption?",
+      "options": {
+        "A": "Encryption and usage rights from the label travel with the file, so access is still enforced outside Microsoft 365",
+        "B": "SharePoint silently blocks all downloads of labeled files",
+        "C": "The file is automatically deleted the moment it leaves the tenant",
+        "D": "Labels only work while the file remains open in the browser"
+      },
+      "correct": "A",
+      "explanation": "When a sensitivity label applies encryption, the protection and usage rights are embedded in the file itself. Even outside Microsoft 365, a recipient must authenticate and be authorized before they can open it, so protection persists. Labels do not delete content or depend on the file staying in the browser."
+    }
+  },
+  {
+    "id": "a0741b29-4b5c-4efc-a9a3-12babda19ae1",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "scenario": "Contoso is deploying Microsoft 365 Copilot. Leadership worries that Copilot could surface sensitive content to users who should not see it.",
+      "question": "How does Microsoft Purview help reduce oversharing risk when AI tools like Copilot access organizational data?",
+      "options": {
+        "A": "Copilot honors existing access permissions and sensitivity-label protections on the content it references",
+        "B": "Copilot removes all sensitivity labels before generating a response",
+        "C": "Copilot grants every user access to all tenant data to improve answers",
+        "D": "Copilot disables DLP policies for the duration of a prompt"
+      },
+      "correct": "A",
+      "explanation": "Copilot operates within the user's existing permissions and respects sensitivity labels and their protection, so it does not expose content a user could not already access. Purview DSPM for AI adds visibility and controls on top. Copilot does not strip labels, grant blanket access, or suspend DLP."
+    }
+  },
+  {
+    "id": "e051dcdb-a71d-43eb-8e42-864165477702",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-3"],
+    "content": {
+      "scenario": "A security team is categorizing data-loss threats so they can assign the right Purview controls. They separate threats that come from people inside the organization from those that come from outside.",
+      "question": "Which of the following are examples of insider risks (as opposed to purely external threats)? Select all that apply.",
+      "options": {
+        "A": "A departing employee bulk-downloading customer lists before resignation",
+        "B": "A user accidentally emailing a file with PII to the wrong external recipient",
+        "C": "An external attacker exploiting an unpatched VPN appliance",
+        "D": "An employee copying confidential designs to a personal USB drive"
+      },
+      "correct": ["A", "B", "D"],
+      "explanation": "Insider risks involve people inside the organization, whether malicious (exfiltrating data, copying to USB) or inadvertent (misaddressed email with PII). These are exactly what Insider Risk Management and DLP target. An external attacker exploiting a VPN appliance is an external threat handled by threat-protection tools, not insider risk."
+    }
+  },
+  {
+    "id": "a4a55633-556b-4ae2-ae04-5af67f435d19",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-1"],
+    "content": {
+      "question": "What is the main benefit of the unified Microsoft Purview portal for an information security administrator?",
+      "options": {
+        "A": "It provides a single place to manage data security, governance, and compliance solutions together",
+        "B": "It replaces the need for any role-based access control",
+        "C": "It is only used to configure Exchange mail flow rules",
+        "D": "It automatically writes DLP policies with no administrator input"
+      },
+      "correct": "A",
+      "explanation": "The Microsoft Purview portal unifies data security, governance, and compliance capabilities — classification, labels, DLP, retention, insider risk, and more — in one place. It does not remove the need for RBAC, is far broader than mail flow, and still requires administrators to design policies."
+    }
+  },
+  {
+    "id": "069c5f38-218a-45d1-bf1a-83181df9282b",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "scenario": "A new administrator confuses two Purview concepts: keeping content for a required period versus restricting who can open it.",
+      "question": "Which pairing correctly distinguishes retention from sensitivity-label protection?",
+      "options": {
+        "A": "Retention controls how long content is kept or when it is deleted; sensitivity labels control classification and access/encryption",
+        "B": "Retention encrypts files; sensitivity labels delete files on schedule",
+        "C": "Both retention and sensitivity labels only apply to Exchange email",
+        "D": "Retention and sensitivity labels are the same feature under two names"
+      },
+      "correct": "A",
+      "explanation": "Retention (data lifecycle management) governs how long content is preserved and when it is disposed of. Sensitivity labels classify content and can enforce access controls and encryption. They are complementary but distinct, and both apply across multiple Microsoft 365 workloads, not just email."
+    }
+  },
+  {
+    "id": "1a22be35-7fbf-4061-ac55-b4db444b73b3",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "question": "Across which locations can Microsoft Purview DLP help protect sensitive content? Select all that apply.",
+      "options": {
+        "A": "Exchange Online email",
+        "B": "SharePoint and OneDrive",
+        "C": "Microsoft Teams chats and channels",
+        "D": "Managed Windows and macOS endpoints"
+      },
+      "correct": ["A", "B", "C", "D"],
+      "explanation": "Purview DLP spans Exchange, SharePoint, OneDrive, Teams, and endpoint devices (Windows and macOS) through Endpoint DLP, and can also extend to non-Microsoft cloud apps via Defender for Cloud Apps. All four locations listed are supported."
+    }
+  },
+  {
+    "id": "da5956a2-a018-45fa-a768-6e08106ea527",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-1"],
+    "content": {
+      "question": "An administrator wants automatic categorization of documents that do not match a simple pattern — for example, identifying 'contracts' by their language and structure. Which classification method fits best?",
+      "options": {
+        "A": "A trainable classifier",
+        "B": "An exact data match (EDM) sensitive info type",
+        "C": "A retention policy",
+        "D": "A message encryption rule"
+      },
+      "correct": "A",
+      "explanation": "Trainable classifiers learn from examples to recognize categories of content (such as contracts or resumes) that are hard to express as a pattern. EDM matches specific values against a known data set, retention governs lifecycle, and message encryption protects email — none of which categorize by language and structure."
+    }
+  },
+  {
+    "id": "d685e08b-7f52-4383-8846-bce2c8cdc69d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "scenario": "After a DLP policy flags several incidents, a security analyst needs to investigate what happened and respond.",
+      "question": "Where can an administrator review DLP and data-related activity to investigate and respond to alerts?",
+      "options": {
+        "A": "In Activity explorer and the alerts experience in the Microsoft Purview portal (and correlated alerts in Microsoft Defender)",
+        "B": "Only by reading raw IIS logs on the SharePoint servers",
+        "C": "Exclusively through the Windows Event Viewer on each endpoint",
+        "D": "Nowhere; DLP alerts cannot be investigated after they fire"
+      },
+      "correct": "A",
+      "explanation": "Purview surfaces DLP alerts in its portal and in Activity explorer, and relevant alerts are also correlated into Microsoft Defender XDR for investigation. DLP alerts are fully investigable; raw server logs and per-endpoint Event Viewer are not the intended tools for this."
+    }
+  },
+  {
+    "id": "1b4dcf22-faa1-413c-9ef1-d01692f5d340",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-3"],
+    "content": {
+      "scenario": "Contoso wants defense in depth for a highly confidential project: classify the content, restrict who can open it, prevent risky sharing, and watch for risky user behavior.",
+      "question": "Which combination of Microsoft Purview capabilities best delivers that layered approach? Select all that apply.",
+      "options": {
+        "A": "Sensitivity labels to classify and encrypt the content",
+        "B": "DLP policies to prevent risky sharing of the content",
+        "C": "Insider Risk Management to detect risky user activity",
+        "D": "Disabling auditing so investigations are faster"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Layered data protection combines classification/encryption (sensitivity labels), sharing controls (DLP), and behavioral detection (Insider Risk Management). Disabling auditing would remove the visibility you need to investigate incidents, weakening security rather than strengthening it."
+    }
+  },
+  {
+    "id": "811144cc-94a7-419f-807a-43eda1b488de",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-1"],
+    "content": {
+      "question": "What is a sensitive information type (SIT) in Microsoft Purview?",
+      "options": {
+        "A": "A pattern-based definition used to detect specific sensitive data, such as a credit-card or passport number",
+        "B": "A mailbox retention tag",
+        "C": "A Conditional Access policy for sign-in risk",
+        "D": "A Teams meeting policy"
+      },
+      "correct": "A",
+      "explanation": "A sensitive information type defines how to recognize specific sensitive data using patterns, keywords, checksums, and confidence levels. SITs drive DLP, auto-labeling, and auto-apply retention. The other options are unrelated retention, identity, and collaboration settings."
+    }
+  },
+  {
+    "id": "71a2a9a5-3330-4314-93bb-abb9539de00b",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "scenario": "A governance lead asks what Microsoft Purview Data Security Posture Management (DSPM) for AI adds when the organization starts using generative AI.",
+      "question": "What is the primary purpose of DSPM for AI?",
+      "options": {
+        "A": "To provide visibility into how AI tools interact with sensitive data and to help assess and reduce data exposure risk",
+        "B": "To train custom large language models for the tenant",
+        "C": "To replace sensitivity labels and DLP entirely",
+        "D": "To grant Copilot access to data it would otherwise be denied"
+      },
+      "correct": "A",
+      "explanation": "DSPM for AI gives administrators visibility into AI activity — which AI tools are used and how they touch sensitive data — and helps assess exposure and apply recommended controls. It does not train models, replace labels/DLP, or expand Copilot's access beyond a user's existing permissions."
+    }
+  },
+  {
+    "id": "0be53de0-923c-486b-a777-8dbd2d875629",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect sensitive data in a digital world",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-protect-sensitive-data", "path:ip", "primary-path:ip", "order:1", "level-2"],
+    "content": {
+      "scenario": "A stakeholder claims that buying more security tools automatically protects the company's data, regardless of how the data is understood or handled.",
+      "question": "Which response best reflects Microsoft's recommended approach to protecting sensitive data?",
+      "options": {
+        "A": "Protection should follow a lifecycle: know your data, protect it, prevent data loss, and govern it — driven by classification and policy, not tools alone",
+        "B": "Installing any DLP product removes the need to classify data",
+        "C": "Sensitive data only needs protection while it is stored on-premises",
+        "D": "Once encryption is enabled anywhere, no further governance is required"
+      },
+      "correct": "A",
+      "explanation": "Microsoft's information-protection approach is a lifecycle — know, protect, prevent loss, and govern — grounded in understanding and classifying data and then applying policy consistently across cloud, endpoints, and AI. Tools alone, partial scope, or one-time encryption do not deliver durable protection."
+    }
+  },
+  {
+    "id": "e63d25c0-a121-4b56-84ea-e1cffb83c771",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-1"],
+    "content": {
+      "question": "Why is data classification considered the foundation for information protection and governance?",
+      "options": {
+        "A": "It automatically encrypts every item in the tenant",
+        "B": "Protection and governance policies can only be targeted accurately once you know what data is sensitive and where it is",
+        "C": "It removes the need to define any retention or DLP policies",
+        "D": "It is only relevant to email, not documents"
+      },
+      "correct": "B",
+      "explanation": "Classification identifies and categorizes sensitive data so that labels, DLP, and retention can be applied precisely. Without it, policies are guesswork. Classification itself does not encrypt everything, replace DLP/retention, or apply only to email."
+    }
+  },
+  {
+    "id": "f2322f50-703f-4476-8b97-9b785a08bdee",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-1"],
+    "content": {
+      "question": "How does a sensitive information type (SIT) identify sensitive data?",
+      "options": {
+        "A": "By matching patterns such as regular expressions, keywords, checksums, and confidence levels",
+        "B": "By learning from example documents you provide",
+        "C": "By reading the sensitivity label already applied to the item",
+        "D": "By checking how long the item has been retained"
+      },
+      "correct": "A",
+      "explanation": "A SIT detects data using pattern-based definitions — regular expressions, keywords, functions/checksums, and corroborating evidence scored with confidence levels. Learning from examples describes trainable classifiers, not SITs."
+    }
+  },
+  {
+    "id": "13e85295-9737-48b5-be5f-b8586eb3796f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-1"],
+    "content": {
+      "question": "What distinguishes a trainable classifier from a sensitive information type?",
+      "options": {
+        "A": "A trainable classifier identifies content by learning from examples, suited to unstructured data that resists pattern matching",
+        "B": "A trainable classifier only works on credit-card numbers",
+        "C": "A trainable classifier encrypts the documents it matches",
+        "D": "A trainable classifier is the same thing as a retention label"
+      },
+      "correct": "A",
+      "explanation": "Trainable classifiers use machine learning trained on sample content to recognize categories (contracts, resumes, source code) that are hard to express as patterns. SITs handle the predictable, pattern-based data. Classifiers categorize; they do not encrypt, and they are not retention labels."
+    }
+  },
+  {
+    "id": "381c0fd2-4068-4ecd-8353-f76e3493ef39",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "scenario": "Contoso must detect documents and emails that contain passport numbers and national ID numbers so DLP can act on them. These identifiers follow well-defined formats.",
+      "question": "Which classification method is the most appropriate fit?",
+      "options": {
+        "A": "Sensitive information types (SITs)",
+        "B": "A custom trainable classifier",
+        "C": "A retention label policy",
+        "D": "Document disposition review"
+      },
+      "correct": "A",
+      "explanation": "Passport and national ID numbers follow predictable formats, so pattern-based SITs (many are built in) are the right tool. Trainable classifiers are for category recognition of unstructured content, and retention/disposition are lifecycle features, not detection."
+    }
+  },
+  {
+    "id": "59749f19-8fa5-40af-be88-f4dd24d50988",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "scenario": "Legal wants to automatically identify customer contracts scattered across SharePoint. Contracts vary widely in wording and layout, so there is no reliable keyword or regex that catches them all.",
+      "question": "Which approach should the administrator use?",
+      "options": {
+        "A": "A trainable classifier, trained on sample contracts",
+        "B": "A single keyword SIT matching the word 'contract'",
+        "C": "An exact data match (EDM) type",
+        "D": "A retention policy scoped to SharePoint"
+      },
+      "correct": "A",
+      "explanation": "Because contracts are unstructured and varied, a trainable classifier that learns from sample contracts is the right choice. A lone keyword SIT would miss many and over-match others, EDM is for exact known values, and a retention policy governs lifecycle rather than identifying content."
+    }
+  },
+  {
+    "id": "2a0d6ce0-4914-4a28-8e91-7e0c8d0b82aa",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-3"],
+    "content": {
+      "scenario": "An administrator is tuning a custom sensitive information type to reduce both false positives and misses.",
+      "question": "Which elements can a SIT definition use as corroborating evidence to decide a match? Select all that apply.",
+      "options": {
+        "A": "A primary pattern such as a regular expression or function",
+        "B": "Supporting keywords near the pattern",
+        "C": "A confidence level and proximity (character distance) between elements",
+        "D": "The age of the user's mailbox"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "A SIT combines a primary element (regex/function) with corroborating evidence — keywords, confidence levels, and proximity — to balance accuracy. Mailbox age is unrelated to how a SIT evaluates content."
+    }
+  },
+  {
+    "id": "879107c7-c74c-4125-a8f1-cebfe9db9dc4",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "scenario": "Contoso keeps an authoritative database of its customers' personal data and wants to detect exactly those individuals' records in Microsoft 365 while virtually eliminating false positives.",
+      "question": "Which capability is designed for this precise, data-driven matching?",
+      "options": {
+        "A": "Exact data match (EDM) based sensitive information types",
+        "B": "A built-in credit-card SIT",
+        "C": "A built-in trainable classifier",
+        "D": "A sensitivity label with encryption"
+      },
+      "correct": "A",
+      "explanation": "EDM matches content against a hashed copy of a known data set (such as your customer records), so it finds exactly those values and dramatically reduces false positives. Generic built-in SITs and classifiers are broader, and a sensitivity label protects rather than precisely detects."
+    }
+  },
+  {
+    "id": "03235b3a-e779-408a-93d1-acb5bbae6063",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-3"],
+    "content": {
+      "scenario": "A built-in SIT is generating many false positives in Contoso's environment, flagging content that is not actually sensitive.",
+      "question": "What is a reasonable first step to improve accuracy?",
+      "options": {
+        "A": "Create a custom copy of the SIT and tune it — raise the confidence level or require additional supporting keywords",
+        "B": "Delete all DLP policies in the tenant",
+        "C": "Disable content explorer so the matches stop appearing",
+        "D": "Turn off auditing to reduce noise"
+      },
+      "correct": "A",
+      "explanation": "To cut false positives, customize the SIT: increase the required confidence level, add corroborating keywords, or narrow the pattern. Deleting DLP, hiding results, or disabling auditing masks the problem instead of improving detection accuracy."
+    }
+  },
+  {
+    "id": "48349bde-b66f-496e-8298-c3babd18ac8f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "scenario": "A compliance officer needs to monitor classification results and the activities users take on sensitive items.",
+      "question": "Which Microsoft Purview tools provide this visibility? Select all that apply.",
+      "options": {
+        "A": "Content explorer — where labeled or sensitive items reside",
+        "B": "Activity explorer — label- and classification-related activities over time",
+        "C": "Data explorer — a snapshot of classified items",
+        "D": "Microsoft Entra sign-in logs"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Content explorer shows where sensitive/labeled items are, Activity explorer tracks activities on them over time, and Data explorer gives a snapshot of classified items. Entra sign-in logs report authentication events, not data classification."
+    }
+  },
+  {
+    "id": "18f85e29-c390-4b19-9b2b-31bdb6ed2c9e",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "question": "What does Activity explorer primarily show?",
+      "options": {
+        "A": "Activities taken on labeled and classified content over time, such as label changes and file movements",
+        "B": "The current encryption keys for each mailbox",
+        "C": "A list of Conditional Access failures",
+        "D": "Billing usage for Microsoft 365 licenses"
+      },
+      "correct": "A",
+      "explanation": "Activity explorer surfaces the activities performed on sensitive and labeled items — label applied/changed, downgrades, files copied — giving insight into how data is being handled. It is not an encryption-key, sign-in, or billing tool."
+    }
+  },
+  {
+    "id": "c7c6b026-dd5c-4a47-af37-775daab9403e",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "question": "Across which locations does content explorer surface sensitive and labeled items? Select all that apply.",
+      "options": {
+        "A": "Exchange Online mailboxes",
+        "B": "SharePoint sites",
+        "C": "OneDrive accounts",
+        "D": "Items in Teams (via their underlying SharePoint sites)"
+      },
+      "correct": ["A", "B", "C", "D"],
+      "explanation": "Content explorer indexes and surfaces items in Exchange, SharePoint, and OneDrive; Teams content appears via the SharePoint team sites that back it. All four are covered."
+    }
+  },
+  {
+    "id": "8bf23f84-638a-4cce-8ce1-b4e053a6d421",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-1"],
+    "content": {
+      "question": "Which statement about built-in versus custom trainable classifiers is correct?",
+      "options": {
+        "A": "Built-in classifiers are ready to use for common categories, while custom classifiers are trained on your own sample content",
+        "B": "Custom classifiers require no sample data at all",
+        "C": "Built-in classifiers must be trained before first use",
+        "D": "Only custom classifiers can be used with auto-labeling"
+      },
+      "correct": "A",
+      "explanation": "Microsoft provides pre-trained built-in classifiers for common content categories; custom classifiers are trained on samples you supply to recognize organization-specific content. Custom classifiers do require samples, built-in ones are ready immediately, and both types can drive auto-labeling."
+    }
+  },
+  {
+    "id": "2cd26936-5110-41a0-8daa-d7650d5225e6",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "scenario": "An administrator wants to create a custom trainable classifier to recognize Contoso's internal research reports.",
+      "question": "What must they provide to seed the classifier?",
+      "options": {
+        "A": "A set of positive sample documents that strongly represent the category",
+        "B": "A single keyword that appears in every report",
+        "C": "The encryption key used for the reports",
+        "D": "A retention label applied to the reports"
+      },
+      "correct": "A",
+      "explanation": "A custom trainable classifier is seeded with positive sample content that represents the category, so the model learns its characteristics. It is not driven by one keyword, an encryption key, or a retention label."
+    }
+  },
+  {
+    "id": "12ce5abe-f36c-42e9-8466-d24ff0ef30ba",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-3"],
+    "content": {
+      "scenario": "An administrator is gathering seed content for a custom trainable classifier and asks how many sample items are needed.",
+      "question": "Which guidance is correct for seeding a custom trainable classifier?",
+      "options": {
+        "A": "Provide at least 50 strongly representative positive samples (up to a few hundred), stored where the classifier can read them",
+        "B": "Exactly one sample is sufficient",
+        "C": "Samples are optional; the classifier works with none",
+        "D": "At least 10,000 samples are required before training can begin"
+      },
+      "correct": "A",
+      "explanation": "Microsoft recommends seeding a custom trainable classifier with a minimum of about 50 positive samples (up to roughly 500) that clearly represent the category, placed in a location the service can access. One sample is too few, zero is not possible, and tens of thousands are not required."
+    }
+  },
+  {
+    "id": "b1118d05-c62d-4d32-accf-612855a9de1d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "question": "Which kinds of data are typically best detected by a sensitive information type rather than a trainable classifier? Select all that apply.",
+      "options": {
+        "A": "Credit-card numbers",
+        "B": "National ID / passport numbers",
+        "C": "Bank account numbers",
+        "D": "Documents that are 'resumes' by their overall nature"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Credit-card, national ID, and bank account numbers are structured, pattern-based values — ideal for SITs. Recognizing a document as a 'resume' by its overall nature is a category-recognition task better suited to a trainable classifier."
+    }
+  },
+  {
+    "id": "e92c4e67-4ce6-4c8b-b1c8-0fbfc6b36325",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "question": "In a sensitive information type, what does the confidence level represent?",
+      "options": {
+        "A": "How much corroborating evidence was found, indicating the likelihood that a match is a true positive",
+        "B": "How strongly the matched content is encrypted",
+        "C": "The retention period applied to the item",
+        "D": "The number of users who can open the item"
+      },
+      "correct": "A",
+      "explanation": "Confidence level reflects how much supporting evidence (keywords, proximity, format checks) accompanied the primary match, signalling the likelihood of a true positive. Higher confidence usually means fewer false positives. It has nothing to do with encryption strength, retention, or access counts."
+    }
+  },
+  {
+    "id": "e13a40ed-c01d-4902-b859-5e929e025e78",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "scenario": "Contoso wants to locate source code and resumes stored across the tenant, even though neither follows a fixed pattern. The team prefers not to build and train something from scratch if a ready option exists.",
+      "question": "What is the best first option?",
+      "options": {
+        "A": "Use the relevant built-in trainable classifiers (such as source code and resume)",
+        "B": "Write a regex SIT to match all source code",
+        "C": "Apply a retention label to every file in the tenant",
+        "D": "Use exact data match against a list of file names"
+      },
+      "correct": "A",
+      "explanation": "Microsoft provides built-in trainable classifiers for common categories like source code and resumes, so you can use them without training your own. Regex cannot reliably capture these varied formats, blanket retention does not identify content, and EDM matches exact known values, not categories."
+    }
+  },
+  {
+    "id": "f682bde9-4c49-46f2-8607-5afa0d7b2cfa",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-1"],
+    "content": {
+      "question": "Within Microsoft Purview Information Protection, which phase does data classification support?",
+      "options": {
+        "A": "Know your data",
+        "B": "Decommission your hardware",
+        "C": "Renew your certificates",
+        "D": "Archive your mailboxes"
+      },
+      "correct": "A",
+      "explanation": "Classification is the heart of the 'know your data' phase — discovering and categorizing sensitive content so you can then protect it and prevent loss. The other options are unrelated operational tasks."
+    }
+  },
+  {
+    "id": "01ec971f-9e2c-481f-9f22-653ae5a0b57b",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-3"],
+    "content": {
+      "scenario": "Leadership asks what the organization gains from investing in accurate data classification.",
+      "question": "Which are genuine benefits of accurate classification? Select all that apply.",
+      "options": {
+        "A": "It lets DLP, auto-labeling, and auto-apply retention target the right content",
+        "B": "It improves visibility into where sensitive data lives via the explorers",
+        "C": "Tuning reduces false positives and misses",
+        "D": "It guarantees no user will ever violate a policy"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Accurate classification drives downstream policies (DLP, auto-labeling, auto-apply retention), improves visibility through content/activity/data explorer, and — when tuned — reduces false positives and misses. It cannot guarantee users never violate policy; that is why detection and response controls also exist."
+    }
+  },
+  {
+    "id": "9b585a99-b7b5-4a52-a56b-1ec0800dad5d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Classify data for protection and governance",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:m365-compliance-information-classify-data", "path:ip", "primary-path:ip", "order:2", "level-2"],
+    "content": {
+      "scenario": "After seeding a custom trainable classifier, the administrator wants to improve its accuracy before publishing it.",
+      "question": "What is the recommended next step?",
+      "options": {
+        "A": "Test the classifier and validate its predictions, then retrain it with corrected examples",
+        "B": "Immediately delete the seed content so it cannot bias the model",
+        "C": "Publish it instantly without any testing",
+        "D": "Convert it into a sensitive information type"
+      },
+      "correct": "A",
+      "explanation": "You improve a custom classifier by testing it against additional items, confirming or correcting its predictions (true/false positives and negatives), and retraining until accuracy is acceptable. Deleting seed content, skipping testing, or converting it to a SIT are not part of the workflow."
+    }
+  }
+]

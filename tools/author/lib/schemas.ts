@@ -5,7 +5,9 @@ import Ajv2020, { type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const CONTRACTS_DIR = resolve(HERE, '..', '..', '..', 'specs', '001-supabase-schema-and-seed', 'contracts');
+// Single source of truth for the item schemas: the frontend admin schemas.
+// (tools/author/lib -> ../../.. = repo root -> frontend/src/lib/admin/schemas)
+const CONTRACTS_DIR = resolve(HERE, '..', '..', '..', 'frontend', 'src', 'lib', 'admin', 'schemas');
 
 const SCHEMA_FILES = {
   mcq: 'mcq.schema.json',

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchQuestions } from '../lib/questions/fetch';
 import { MIXED_QUIZ_LENGTH, pickRandom } from '../lib/questions/pick';
+import { DOMAIN_LABELS, isMultiSelect, correctLetters, gradeMcq } from '../lib/questions/types';
 import type { McqQuestion, Domain, OptionLetter } from '../lib/questions/types';
 import { useAppStore } from '../lib/store';
 import { computeNextReview } from '../lib/spacing';
@@ -24,8 +25,8 @@ function presentOptions(options: McqQuestion['content']['options']): Letter[] {
 interface Answer {
   questionId: string;
   domain: Domain;
-  chosen: Letter;
-  correct: Letter;
+  /** Single or multi-select graded to one boolean; set-equality for multi. */
+  isCorrect: boolean;
   elapsedSeconds: number;
 }
 
@@ -38,7 +39,10 @@ export default function QuizSessionPage() {
   const [questions, setQuestions] = useState<McqQuestion[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [idx, setIdx] = useState(0);
-  const [chosen, setChosen] = useState<Letter | null>(null);
+  // Letters the learner has picked for the current question. Single-answer
+  // items submit on the first click (a one-element selection); multi-select
+  // items accumulate picks until the learner presses Submit.
+  const [selected, setSelected] = useState<Letter[]>([]);
   const [showFeedback, setShowFeedback] = useState(false);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const questionStartedAt = useRef<number>(Date.now());
@@ -92,14 +96,15 @@ export default function QuizSessionPage() {
   }
 
   const q = questions[idx]!;
+  const multi = isMultiSelect(q.content.correct);
+  const correct = correctLetters(q.content.correct);
 
-  function submitAnswer(letter: Letter) {
-    if (showFeedback) return;
+  function grade(sel: Letter[]) {
+    if (showFeedback || sel.length === 0) return;
     const elapsed = Math.round((Date.now() - questionStartedAt.current) / 1000);
-    const correctLetter = q.content.correct;
-    setChosen(letter);
+    const isCorrect = gradeMcq(q.content.correct, sel);
+    setSelected(sel);
     setShowFeedback(true);
-    const isCorrect = letter === correctLetter;
     const entry = progress[q.id];
     const priorCorrect = entry?.timesCorrect ?? 0;
     const rating = isCorrect ? 'correct' : 'missed';
@@ -108,21 +113,29 @@ export default function QuizSessionPage() {
       rating,
       nextReview: computeNextReview({ rating, priorTimesCorrect: priorCorrect }),
     });
-    setAnswers((a) => [
-      ...a,
-      { questionId: q.id, domain: q.domain, chosen: letter, correct: correctLetter, elapsedSeconds: elapsed },
-    ]);
+    setAnswers((a) => [...a, { questionId: q.id, domain: q.domain, isCorrect, elapsedSeconds: elapsed }]);
+  }
+
+  function onOptionClick(letter: Letter) {
+    if (showFeedback) return;
+    if (multi) {
+      // Toggle the letter; feedback waits for the Submit button.
+      setSelected((s) => (s.includes(letter) ? s.filter((l) => l !== letter) : [...s, letter]));
+    } else {
+      // Single-answer: the click is the submission.
+      grade([letter]);
+    }
   }
 
   function nextQuestion() {
     setShowFeedback(false);
-    setChosen(null);
+    setSelected([]);
     questionStartedAt.current = Date.now();
     if (idx + 1 < questions!.length) {
       setIdx(idx + 1);
     } else {
       // Finish session
-      const correctCount = answers.filter((a) => a.chosen === a.correct).length;
+      const correctCount = answers.filter((a) => a.isCorrect).length;
       const scorePct = Math.round((correctCount / questions!.length) * 100);
       const durationSeconds = Math.round((Date.now() - startedAt) / 1000);
       addXp(correctCount * 10 + 50);
@@ -146,6 +159,7 @@ export default function QuizSessionPage() {
         <span>
           Q {idx + 1} / {questions.length}
         </span>
+        {multi && <span className="text-fg-muted">Select all that apply</span>}
       </div>
       <div
         className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-divider"
@@ -157,37 +171,58 @@ export default function QuizSessionPage() {
         <div className="h-full bg-accent transition-all" style={{ width: `${((idx + 1) / questions.length) * 100}%` }} />
       </div>
 
+      {q.content.scenario && (
+        <div className="mb-3 whitespace-pre-line rounded-md bg-bg-elevated/60 p-3 text-sm leading-relaxed text-fg-muted">
+          {q.content.scenario}
+        </div>
+      )}
       <h2 className="text-lg font-medium leading-snug">{q.content.question}</h2>
 
       <div className="mt-4 grid gap-2">
         {presentOptions(q.content.options).map((letter) => {
           const text = q.content.options[letter]!;
+          const picked = selected.includes(letter);
           let cls = 'bg-bg-elevated text-fg';
           if (showFeedback) {
-            if (letter === q.content.correct) cls = 'bg-success/20 text-success ring-1 ring-success';
-            else if (letter === chosen) cls = 'bg-error/20 text-error ring-1 ring-error';
+            if (correct.includes(letter)) cls = 'bg-success/20 text-success ring-1 ring-success';
+            else if (picked) cls = 'bg-error/20 text-error ring-1 ring-error';
+          } else if (multi && picked) {
+            cls = 'bg-accent/15 text-fg ring-1 ring-accent';
           }
           return (
             <button
               key={letter}
               type="button"
               disabled={showFeedback}
-              onClick={() => submitAnswer(letter)}
+              aria-pressed={multi ? picked : undefined}
+              onClick={() => onOptionClick(letter)}
               className={`flex items-start gap-3 rounded-md px-4 py-3 text-left text-sm font-medium ${cls}`}
             >
               <span className="font-bold">{letter}.</span>
               <span className="flex-1">{text}</span>
+              {multi && !showFeedback && (
+                <span className="text-xs text-fg-muted">{picked ? '✓' : ''}</span>
+              )}
             </button>
           );
         })}
       </div>
 
+      {multi && !showFeedback && (
+        <button
+          type="button"
+          disabled={selected.length === 0}
+          onClick={() => grade(selected)}
+          className="mt-3 w-full rounded-md bg-accent px-4 py-2 font-semibold text-accent-fg disabled:opacity-50"
+        >
+          Submit answer
+        </button>
+      )}
+
       {showFeedback && (
         <div className="mt-4 rounded-md bg-bg-elevated p-4">
           <p className="text-sm">
-            <strong>
-              {chosen === q.content.correct ? 'Correct.' : 'Not quite.'}
-            </strong>{' '}
+            <strong>{gradeMcq(q.content.correct, selected) ? 'Correct.' : 'Not quite.'}</strong>{' '}
             {q.content.explanation}
           </p>
           <SourceLine topic={q.topic} tags={q.tags} />
@@ -205,7 +240,7 @@ export default function QuizSessionPage() {
 }
 
 function ResultsScreen({ answers, totalElapsed }: { answers: Answer[]; totalElapsed: number }) {
-  const correct = answers.filter((a) => a.chosen === a.correct).length;
+  const correct = answers.filter((a) => a.isCorrect).length;
   const total = answers.length;
   const scorePct = Math.round((correct / total) * 100);
   const byDomain = computeDomainBreakdown(answers);
@@ -222,7 +257,7 @@ function ResultsScreen({ answers, totalElapsed }: { answers: Answer[]; totalElap
         <ul className="mt-3 space-y-2">
           {byDomain.map((row) => (
             <li key={row.domain} className="flex items-center justify-between text-sm">
-              <span className="capitalize">{row.domain.replace('-', ' & ')}</span>
+              <span>{DOMAIN_LABELS[row.domain]}</span>
               <span className={row.weak ? 'text-warning' : 'text-fg-muted'}>
                 {row.correct}/{row.total} — {row.pct}%{row.weak ? ' · weak' : ''}
               </span>
@@ -243,7 +278,7 @@ function ResultsScreen({ answers, totalElapsed }: { answers: Answer[]; totalElap
             <p className="text-sm font-semibold text-warning">Review missed →</p>
             <p className="mt-1 text-xs text-fg-muted">
               Open a code-review session pre-filtered to your weak {weakDomains.length === 1 ? 'domain' : 'domains'}:{' '}
-              {weakDomains.map((d) => d.replace(/-/g, ' ')).join(', ')}.
+              {weakDomains.map((d) => DOMAIN_LABELS[d]).join(', ')}.
             </p>
           </Link>
         );
@@ -274,7 +309,7 @@ export function computeDomainBreakdown(answers: Answer[]): DomainRow[] {
   for (const a of answers) {
     const prev = map.get(a.domain) ?? { total: 0, correct: 0 };
     prev.total += 1;
-    if (a.chosen === a.correct) prev.correct += 1;
+    if (a.isCorrect) prev.correct += 1;
     map.set(a.domain, prev);
   }
   const rows: DomainRow[] = [];

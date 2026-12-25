@@ -10,6 +10,14 @@
         "npx", "--yes", "pnpm@10.33.0", "-C", "frontend", "dev", "--port", "5173", "--strictPort"
       ],
       "port": 5173
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--yes", "pnpm@10.33.0", "-C", "frontend", "dev", "--port", "5173", "--strictPort"
+      ],
+      "port": 5173
     }
   ]
 }
