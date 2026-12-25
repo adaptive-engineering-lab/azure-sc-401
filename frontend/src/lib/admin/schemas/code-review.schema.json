@@ -57,10 +57,9 @@
   "$defs": {
     "domain": {
       "enum": [
-        "domain-one",
-        "domain-two",
-        "domain-three",
-        "domain-four"
+        "information-protection",
+        "dlp-retention",
+        "risk-management"
       ]
     },
     "source": { "enum": ["bank", "ai-generated"] }

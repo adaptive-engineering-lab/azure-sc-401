@@ -4,11 +4,11 @@ import { anonClient } from '../../tools/test-helpers/clients.js';
 describe('Question queries — anonymous, filtered reads (T011 / FR-013, US1 acceptance)', () => {
   const client = anonClient();
 
-  it('Scenario 1: domain-one returns items with complete metadata', async () => {
+  it('Scenario 1: information-protection returns items with complete metadata', async () => {
     const { data, error } = await client
       .from('questions')
       .select('id, type, domain, topic, difficulty, source, content')
-      .eq('domain', 'domain-one');
+      .eq('domain', 'information-protection');
     expect(error).toBeNull();
     const rows = data ?? [];
     expect(rows.length).toBeGreaterThan(0);
@@ -59,7 +59,7 @@ describe('Question queries — anonymous, filtered reads (T011 / FR-013, US1 acc
     const { data } = await client.from('questions').select('domain, type');
     const rows = (data ?? []) as Array<{ domain: string; type: string }>;
     expect(rows.length).toBeGreaterThan(0);
-    const domains = ['domain-one', 'domain-two', 'domain-three', 'domain-four'];
+    const domains = ['information-protection', 'dlp-retention', 'risk-management'];
     const types = ['mcq', 'code-review'];
     for (const r of rows) {
       expect(domains, `unknown domain ${r.domain}`).toContain(r.domain);
@@ -71,13 +71,13 @@ describe('Question queries — anonymous, filtered reads (T011 / FR-013, US1 acc
     const { data, error } = await client
       .from('questions')
       .select('id, type, domain, difficulty')
-      .eq('domain', 'domain-one')
+      .eq('domain', 'information-protection')
       .eq('type', 'mcq')
       .eq('difficulty', 2);
     expect(error).toBeNull();
     expect((data ?? []).length).toBeGreaterThanOrEqual(1);
     for (const row of data ?? []) {
-      expect(row.domain).toBe('domain-one');
+      expect(row.domain).toBe('information-protection');
       expect(row.type).toBe('mcq');
       expect(row.difficulty).toBe(2);
     }

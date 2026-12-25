@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { anonClient } from '../../tools/test-helpers/clients.js';
 
-const DOMAINS = ['domain-one', 'domain-two', 'domain-three', 'domain-four'] as const;
+const DOMAINS = ['information-protection', 'dlp-retention', 'risk-management'] as const;
 
 const TYPES = ['mcq', 'code-review'] as const;
 

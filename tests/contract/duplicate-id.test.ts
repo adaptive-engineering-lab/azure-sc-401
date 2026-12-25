@@ -5,7 +5,7 @@ function makeItem(id: string, overrides: Partial<QuestionItem> = {}): QuestionIt
   return {
     id,
     type: 'mcq',
-    domain: 'domain-two',
+    domain: 'dlp-retention',
     topic: 'blob',
     difficulty: 1,
     source: 'bank',

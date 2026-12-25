@@ -1,7 +1,7 @@
 import type { Domain } from '../questions/types';
 import type { GuestProgressMap, GuestSession } from '../store';
 
-const DOMAINS: Domain[] = ['domain-one', 'domain-two', 'domain-three', 'domain-four'];
+const DOMAINS: Domain[] = ['information-protection', 'dlp-retention', 'risk-management'];
 
 export interface DomainStat {
   domain: Domain;
@@ -20,10 +20,9 @@ export function computeDomainStats(
   questionDomains: Record<string, Domain>,
 ): DomainStat[] {
   const tally: Record<Domain, { seen: number; correct: number }> = {
-    'domain-one': { seen: 0, correct: 0 },
-    'domain-two': { seen: 0, correct: 0 },
-    'domain-three': { seen: 0, correct: 0 },
-    'domain-four': { seen: 0, correct: 0 },
+    'information-protection': { seen: 0, correct: 0 },
+    'dlp-retention': { seen: 0, correct: 0 },
+    'risk-management': { seen: 0, correct: 0 },
   };
   for (const p of Object.values(progress)) {
     const dom = questionDomains[p.questionId];

@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Study App',
-        short_name: 'Study',
-        description: 'Mobile-first study app — quizzes with explanations.',
+        name: 'SC-401 Study',
+        short_name: 'SC-401',
+        description: 'Mobile-first study app for Microsoft SC-401 — quizzes with explanations.',
         theme_color: '#0078D4',
         background_color: '#0f172a',
         display: 'standalone',

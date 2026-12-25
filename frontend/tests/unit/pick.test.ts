@@ -6,7 +6,7 @@ function mkMcq(id: string, difficulty: 1 | 2 | 3 = 1): McqQuestion {
   return {
     id,
     type: 'mcq',
-    domain: 'domain-two',
+    domain: 'dlp-retention',
     topic: 'Module topic one',
     difficulty,
     content: {

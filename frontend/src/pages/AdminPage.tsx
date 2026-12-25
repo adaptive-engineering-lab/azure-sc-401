@@ -427,7 +427,7 @@ function makeBlank(type: ItemType): NewQuestionInput {
   if (type === 'mcq') {
     return {
       type: 'mcq',
-      domain: 'domain-two',
+      domain: 'dlp-retention',
       topic: '',
       difficulty: 1,
       source: 'bank',
@@ -436,7 +436,7 @@ function makeBlank(type: ItemType): NewQuestionInput {
   }
   return {
     type: 'code-review',
-    domain: 'domain-two',
+    domain: 'dlp-retention',
     topic: '',
     difficulty: 1,
     source: 'bank',

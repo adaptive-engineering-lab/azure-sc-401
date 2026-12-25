@@ -1,72 +1,78 @@
 {
   "exams": [
     {
-      "code": "EXAM-000",
-      "title": "Your Exam Title",
-      "certificationTitle": "Your Certification Title",
-      "level": "Beginner",
+      "code": "SC-401",
+      "title": "Administering Information Security in Microsoft 365",
+      "certificationTitle": "Microsoft Certified: Information Security Administrator Associate",
+      "level": "Intermediate",
       "passMark": 700,
-      "productionUrl": "your-exam.yourdomain.com",
-      "skillsMeasuredAsOf": "2026-01-01",
+      "productionUrl": "sc-401.yourdomain.com",
+      "skillsMeasuredAsOf": "2026-10-28",
 
       "domains": [
         {
-          "slug": "domain-one",
-          "label": "Domain One",
-          "weight": "25-30",
-          "topics": ["Topic A", "Topic B", "Topic C"]
+          "slug": "information-protection",
+          "label": "Information Protection",
+          "weight": "30-35",
+          "topics": [
+            "Data classification (SITs, EDM, trainable classifiers, fingerprinting, OCR)",
+            "Sensitivity labels and label policies in Microsoft Purview",
+            "Information protection for Windows, file shares, and Exchange",
+            "Microsoft Purview Message Encryption and Advanced Message Encryption"
+          ]
         },
         {
-          "slug": "domain-two",
-          "label": "Domain Two",
-          "weight": "25-30",
-          "topics": ["Topic A", "Topic B", "Topic C"]
+          "slug": "dlp-retention",
+          "label": "Data Loss Prevention & Retention",
+          "weight": "30-35",
+          "topics": [
+            "Data loss prevention policies (incl. Adaptive Protection, precedence)",
+            "Microsoft Purview Endpoint DLP and just-in-time protection",
+            "Retention labels, retention policies, and data lifecycle management"
+          ]
         },
         {
-          "slug": "domain-three",
-          "label": "Domain Three",
-          "weight": "25-30",
-          "topics": ["Topic A", "Topic B", "Topic C"]
-        },
-        {
-          "slug": "domain-four",
-          "label": "Domain Four",
-          "weight": "15-20",
-          "topics": ["Topic A", "Topic B", "Topic C"]
+          "slug": "risk-management",
+          "label": "Risks, Alerts & Activities",
+          "weight": "30-35",
+          "topics": [
+            "Microsoft Purview Insider Risk Management",
+            "Security alerts and activities (Audit, Activity explorer, eDiscovery)",
+            "Protect data used by AI services (DSPM for AI)"
+          ]
         }
       ],
 
       "learningPaths": [
         {
-          "id": "lp1",
-          "title": "Learning Path One",
-          "url": "https://example.com/learning-path-one",
-          "moduleCount": 1,
-          "domains": ["domain-one"]
+          "id": "ip",
+          "title": "Implement Microsoft Purview Information Protection",
+          "url": "https://learn.microsoft.com/training/paths/purview-implement-information-protection/",
+          "moduleCount": 9,
+          "domains": ["information-protection"]
         },
         {
-          "id": "lp2",
-          "title": "Learning Path Two",
-          "url": "https://example.com/learning-path-two",
-          "moduleCount": 1,
-          "domains": ["domain-two"]
+          "id": "dlp",
+          "title": "Implement and manage Microsoft Purview Data Loss Prevention",
+          "url": "https://learn.microsoft.com/training/paths/purview-implement-manage-dlp/",
+          "moduleCount": 5,
+          "domains": ["dlp-retention"]
         },
         {
-          "id": "lp3",
-          "title": "Learning Path Three",
-          "url": "https://example.com/learning-path-three",
-          "moduleCount": 1,
-          "domains": ["domain-three", "domain-four"]
+          "id": "irm",
+          "title": "Implement and manage Microsoft Purview Insider Risk Management",
+          "url": "https://learn.microsoft.com/training/paths/purview-implement-insider-risk-management/",
+          "moduleCount": 5,
+          "domains": ["risk-management"]
         }
       ],
 
       "questionTargets": {
         "total": 0,
         "perDomain": {
-          "domain-one": 0,
-          "domain-two": 0,
-          "domain-three": 0,
-          "domain-four": 0
+          "information-protection": 0,
+          "dlp-retention": 0,
+          "risk-management": 0
         },
         "byType": {
           "mcq": 0,

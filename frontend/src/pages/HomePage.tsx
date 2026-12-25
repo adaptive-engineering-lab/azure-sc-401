@@ -23,13 +23,13 @@ export default function HomePage() {
       <div className="grid gap-8 xl:grid-cols-[3fr,2fr] xl:items-start xl:gap-12">
         <div>
           <header className="mb-6">
-            <p className="text-sm font-medium text-accent">Study App</p>
+            <p className="text-sm font-medium text-accent">SC-401 Study</p>
             <h1 className="mt-1 text-3xl font-bold leading-tight xl:text-4xl">
-              Exam Prep
+              Information Security Admin Exam Prep
             </h1>
             <p className="mt-3 text-fg-muted">
-              Quizzes across all exam domains, each answer with an explanation.
-              Study in short sessions; come back tomorrow.
+              Quizzes across all three SC-401 skill areas, each answer with an
+              explanation. Study in short sessions; come back tomorrow.
             </p>
             {!countsLoading && bankSize > 0 && (
               <p className="mt-3 text-xs text-fg-muted">

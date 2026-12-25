@@ -1,12 +1,20 @@
-# Study App Template
+# SC-401 Study
 
-A blank, mobile-first **study / quiz Progressive Web App** — a starting point
-for building a new app. Multiple-choice quizzes and code-review drills across
-configurable domains, with spaced repetition, a daily review queue, progress
-dashboards, auth, and a cosmetic Pro tier. Works offline once installed.
+A mobile-first **study / quiz Progressive Web App** for Microsoft exam
+**SC-401 — Administering Information Security in Microsoft 365**. Multiple-choice
+quizzes and code-review drills across the three SC-401 skill areas, with spaced
+repetition, a daily review queue, progress dashboards, auth, and a cosmetic Pro
+tier. Works offline once installed.
 
-The question bank is **empty** and all subject-specific taxonomy is
-**placeholder**. Fill it in to make it your own.
+The taxonomy (domains, topics, weights, learning paths) in `exams.config.json`
+and throughout the app is set for SC-401, but the **question bank is still
+empty** — authoring the questions is the main remaining task. The three domains:
+
+| Slug | Domain | Weight |
+|---|---|---|
+| `information-protection` | Information Protection | 30–35% |
+| `dlp-retention` | Data Loss Prevention & Retention | 30–35% |
+| `risk-management` | Risks, Alerts & Activities | 30–35% |
 
 ---
 

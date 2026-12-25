@@ -37,7 +37,7 @@ function reset() {
 const itemA = {
   id: 'a',
   type: 'mcq' as const,
-  domain: 'domain-two',
+  domain: 'dlp-retention',
   topic: 't',
   difficulty: 1,
   source: 'bank' as const,
@@ -90,7 +90,7 @@ describe('useAdminQuestionsStore', () => {
     await useAdminQuestionsStore
       .getState()
       .create(
-        { type: 'mcq', domain: 'domain-two', topic: 't', difficulty: 1, source: 'bank', content: { question: 'q', options: { A: 'a', B: 'b' }, correct: 'A', explanation: 'e' } },
+        { type: 'mcq', domain: 'dlp-retention', topic: 't', difficulty: 1, source: 'bank', content: { question: 'q', options: { A: 'a', B: 'b' }, correct: 'A', explanation: 'e' } },
         'reviewer',
       );
 

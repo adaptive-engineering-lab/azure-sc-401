@@ -12,10 +12,9 @@ import { anonClient } from '../../tools/test-helpers/clients.js';
  */
 
 const DOMAINS = [
-  'domain-one',
-  'domain-two',
-  'domain-three',
-  'domain-four',
+  'information-protection',
+  'dlp-retention',
+  'risk-management',
 ] as const;
 
 const SAMPLES = 20;

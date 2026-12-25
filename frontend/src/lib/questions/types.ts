@@ -1,27 +1,23 @@
 export type Domain =
-  | 'domain-one'
-  | 'domain-two'
-  | 'domain-three'
-  | 'domain-four';
+  | 'information-protection'
+  | 'dlp-retention'
+  | 'risk-management';
 
 export const DOMAINS: Domain[] = [
-  'domain-one',
-  'domain-two',
-  'domain-three',
-  'domain-four',
+  'information-protection',
+  'dlp-retention',
+  'risk-management',
 ];
 
 /**
- * Human-readable domain names shown in the UI. Replace these placeholders
- * with the real domains for your subject (keep the slug keys in sync with the
- * `Domain` union above, the DB `questions_domain_chk` constraint, and
- * exams.config.json).
+ * Human-readable domain names shown in the UI. These are the three SC-401
+ * skill areas (keep the slug keys in sync with the `Domain` union above, the
+ * DB `questions_domain_chk` constraint, and exams.config.json).
  */
 export const DOMAIN_LABELS: Record<Domain, string> = {
-  'domain-one': 'Domain One',
-  'domain-two': 'Domain Two',
-  'domain-three': 'Domain Three',
-  'domain-four': 'Domain Four',
+  'information-protection': 'Information Protection',
+  'dlp-retention': 'Data Loss Prevention & Retention',
+  'risk-management': 'Risks, Alerts & Activities',
 };
 
 export type OptionLetter = 'A' | 'B' | 'C' | 'D';
@@ -74,9 +70,9 @@ export interface BaseQuestion {
  * path there, add it here too. Placeholders — replace per subject.
  */
 export const LEARNING_PATHS: Record<string, string> = {
-  lp1: 'Learning Path One',
-  lp2: 'Learning Path Two',
-  lp3: 'Learning Path Three',
+  ip: 'Implement Microsoft Purview Information Protection',
+  dlp: 'Implement and manage Microsoft Purview Data Loss Prevention',
+  irm: 'Implement and manage Microsoft Purview Insider Risk Management',
 };
 
 /**

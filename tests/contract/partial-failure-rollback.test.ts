@@ -62,11 +62,11 @@ describe('Partial-failure rollback', () => {
 
   it('aborts the whole batch when item #3 violates a CHECK constraint', async () => {
     const items = [
-      buildRow(newIds[0]!, { domain: 'domain-two' }),
-      buildRow(newIds[1]!, { domain: 'domain-three' }),
+      buildRow(newIds[0]!, { domain: 'dlp-retention' }),
+      buildRow(newIds[1]!, { domain: 'risk-management' }),
       buildRow(newIds[2]!, { domain: 'not-a-domain' }), // violates questions_domain_chk
-      buildRow(newIds[3]!, { domain: 'domain-one' }),
-      buildRow(newIds[4]!, { domain: 'domain-two' }),
+      buildRow(newIds[3]!, { domain: 'information-protection' }),
+      buildRow(newIds[4]!, { domain: 'dlp-retention' }),
     ];
 
     const { error } = await admin.rpc('seed_upsert_questions', { items });

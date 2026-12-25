@@ -20,10 +20,9 @@ create table public.questions (
 
   constraint questions_domain_chk
     check (domain in (
-      'domain-one',
-      'domain-two',
-      'domain-three',
-      'domain-four'
+      'information-protection',
+      'dlp-retention',
+      'risk-management'
     )),
 
   constraint questions_source_chk

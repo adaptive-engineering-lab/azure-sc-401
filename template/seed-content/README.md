@@ -94,11 +94,11 @@ A minimal valid flashcard:
   {
     "id": "11111111-1111-4111-8111-000000000001",
     "type": "flashcard",
-    "domain": "domain-one",
-    "topic": "Topic A",
+    "domain": "information-protection",
+    "topic": "Sensitivity labels and label policies in Microsoft Purview",
     "difficulty": 1,
     "source": "bank",
-    "tags": ["domain-one", "topic-a", "level-1"],
+    "tags": ["information-protection", "sensitivity-labels", "level-1"],
     "content": {
       "front": "Front of the card (the prompt).",
       "back": "Back of the card (the answer)."
@@ -114,7 +114,7 @@ If you have an Anthropic API key, draft items in batches:
 ```bash
 ANTHROPIC_API_KEY=sk-ant-... \
 pnpm -C tools/author cli draft \
-  --type=mcq --domain=domain-one --topic="Topic A" \
+  --type=mcq --domain=information-protection --topic="Sensitivity labels and label policies in Microsoft Purview" \
   --difficulty=1 --count=10
 
 # Review the file at tools/author/drafts/<date>-<type>-<topic>.json

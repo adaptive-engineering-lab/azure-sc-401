@@ -17,10 +17,10 @@ const { data: mcq } = await client
   .from('questions')
   .select('topic, content')
   .eq('type', 'mcq')
-  .eq('domain', 'domain-one')
+  .eq('domain', 'information-protection')
   .limit(1)
   .single();
-console.log('\n=== Sample MCQ (domain-one) ===');
+console.log('\n=== Sample MCQ (information-protection) ===');
 const mc = mcq!.content as {
   question: string;
   options: Record<string, string>;
@@ -36,10 +36,10 @@ const { data: cr } = await client
   .from('questions')
   .select('topic, content')
   .eq('type', 'code-review')
-  .eq('domain', 'domain-two')
+  .eq('domain', 'dlp-retention')
   .limit(1)
   .single();
-console.log('\n=== Sample code-review (domain-two) ===');
+console.log('\n=== Sample code-review (dlp-retention) ===');
 const c = cr!.content as {
   sub_mode: string;
   language: string;

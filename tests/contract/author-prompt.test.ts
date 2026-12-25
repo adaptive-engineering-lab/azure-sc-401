@@ -6,7 +6,7 @@ const SCHEMA_STUB = { title: 'stub' };
 describe('Author prompt builder — grounded vs. ungrounded', () => {
   it('falls back to authoritative documentation when no source files are provided', () => {
     const prompt = buildPrompt(
-      { type: 'mcq', domain: 'domain-two', topic: 'topic-b', difficulty: 2, count: 5 },
+      { type: 'mcq', domain: 'dlp-retention', topic: 'topic-b', difficulty: 2, count: 5 },
       SCHEMA_STUB,
       [],
       [],
@@ -17,7 +17,7 @@ describe('Author prompt builder — grounded vs. ungrounded', () => {
 
   it('inlines source-file contents and tells Claude they are authoritative', () => {
     const prompt = buildPrompt(
-      { type: 'mcq', domain: 'domain-one', topic: 'topic-a', difficulty: 1, count: 3 },
+      { type: 'mcq', domain: 'information-protection', topic: 'topic-a', difficulty: 1, count: 3 },
       SCHEMA_STUB,
       [],
       [
@@ -35,13 +35,13 @@ describe('Author prompt builder — grounded vs. ungrounded', () => {
 
   it('still injects schema, domain, topic, and difficulty regardless of source mode', () => {
     const prompt = buildPrompt(
-      { type: 'code-review', domain: 'domain-one', topic: 'topic-c', difficulty: 3, count: 7 },
+      { type: 'code-review', domain: 'information-protection', topic: 'topic-c', difficulty: 3, count: 7 },
       SCHEMA_STUB,
       ['00000000-0000-4000-8000-000000000001'],
       [],
     );
     expect(prompt).toMatch(/Create 7 code-review items/);
-    expect(prompt).toMatch(/Domain: domain-one/);
+    expect(prompt).toMatch(/Domain: information-protection/);
     expect(prompt).toMatch(/Topic: topic-c/);
     expect(prompt).toMatch(/Difficulty: 3/);
     expect(prompt).toMatch(/00000000-0000-4000-8000-000000000001/);
