@@ -821,5 +821,827 @@
       "correct": "A",
       "explanation": "You improve a custom classifier by testing it against additional items, confirming or correcting its predictions (true/false positives and negatives), and retraining until accuracy is acceptable. Deleting seed content, skipping testing, or converting it to a SIT are not part of the workflow."
     }
+  },
+  {
+    "id": "298e3430-824f-4472-9630-b6cbc7b38f9e",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-1"],
+    "content": {
+      "question": "What is the primary purpose of Microsoft Purview Information Protection Reports?",
+      "options": {
+        "A": "To provide pre-built insights into classification and protection trends, such as label adoption and auto-labeling coverage",
+        "B": "To encrypt every labeled document automatically",
+        "C": "To replace sensitivity labels with retention labels",
+        "D": "To block users from sharing files externally"
+      },
+      "correct": "A",
+      "explanation": "Information Protection Reports surface pre-built insights — sensitivity label distribution and adoption, auto-labeling policy coverage, and label activity — so admins can assess trends. They report on the environment; they do not themselves encrypt, relabel, or block sharing."
+    }
+  },
+  {
+    "id": "a5f00ca9-f0a0-4f49-ba28-76a319cc3805",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "question": "Over what time window do the Microsoft Purview posture (Information Protection and DLP) reports present their data?",
+      "options": {
+        "A": "A rolling 30-day window",
+        "B": "The last 24 hours only",
+        "C": "The entire history of the tenant",
+        "D": "A fixed calendar year"
+      },
+      "correct": "A",
+      "explanation": "Purview posture reports are based on a rolling 30-day data window, so they reflect recent trends rather than all-time history or a single day."
+    }
+  },
+  {
+    "id": "ead134cc-f9e1-4beb-8239-2a4abab7fae3",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "Leadership asks whether sensitivity-label adoption is improving across the organization and how much content auto-labeling is covering.",
+      "question": "Which Microsoft Purview feature answers this most directly?",
+      "options": {
+        "A": "Information Protection Reports",
+        "B": "A single item's history in Content explorer",
+        "C": "A DLP policy simulation",
+        "D": "The Microsoft Entra sign-in logs"
+      },
+      "correct": "A",
+      "explanation": "Information Protection Reports aggregate label adoption and auto-labeling coverage across the org — exactly the trend question asked. Content explorer inspects specific items, DLP simulation tests a policy, and Entra sign-in logs cover authentication."
+    }
+  },
+  {
+    "id": "9183331b-4325-41fe-990d-48c953d226a5",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-1"],
+    "content": {
+      "question": "What does Content explorer let an administrator do?",
+      "options": {
+        "A": "See where labeled and sensitive items reside and view the items, filtered by label or sensitive information type",
+        "B": "Write new DLP policies",
+        "C": "Rotate the tenant's encryption keys",
+        "D": "Approve pending retention dispositions"
+      },
+      "correct": "A",
+      "explanation": "Content explorer indexes sensitive and labeled items so you can see where they are stored and natively view them, filtered by sensitivity label, retention label, or SIT. It is a review tool, not a policy editor, key manager, or disposition queue."
+    }
+  },
+  {
+    "id": "763990d9-e245-44b6-bff5-041bf3772986",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-3"],
+    "content": {
+      "scenario": "You are granting least-privilege access to Content explorer. One analyst should see the list of items and their locations; another should additionally read the contents of those items.",
+      "question": "Which statements about the Content explorer role groups are correct? Select all that apply.",
+      "options": {
+        "A": "Content Explorer List viewer lets a user see each item and its location in list view",
+        "B": "Content Explorer Content viewer lets a user view the contents of each item",
+        "C": "These permissions supersede the permissions locally assigned to the items",
+        "D": "A single 'Content Explorer Admin' role grants both list and content access by default"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "List viewer grants item/location visibility; Content viewer grants reading item contents; both supersede local item permissions, which is why access is tightly controlled. There is no single combined 'Content Explorer Admin' role that grants both by default — they are separate role groups."
+    }
+  },
+  {
+    "id": "27fd22b7-5029-491b-b06e-f27531b07595",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "A compliance officer needs to find exactly where documents carrying the 'Confidential' sensitivity label are currently stored across SharePoint, OneDrive, and Exchange.",
+      "question": "Which tool should they use?",
+      "options": {
+        "A": "Content explorer",
+        "B": "Activity explorer",
+        "C": "Information Protection Reports",
+        "D": "A trainable classifier"
+      },
+      "correct": "A",
+      "explanation": "Content explorer shows where labeled and sensitive items reside and lets you filter by the 'Confidential' label to list their locations. Activity explorer shows actions over time, reports show trends, and a trainable classifier detects categories rather than locating stored items."
+    }
+  },
+  {
+    "id": "489a855f-18be-4cf8-9658-9edea6b9275d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "In Content explorer, an analyst opens an item that is encrypted by a sensitivity label.",
+      "question": "What behavior should they expect?",
+      "options": {
+        "A": "The document preview is unavailable and download is disabled to mitigate security risks",
+        "B": "The document is automatically decrypted for viewing",
+        "C": "The label is removed so the file can be read",
+        "D": "The item is permanently deleted"
+      },
+      "correct": "A",
+      "explanation": "When an item is encrypted, Content explorer cannot show the preview and disables download, reducing the risk of exposing protected content. It never strips the label, auto-decrypts, or deletes the item."
+    }
+  },
+  {
+    "id": "78ce12d5-7fa4-4532-ac5f-71e4917b59de",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "question": "What is Data explorer used for in Microsoft Purview?",
+      "options": {
+        "A": "To review items that have classification matches and see where those items are located",
+        "B": "To send encrypted email",
+        "C": "To author sensitivity labels",
+        "D": "To configure Conditional Access policies"
+      },
+      "correct": "A",
+      "explanation": "Data explorer (under Information Protection > Explorers) lets you review items with classification matches and their locations. It is a review surface, not a tool for sending mail, creating labels, or configuring access policies."
+    }
+  },
+  {
+    "id": "dff75f69-2344-40fe-a902-d0e88ee3e3ab",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "After creating a new trainable classifier, an analyst wants to review which items it matched and where those items live, to judge the classifier's accuracy.",
+      "question": "Which tool is the best fit?",
+      "options": {
+        "A": "Data explorer",
+        "B": "Information Protection Reports",
+        "C": "The Microsoft Entra audit log",
+        "D": "A retention label policy"
+      },
+      "correct": "A",
+      "explanation": "Data explorer surfaces items with classification matches and their locations, letting the analyst inspect what the classifier caught. Reports show aggregate trends, the Entra audit log tracks directory changes, and retention policies govern lifecycle."
+    }
+  },
+  {
+    "id": "a4e8f6e5-0fd6-4705-ae05-4045ce5a4810",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-3"],
+    "content": {
+      "scenario": "You are tailoring access to Data explorer for an investigations team.",
+      "question": "Which statements about the Data explorer role groups are correct? Select all that apply.",
+      "options": {
+        "A": "Data Explorer List viewer lets a user see each item and its location in list view",
+        "B": "Data Explorer Content viewer is required to view the contents of the items",
+        "C": "The two role groups are independent and their permissions are not cumulative",
+        "D": "Granting List viewer automatically grants the ability to read item contents"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "List viewer shows items and locations; Content viewer is needed to read contents; the two are independent and non-cumulative, so List viewer alone does not grant content access. You assign exactly the level each user needs."
+    }
+  },
+  {
+    "id": "cf82bb85-15e4-4b76-be01-a3768e140354",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-1"],
+    "content": {
+      "question": "What does Activity explorer primarily provide?",
+      "options": {
+        "A": "A view of activities related to sensitive and labeled data over time, such as label changes and sharing",
+        "B": "A list of every mailbox's storage quota",
+        "C": "The tenant's billing invoices",
+        "D": "A catalog of installed browser extensions"
+      },
+      "correct": "A",
+      "explanation": "Activity explorer is a single pane of glass for activities on sensitive/labeled data over time — label changes, downgrades, external sharing, DLP and Endpoint DLP events, auto-labeling. It is not a quota, billing, or extension inventory."
+    }
+  },
+  {
+    "id": "3ea7b951-ef5c-4c88-948f-dfef908e8064",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "A security analyst suspects a user downgraded several documents from 'Confidential' to 'General' and then shared them externally, and wants to confirm who did what and when.",
+      "question": "Which tool should they use to investigate these actions?",
+      "options": {
+        "A": "Activity explorer",
+        "B": "Content explorer",
+        "C": "Information Protection Reports",
+        "D": "A sensitive information type definition"
+      },
+      "correct": "A",
+      "explanation": "Activity explorer records activities over time — including label downgrades and external sharing — so the analyst can see who performed each action and when. Content explorer shows current locations, reports show trends, and a SIT definition is a detection rule."
+    }
+  },
+  {
+    "id": "7cd4f80e-735b-4641-ac8f-addbb6bc29ae",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-3"],
+    "content": {
+      "question": "Which activity signals can Activity explorer surface? Select all that apply.",
+      "options": {
+        "A": "Sensitivity label applied, changed, or downgraded",
+        "B": "Data loss prevention (DLP) rule matches",
+        "C": "Endpoint DLP and auto-labeling activities",
+        "D": "The results of a trainable classifier's training run"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Activity explorer aggregates label activities (including downgrades), DLP logs, Endpoint DLP, and auto-labeling events. The internal training run of a trainable classifier is part of classifier management, not an activity surfaced in Activity explorer."
+    }
+  },
+  {
+    "id": "290bd834-454b-4589-927c-4fb5274242b6",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "A new administrator wants a single high-level starting point that summarizes the locations of sensitive content and the most common sensitive information types and labels, before drilling into specifics.",
+      "question": "Which surface should they start from?",
+      "options": {
+        "A": "The data classification Overview page",
+        "B": "An individual DLP rule's XML",
+        "C": "The Exchange message trace",
+        "D": "A single user's mailbox folder"
+      },
+      "correct": "A",
+      "explanation": "The data classification Overview summarizes where content resides and the most common SITs and labels — the right high-level starting point before using the explorers for detail. The other options are narrow, operational views."
+    }
+  },
+  {
+    "id": "0a97b43a-73fc-4634-8548-99311c61cb37",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "When assigning access to the explorers, your security team follows Microsoft's guidance.",
+      "question": "What principle should guide the role assignment?",
+      "options": {
+        "A": "Grant the role with the least privilege required for the person's responsibilities",
+        "B": "Give everyone Global Administrator for convenience",
+        "C": "Assign Content viewer to all help-desk staff by default",
+        "D": "Disable role-based access control for the explorers"
+      },
+      "correct": "A",
+      "explanation": "Because the explorers can expose the contents of sensitive items, Microsoft recommends least-privilege assignment — give only the access each role needs. Blanket Global Administrator or Content viewer access, or disabling RBAC, would over-expose sensitive data."
+    }
+  },
+  {
+    "id": "5efca152-1211-4669-a084-bf62cccfb2b0",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-3"],
+    "content": {
+      "question": "Which Microsoft Entra roles can be assigned to grant access to the Content explorer tab (without necessarily granting access to item contents)? Select all that apply.",
+      "options": {
+        "A": "Compliance administrator",
+        "B": "Security administrator",
+        "C": "Compliance data administrator",
+        "D": "Billing administrator"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Compliance administrator, Security administrator, and Compliance data administrator can access the Content explorer tab; viewing item lists or contents still needs the dedicated List/Content viewer role groups. Billing administrator has no role in data classification."
+    }
+  },
+  {
+    "id": "83cff5cc-3607-41e4-aaf5-d0d63144ebff",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "A compliance lead wants to know which DLP rules fire most often and which users trigger the most policy violations.",
+      "question": "Where should they look?",
+      "options": {
+        "A": "The Data Loss Prevention posture reports",
+        "B": "Content explorer item previews",
+        "C": "The sensitivity label creation wizard",
+        "D": "The Microsoft 365 message center"
+      },
+      "correct": "A",
+      "explanation": "DLP posture reports highlight the most-triggered rules, highest-volume policies, and top policy violators. Content explorer locates items, the label wizard creates labels, and the message center announces service changes."
+    }
+  },
+  {
+    "id": "277974b9-5599-4f75-aeda-4728b9877260",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "question": "Why does classification data reviewed here also benefit DLP, Insider Risk Management, and other solutions?",
+      "options": {
+        "A": "Sensitive information types and trainable classifiers are shared across Microsoft Purview solutions",
+        "B": "Each solution maintains its own private copy of every classifier",
+        "C": "Classification results are deleted after review",
+        "D": "Reviewing data in the explorers disables the other solutions"
+      },
+      "correct": "A",
+      "explanation": "Classifiers (SITs and trainable classifiers) are shared across Purview, so what you configure and review for Information Protection is also used by DLP, Insider Risk Management, Communication Compliance, and the reports — one definition, many consumers."
+    }
+  },
+  {
+    "id": "1ea26108-bcab-4daa-ae7b-286bdc8f564a",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-3"],
+    "content": {
+      "scenario": "Your team reviews classification and protection data regularly.",
+      "question": "What can this ongoing review help the organization do? Select all that apply.",
+      "options": {
+        "A": "Assess classification and protection trends to measure progress",
+        "B": "Identify classification patterns and where sensitive data concentrates",
+        "C": "Detect policy violations and potential security risks from user activity",
+        "D": "Guarantee that no data breach can ever occur"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Reviewing reports and the explorers lets you track trends, spot where sensitive data lives, and catch risky activity so you can refine protection. No tool can guarantee that a breach will never happen; review reduces and manages risk rather than eliminating it."
+    }
+  },
+  {
+    "id": "61a2a8ca-3d63-4517-8d6c-23bcfd5ca1b8",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Review and analyze data classification and protection",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-review-analyze-data-classification", "path:ip", "primary-path:ip", "order:3", "level-2"],
+    "content": {
+      "scenario": "After analyzing Activity explorer, you notice frequent label downgrades on a specific document library followed by external sharing.",
+      "question": "What is the most appropriate way to use this insight?",
+      "options": {
+        "A": "Refine protection — for example, tighten labeling or DLP policies and investigate the users involved",
+        "B": "Immediately delete the entire document library",
+        "C": "Turn off Activity explorer so the downgrades stop being recorded",
+        "D": "Disable all sensitivity labels in the tenant"
+      },
+      "correct": "A",
+      "explanation": "The point of reviewing classification and protection data is to refine your strategy: adjust labeling or DLP policy and investigate the risky behavior. Deleting the library, hiding the signal, or removing all labels would destroy data or reduce protection rather than improve it."
+    }
+  },
+  {
+    "id": "d63dc08d-ecbf-4fca-add0-fbc79cff8497",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-1"],
+    "content": {
+      "question": "What is the difference between built-in and custom sensitive information types (SITs)?",
+      "options": {
+        "A": "Built-in SITs are predefined by Microsoft for common data; custom SITs are ones you define for your organization's specific data",
+        "B": "Built-in SITs can only detect email, custom SITs only detect files",
+        "C": "Custom SITs cannot use regular expressions",
+        "D": "Built-in SITs must be trained on sample documents before use"
+      },
+      "correct": "A",
+      "explanation": "Built-in SITs ship ready to detect common data such as credit-card and ID numbers; custom SITs let you define detection for organization-specific data using patterns, keywords, dictionaries, or functions. Neither is limited to one workload, custom SITs can use regex, and built-in SITs need no training."
+    }
+  },
+  {
+    "id": "46af5315-b575-436d-b4ca-1cc52ec8d585",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "question": "Which methods can you use to create a custom sensitive information type? Select all that apply.",
+      "options": {
+        "A": "The Microsoft Purview portal UI (regular expressions, keywords, keyword dictionaries)",
+        "B": "Exact Data Match (EDM)-based classification",
+        "C": "PowerShell (Security & Compliance / Purview)",
+        "D": "Training a machine-learning classifier on sample documents"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Custom SITs can be created in the portal UI, via EDM, or with PowerShell (more options, more complexity). Training on example documents describes a trainable classifier, which is a different classification method, not a SIT."
+    }
+  },
+  {
+    "id": "590d8fdf-31a3-4abc-a535-50f4b1d66d4a",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "scenario": "Contoso uses an internal asset tag that always follows a fixed alphanumeric format, and wants a custom SIT to detect it.",
+      "question": "Which primary element is the most appropriate choice?",
+      "options": {
+        "A": "A regular expression (with an optional validator)",
+        "B": "A trainable classifier",
+        "C": "A retention label",
+        "D": "An exact data match schema with 100 million rows"
+      },
+      "correct": "A",
+      "explanation": "A fixed, predictable format is exactly what a regular expression primary element handles. A trainable classifier suits unstructured categories, a retention label governs lifecycle, and EDM is overkill for a single format with no authoritative value list."
+    }
+  },
+  {
+    "id": "ed1173f9-ffcf-41e8-997b-2f4724002f52",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-3"],
+    "content": {
+      "scenario": "An administrator is writing the regex for a custom SIT and the portal keeps rejecting the pattern.",
+      "question": "Which rules apply to custom SIT regex patterns? Select all that apply.",
+      "options": {
+        "A": "Don't use positional anchors such as ^ and $",
+        "B": "Use a single primary capturing group",
+        "C": "Handle match variants inside that one group using alternation (|)",
+        "D": "Multiple top-level capturing groups separated by | are supported"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Custom SIT regex must avoid ^/$ anchors, use exactly one primary capturing group, and express variants with alternation inside it. Multiple top-level capturing groups separated by | are NOT supported and are blocked during validation."
+    }
+  },
+  {
+    "id": "f96753d8-d11b-4bbb-8438-cbe68adcdb0d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "question": "How does an Exact Data Match (EDM) based SIT identify sensitive data?",
+      "options": {
+        "A": "By comparing content against exact values in a secure, hashed database you provide",
+        "B": "By matching any generic pattern such as 'any number'",
+        "C": "By learning from example documents",
+        "D": "By reading the sensitivity label already on the item"
+      },
+      "correct": "A",
+      "explanation": "EDM matches content against exact values from a sensitive-data database that is uploaded in hashed form, so it finds precisely those records. It is the opposite of generic pattern matching, and it is not example-based learning or label reading."
+    }
+  },
+  {
+    "id": "2c27e2d3-4c01-4502-8664-72c4a7fbdc1f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-3"],
+    "content": {
+      "question": "What are advantages of EDM-based sensitive information types? Select all that apply.",
+      "options": {
+        "A": "The underlying data is dynamic and can be refreshed (e.g., daily)",
+        "B": "It results in fewer false positives than generic pattern matching",
+        "C": "It works with structured data and handles it securely (uploaded hashed, not shared with Microsoft)",
+        "D": "It needs no source data at all"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "EDM refreshes from your sensitive-data store (up to 100 million rows), reduces false positives by matching exact values, and keeps data secure by hashing it on upload. It inherently requires source data — the exact values it matches against."
+    }
+  },
+  {
+    "id": "6496d81b-6f41-4729-8178-69367de8a29f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "scenario": "A healthcare provider maintains an authoritative database of patient record numbers and wants to detect exactly those values in Microsoft 365, keeping false positives to a minimum and refreshing as patients change.",
+      "question": "Which approach fits best?",
+      "options": {
+        "A": "An EDM-based sensitive information type",
+        "B": "A built-in credit-card SIT",
+        "C": "A document fingerprint",
+        "D": "A keyword list of the word 'patient'"
+      },
+      "correct": "A",
+      "explanation": "EDM matches exact values from a refreshable, hashed database — ideal for an authoritative, changing list of patient record numbers with minimal false positives. A generic SIT, a form fingerprint, or a single keyword would be far less precise."
+    }
+  },
+  {
+    "id": "a39630ed-31bc-4338-b3d9-6cc4d966e779",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "scenario": "An administrator is defining an EDM schema from a source table's columns.",
+      "question": "What is the requirement for searchable fields in an EDM schema?",
+      "options": {
+        "A": "At least one, but no more than ten, schema fields must be designated as searchable",
+        "B": "Every field must be searchable",
+        "C": "No fields may be searchable",
+        "D": "Exactly one hundred fields must be searchable"
+      },
+      "correct": "A",
+      "explanation": "An EDM schema requires at least one and at most ten searchable fields; searchable fields are what EDM uses to locate matching rows. Requiring all, none, or a fixed 100 fields is incorrect."
+    }
+  },
+  {
+    "id": "e3d1b448-7e18-406e-adad-6a458f8e17a2",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-1"],
+    "content": {
+      "question": "What does document fingerprinting do?",
+      "options": {
+        "A": "Creates a sensitive information type from a standard form or template to detect documents based on that form",
+        "B": "Encrypts every document in a library",
+        "C": "Assigns a retention label to a document",
+        "D": "Generates a cryptographic hash of a user's password"
+      },
+      "correct": "A",
+      "explanation": "Document fingerprinting converts a standard form or template (for example, an HR or patent form) into a SIT so that documents created from that form are detected. It does not encrypt, apply retention, or hash passwords."
+    }
+  },
+  {
+    "id": "b6780c8c-470e-4ee0-a933-598e0913fe27",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "scenario": "Contoso's legal team uses a standardized patent-application template, and wants Microsoft 365 to recognize documents based on that specific form so DLP can protect them.",
+      "question": "Which capability should the administrator use?",
+      "options": {
+        "A": "Document fingerprinting",
+        "B": "A keyword dictionary",
+        "C": "An EDM schema",
+        "D": "A built-in credit-card SIT"
+      },
+      "correct": "A",
+      "explanation": "Document fingerprinting turns the patent-application form into a SIT that detects documents based on that template. A keyword dictionary matches term lists, EDM matches exact data values, and a credit-card SIT is unrelated."
+    }
+  },
+  {
+    "id": "accdf3f4-a5d8-484e-bf80-51949162a074",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-1"],
+    "content": {
+      "question": "What problem does a custom keyword dictionary solve?",
+      "options": {
+        "A": "It lets a SIT match against a large list of terms that would be impractical as an inline keyword list",
+        "B": "It encrypts keywords in transit",
+        "C": "It trains a machine-learning model on documents",
+        "D": "It defines the confidence level of a pattern"
+      },
+      "correct": "A",
+      "explanation": "Keyword dictionaries hold large sets of terms (such as drug names or project codenames) for use as SIT evidence, where a short inline keyword list would be unwieldy. They are not encryption, model training, or confidence settings."
+    }
+  },
+  {
+    "id": "a6614cd2-a1a1-442b-82a6-19aa004c0244",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "scenario": "Contoso wants a SIT to flag documents that mention any of several thousand confidential project codenames.",
+      "question": "Which SIT element best handles this large term set?",
+      "options": {
+        "A": "A keyword dictionary",
+        "B": "A single short keyword list typed inline",
+        "C": "A regular expression with positional anchors",
+        "D": "A document fingerprint"
+      },
+      "correct": "A",
+      "explanation": "A keyword dictionary is designed for large term lists like thousands of codenames. A short inline keyword list won't scale, anchored regex is disallowed and ill-suited, and a fingerprint detects forms, not arbitrary term mentions."
+    }
+  },
+  {
+    "id": "f6ec0a76-1157-4f2c-bfb7-f8d0f4393bb7",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "question": "What are named entities in the context of sensitive information types?",
+      "options": {
+        "A": "Built-in, complex SITs that detect things like person names and physical addresses to strengthen PII detection",
+        "B": "Custom labels applied to Microsoft Entra groups",
+        "C": "The display names of DLP policies",
+        "D": "A list of admin role groups"
+      },
+      "correct": "A",
+      "explanation": "Named entity SITs are built-in, bundled classifiers that recognize entities such as person names and physical addresses, improving detection of PII. They are not Entra group labels, policy names, or role-group lists."
+    }
+  },
+  {
+    "id": "99e66809-938b-4aea-9c04-c00293ccafda",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "scenario": "An administrator wants to verify that a new custom SIT actually detects the right content before using it in a policy.",
+      "question": "How can they test it, and what is a prerequisite?",
+      "options": {
+        "A": "Upload a sample file to the Test function, which shows matches per confidence level; the tenant needs at least one Exchange Online license",
+        "B": "There is no way to test a SIT before deployment",
+        "C": "Testing requires deleting all existing DLP policies first",
+        "D": "Testing only works after the SIT has matched 1,000 live items"
+      },
+      "correct": "A",
+      "explanation": "You test a SIT by uploading a sample file; the results show matches by confidence level. The Test option requires at least one Exchange Online license in the tenant, or it is greyed out. No deletion or live-match threshold is involved."
+    }
+  },
+  {
+    "id": "de2964a1-98b9-4165-ba27-51f31ff29210",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "question": "Which classification types can be checked with the Test (upload a sample file) function? Select all that apply.",
+      "options": {
+        "A": "Built-in sensitive information types",
+        "B": "Custom sensitive information types",
+        "C": "Trainable classifiers and exact data match (EDM)",
+        "D": "Retention labels"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The Test function works for built-in SITs, custom SITs, trainable classifiers, and EDM — all detection mechanisms. Retention labels are lifecycle metadata, not a detection type you test with a sample file."
+    }
+  },
+  {
+    "id": "42ce9956-6572-4a56-86e1-08f7e8849ddb",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-1"],
+    "content": {
+      "question": "Which confidence levels can be set on a sensitive information type pattern?",
+      "options": {
+        "A": "Low, Medium, and High",
+        "B": "0 through 100 only",
+        "C": "Pass or Fail",
+        "D": "Red, Amber, and Green"
+      },
+      "correct": "A",
+      "explanation": "SIT patterns use Low, Medium, and High confidence levels, reflecting how much corroborating evidence is required. The other scales are not how SIT confidence is expressed in the configuration."
+    }
+  },
+  {
+    "id": "2ab9f004-8032-47d0-a351-95e2fb8009b9",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-3"],
+    "content": {
+      "question": "When defining a custom SIT, which can serve as the primary element or supporting evidence? Select all that apply.",
+      "options": {
+        "A": "A regular expression (optionally with a validator)",
+        "B": "A keyword list or keyword dictionary",
+        "C": "A predefined function",
+        "D": "A trainable classifier"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "A SIT's primary element and supporting elements can be a regex (with optional validator), a keyword list or dictionary, or a predefined function. A trainable classifier is a separate classification method, not an element within a SIT definition."
+    }
+  },
+  {
+    "id": "a39e095e-b890-4b43-b7d6-61be9ae39f50",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-3"],
+    "content": {
+      "scenario": "A newly created custom SIT is matching far too much content, flagging ordinary documents as sensitive.",
+      "question": "Which is a reasonable way to tune it?",
+      "options": {
+        "A": "Raise the required confidence level or add supporting keywords/proximity to tighten the pattern",
+        "B": "Match 'any five-letter word' so it catches everything",
+        "C": "Remove all confidence levels from the pattern",
+        "D": "Point the SIT at every mailbox individually"
+      },
+      "correct": "A",
+      "explanation": "To reduce over-matching, tighten the SIT: require a higher confidence level, add corroborating keywords, or constrain proximity and the pattern. Matching broad strings like 'any five-letter word' would worsen false positives and strain the system."
+    }
+  },
+  {
+    "id": "f865a70e-8fcd-4d98-ba61-c9b365f44b85",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-3"],
+    "content": {
+      "scenario": "An administrator has created many broad custom SITs over time. Endpoint DLP is generating heavy classification traffic.",
+      "question": "Why does this happen, and what is the recommended response?",
+      "options": {
+        "A": "Endpoint DLP classifies files against all SITs in the tenant, so remove unused SITs and redesign ones that match most files",
+        "B": "Endpoint DLP ignores custom SITs, so nothing can be done",
+        "C": "The only fix is to disable Endpoint DLP entirely",
+        "D": "Custom SITs never affect classification load"
+      },
+      "correct": "A",
+      "explanation": "Endpoint DLP evaluates files against every SIT in the tenant, including custom ones, regardless of whether they're used in a policy. Poorly tuned or unused SITs cause excessive classification, so remove unused SITs and redesign over-broad ones."
+    }
+  },
+  {
+    "id": "b0748ec0-2b0f-44c9-95ef-8504e61154bb",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Create and manage sensitive information types",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-manage-sensitive-information-types", "path:ip", "primary-path:ip", "order:4", "level-2"],
+    "content": {
+      "scenario": "After creating a new custom SIT, an administrator notices it isn't matching existing documents already stored in SharePoint and OneDrive.",
+      "question": "What is the most likely reason?",
+      "options": {
+        "A": "Existing content must be recrawled/reindexed before a new SIT can classify it",
+        "B": "Custom SITs never apply to SharePoint or OneDrive",
+        "C": "The SIT must be converted to a retention label first",
+        "D": "SharePoint deletes content that matches a new SIT"
+      },
+      "correct": "A",
+      "explanation": "Microsoft 365 classifies existing SharePoint and OneDrive content via the search crawler, so a new custom SIT only matches existing items after they are recrawled/reindexed (on schedule or manually requested). Custom SITs do apply to these workloads, and no conversion or deletion is involved."
+    }
   }
 ]

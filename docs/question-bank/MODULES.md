@@ -29,8 +29,8 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 |---|---|---|---|---|---|
 | [x] | 1 | Protect sensitive data in a digital world | `purview-protect-sensitive-data` | 20 | 20 |
 | [x] | 2 | Classify data for protection and governance | `m365-compliance-information-classify-data` | 20 | 20 |
-| [ ] | 3 | Review and analyze data classification and protection | `purview-review-analyze-data-classification` | 20 | 0 |
-| [ ] | 4 | Create and manage sensitive information types | `create-manage-sensitive-information-types` | 20 | 0 |
+| [x] | 3 | Review and analyze data classification and protection | `purview-review-analyze-data-classification` | 20 | 20 |
+| [x] | 4 | Create and manage sensitive information types | `create-manage-sensitive-information-types` | 20 | 20 |
 | [ ] | 5 | Create and configure sensitivity labels with Microsoft Purview | `m365-compliance-information-protect-information` | 20 | 0 |
 | [ ] | 6 | Apply sensitivity labels for data protection | `apply-manage-sensitivity-labels` | 20 | 0 |
 | [ ] | 7 | Classify and protect on-premises data with Microsoft Purview | `purview-protect-on-premises-data` | 20 | 0 |
@@ -75,7 +75,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 
 ---
 
-**Totals:** 25 modules · target ~500 items · **40 authored** (modules 1-2).
+**Totals:** 25 modules · target ~500 items · **80 authored** (modules 1-4).
 
 Module titles and slugs are taken from the SC-401-tagged learning paths on
 Microsoft Learn. Verify each module's units with the Learn MCP before authoring
