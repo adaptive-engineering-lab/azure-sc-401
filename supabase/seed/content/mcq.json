@@ -5703,5 +5703,818 @@
       "correct": "A",
       "explanation": "Security Copilot (and the Data Security Triage Agent for DLP) is an AI tool available in the DLP alerts dashboard and Data Security Posture Management to help triage and investigate alerts faster. It doesn't manage keys, delete incidents, or replace labels."
     }
+  },
+  {
+    "id": "d31ddb4e-5a54-430b-b7b9-08be29992f7b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "question": "What is the key difference between a retention policy and a retention label?",
+      "options": {
+        "A": "A retention policy applies retention to locations (implicitly, from the container); a retention label applies retention to individual items (explicitly)",
+        "B": "A retention policy encrypts data; a retention label deletes it",
+        "C": "They are the same thing with different names",
+        "D": "A retention label can only be applied to mailboxes"
+      },
+      "correct": "A",
+      "explanation": "A retention policy covers entire locations and applies to content implicitly through its container; a retention label is applied to individual items (by users, auto-apply, or default) and is explicit. This distinction drives the 'explicit wins over implicit' precedence principle."
+    }
+  },
+  {
+    "id": "58fa92b2-48a5-4658-b6f2-3717df17e310",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "question": "Which retention actions can a retention setting take? Select all that apply.",
+      "options": {
+        "A": "Retain only",
+        "B": "Delete only",
+        "C": "Retain and then delete",
+        "D": "Encrypt only"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Retention settings can retain content, delete content, or retain for a period and then delete. Encryption is a protection setting (sensitivity labels), not a retention action."
+    }
+  },
+  {
+    "id": "82dd801c-295f-4132-b470-5541d1f6e4bb",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "question": "When can a retention period start (be calculated from)? Select all that apply.",
+      "options": {
+        "A": "When the item was created (the default; fixed end date)",
+        "B": "When a file was last modified (resets on each modification)",
+        "C": "When the item was labeled, or at the start of an event (retention labels)",
+        "D": "When the user next logs off"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The retention period can start from creation (default), last modified (files; resets the end date on each change), or — for labels — when labeled or at the start of an event. User logoff isn't a retention start trigger."
+    }
+  },
+  {
+    "id": "34d70154-a8f0-45d0-9b1d-992d8befffee",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "question": "What does the first principle of retention ('retention wins over deletion') mean?",
+      "options": {
+        "A": "If any setting retains the content, permanent deletion is suspended — the content is preserved even if another setting would delete it",
+        "B": "Deletion always happens immediately",
+        "C": "Retention labels are ignored",
+        "D": "Content is encrypted instead of retained"
+      },
+      "correct": "A",
+      "explanation": "When an item is subject to both retain and delete settings, retention wins: permanent deletion is suspended so the content is preserved for compliance, even though a delete process may remove it from the user's main view."
+    }
+  },
+  {
+    "id": "1f2b04bf-599e-44e1-a272-a3d40afd8396",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "question": "According to the second principle of retention, how long is an item retained when multiple retention settings apply?",
+      "options": {
+        "A": "Until the end of the longest retention period among the applicable settings",
+        "B": "Until the end of the shortest retention period",
+        "C": "For exactly one year regardless",
+        "D": "Only as long as the newest policy says"
+      },
+      "correct": "A",
+      "explanation": "When several settings retain content for different durations, the longest retention period wins, so the item is kept until that longest period ends."
+    }
+  },
+  {
+    "id": "6d2934ac-339d-400a-8f54-3ae0df07e480",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "scenario": "A document is subject to one retention policy that retains for 5 years and another that retains for 10 years (both starting from creation).",
+      "question": "How long is it retained?",
+      "options": {
+        "A": "10 years — the longest retention period wins",
+        "B": "5 years — the shortest wins",
+        "C": "15 years — the periods add together",
+        "D": "It is deleted immediately"
+      },
+      "correct": "A",
+      "explanation": "The longest retention period (10 years) wins, so the document is retained for 10 years. Retention periods are not added together, and retention prevents immediate deletion."
+    }
+  },
+  {
+    "id": "a6f94f6d-f988-4e06-9759-c26e562c4a66",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "question": "Under the third principle ('explicit wins over implicit'), whose delete action takes precedence?",
+      "options": {
+        "A": "A retention label's delete action takes precedence over the delete action from any retention policy",
+        "B": "A retention policy's delete action always wins over a label's",
+        "C": "Whichever was created first wins",
+        "D": "Deletions never conflict"
+      },
+      "correct": "A",
+      "explanation": "A retention label is explicit (applied to the individual item), so its delete action takes precedence over the implicit delete action from a retention policy (which comes from the container). Among policies alone, a scoped policy beats an org-wide one."
+    }
+  },
+  {
+    "id": "0672f333-419b-4683-aeb0-b99c7fcad891",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "scenario": "A document is subject to two retention policies with delete actions of 5 and 10 years, and a retention label with a delete action of 7 years (all from creation).",
+      "question": "When is the document permanently deleted?",
+      "options": {
+        "A": "After 7 years — the retention label's delete action takes precedence",
+        "B": "After 5 years — the shortest policy wins",
+        "C": "After 10 years — the longest policy wins",
+        "D": "It is never deleted"
+      },
+      "correct": "A",
+      "explanation": "The retention label's delete action (7 years) takes precedence over both policies' delete actions, so the document is deleted after 7 years once any retain action has elapsed."
+    }
+  },
+  {
+    "id": "829f5659-321f-48fe-9209-d647ccb2ab6b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "scenario": "A OneDrive document is subject to two retention policies both scoped to that account, deleting after 10 years and 7 years respectively (from creation), with no retention label.",
+      "question": "When is it deleted?",
+      "options": {
+        "A": "After 7 years — the shortest deletion period wins (fourth principle)",
+        "B": "After 10 years — the longest deletion wins",
+        "C": "After 17 years",
+        "D": "It is never deleted"
+      },
+      "correct": "A",
+      "explanation": "When the outcome isn't resolved by earlier principles, the shortest deletion period wins among retention policies, so the item is deleted after 7 years."
+    }
+  },
+  {
+    "id": "8868285b-0ea4-4f30-9f14-8ec15d3ad536",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "question": "Which are the principles of retention (precedence tie-breakers), in order? Select all that apply.",
+      "options": {
+        "A": "Retention wins over deletion",
+        "B": "The longest retention period wins",
+        "C": "Explicit (label) wins over implicit (policy) for deletion; then the shortest deletion period wins",
+        "D": "The newest policy always wins regardless of anything else"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The principles resolve conflicts top-down: retention beats deletion, longest retention wins, explicit (label) delete beats implicit (policy) delete, and finally the shortest deletion period wins. 'Newest wins' is not a principle."
+    }
+  },
+  {
+    "id": "105ed296-1e2f-4767-90a7-789f25466270",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "question": "What is an adaptive scope for a retention policy?",
+      "options": {
+        "A": "A scope defined by a query that runs daily against attributes/properties, so membership is dynamic",
+        "B": "A fixed list that never changes",
+        "C": "A scope that only applies to a single file",
+        "D": "A scope that encrypts the content"
+      },
+      "correct": "A",
+      "explanation": "An adaptive scope uses a query (e.g., a Microsoft Entra attribute) evaluated daily, so the targeted users, sites, or groups are determined dynamically and update automatically as membership changes."
+    }
+  },
+  {
+    "id": "18607210-213d-446a-abff-f6b1ae015b01",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "question": "What characterizes a static scope for a retention policy?",
+      "options": {
+        "A": "It doesn't use queries — it applies to all instances of a location (org-wide) or to specific included/excluded instances, and must be reconfigured as membership changes",
+        "B": "It automatically discovers new users via a query",
+        "C": "It can only ever target one mailbox",
+        "D": "It changes the retention period daily"
+      },
+      "correct": "A",
+      "explanation": "A static scope is fixed: it targets all instances for a location or specific includes/excludes, with no query. New users aren't picked up automatically, so you must reconfigure the policy when membership changes."
+    }
+  },
+  {
+    "id": "3dbc6f60-3cc7-4349-8491-a76d19771b13",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "scenario": "Executives need a longer retention period, and new executives join regularly. The admin wants the policy to pick them up automatically without manual updates.",
+      "question": "Which scope should they use?",
+      "options": {
+        "A": "An adaptive scope querying the Microsoft Entra 'job title' attribute of Executive",
+        "B": "A static scope listing each executive's mailbox and OneDrive URL",
+        "C": "A sensitivity label",
+        "D": "A DLP policy"
+      },
+      "correct": "A",
+      "explanation": "An adaptive scope queried on the job-title attribute automatically includes new executives (and their email/OneDrive) as they join, with no manual reconfiguration. A static scope would require updating the policy for each change."
+    }
+  },
+  {
+    "id": "f5b9416a-b6e7-440b-9ba5-461c61766cbb",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "question": "What are advantages of adaptive scopes over static scopes? Select all that apply.",
+      "options": {
+        "A": "Membership is dynamic — the query runs daily and keeps targeting current",
+        "B": "New users matching the query are picked up automatically",
+        "C": "No need to manually specify each email address or OneDrive URL",
+        "D": "They remove the need to configure any retention period"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Adaptive scopes update automatically (daily query), include newly matching users without reconfiguration, and don't require manually listing email addresses or OneDrive URLs. You still configure the retention settings, including the period."
+    }
+  },
+  {
+    "id": "59d9d14f-5267-4d16-8e25-78fd26b50b72",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "question": "What does Preservation Lock do to a retention policy or retention label policy?",
+      "options": {
+        "A": "Locks it so that no one — including an administrator — can turn it off, delete it, or make it less restrictive",
+        "B": "Encrypts all the retained content",
+        "C": "Automatically deletes the policy after a year",
+        "D": "Converts it into a sensitivity label"
+      },
+      "correct": "A",
+      "explanation": "Preservation Lock locks the policy so it can't be disabled, deleted, or weakened by anyone, helping meet immutable-retention regulations such as SEC Rule 17a-4. It's applied after the policy is created."
+    }
+  },
+  {
+    "id": "262612df-81de-4a6c-af21-abd7a4035773",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "scenario": "A broker-dealer must comply with SEC Rule 17a-4, which requires that once retention is turned on it can't be turned off or made less restrictive.",
+      "question": "What should the admin apply to the retention policy?",
+      "options": {
+        "A": "Preservation Lock",
+        "B": "A sensitivity label",
+        "C": "An adaptive scope",
+        "D": "A DLP policy"
+      },
+      "correct": "A",
+      "explanation": "Preservation Lock enforces immutable retention — the policy can't be disabled, deleted, or weakened, even by an admin — which satisfies regulations like SEC 17a-4. Scopes, labels, and DLP don't provide this lock."
+    }
+  },
+  {
+    "id": "642e98e8-09cb-4ba7-adfc-72cfab23f77c",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "question": "How do retention settings differ from eDiscovery holds? Select all that apply.",
+      "options": {
+        "A": "Retention is for compliance (long-term, broad, content-based); eDiscovery holds are for legal matters (short-term, specific, user-based)",
+        "B": "Retention has configurable start/end dates and optional automatic deletion; eDiscovery holds do not",
+        "C": "If both apply to the same content, the eDiscovery hold takes precedence (content is preserved)",
+        "D": "They are identical and interchangeable"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Retention targets long-term lifecycle management by content/location with configurable dates and optional auto-deletion; eDiscovery holds preserve specific users' content for a legal matter with no configurable dates or auto-deletion. When both apply, the hold wins. They aren't interchangeable."
+    }
+  },
+  {
+    "id": "93f9f8e9-9c74-4c4a-b142-dee37de1bc47",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-2"],
+    "content": {
+      "scenario": "A file is subject to a retention policy that would delete it after three years, but it's also under an eDiscovery hold for a legal case.",
+      "question": "What happens to the file?",
+      "options": {
+        "A": "It is preserved — the eDiscovery hold takes precedence and prevents deletion until the hold is released",
+        "B": "It is deleted after three years regardless of the hold",
+        "C": "The hold is automatically removed",
+        "D": "The file is encrypted"
+      },
+      "correct": "A",
+      "explanation": "An eDiscovery hold takes precedence over retention deletion, so the file can't be permanently deleted while the hold is active. Once the hold is released, the principles of retention resume applying."
+    }
+  },
+  {
+    "id": "2331f5ef-c0d4-4ecf-b3b8-cad5a44f8b0c",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "question": "Which settings generally can't be changed after a retention label or policy is created and saved?",
+      "options": {
+        "A": "The name, the scope type (adaptive or static), the retention settings except the retention period, and the option to mark items as a record",
+        "B": "Everything can be changed freely at any time",
+        "C": "Only the retention period can never change",
+        "D": "Nothing can ever be changed"
+      },
+      "correct": "A",
+      "explanation": "After creation, you can't change the name, the scope type (adaptive vs static), the retention action settings (except the period), or the mark-as-record option. The retention period itself can be adjusted."
+    }
+  },
+  {
+    "id": "3f0db603-fab3-4435-8ed0-035f529cf2f3",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand retention in Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-understand-retention", "path:retention", "primary-path:retention", "order:15", "level-3"],
+    "content": {
+      "question": "Under which conditions can a retention label be deleted?",
+      "options": {
+        "A": "When it isn't included in any retention label policy, isn't configured for event-based retention, and isn't configured to mark items as regulatory records",
+        "B": "At any time, with no conditions",
+        "C": "Only after the tenant is deleted",
+        "D": "Never"
+      },
+      "correct": "A",
+      "explanation": "A retention label can be deleted only if it's not in any policy, not event-based, and not marking items as regulatory records. A standard label can be deleted even if applied (it's removed from items), but a records label can't be deleted while applied to items."
+    }
+  },
+  {
+    "id": "3cfeefe5-47b5-4ac9-9fdb-c2734530a5e8",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "question": "When should you use a retention policy rather than a retention label?",
+      "options": {
+        "A": "When you want the same retention settings applied at the container level (whole site or mailbox)",
+        "B": "When different items in the same site need different retention periods",
+        "C": "When you need to mark content as a record",
+        "D": "When you need disposition review"
+      },
+      "correct": "A",
+      "explanation": "A retention policy efficiently applies the same settings to an entire location (site/mailbox). When items within the same location need different settings — or you need records, disposition review, or event-based start — use retention labels."
+    }
+  },
+  {
+    "id": "bb4dda22-0a53-4961-862b-5edd94f7ba98",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "scenario": "In one SharePoint site, some documents must be retained 5 years and others 10 years.",
+      "question": "Which approach handles this?",
+      "options": {
+        "A": "Retention labels applied at the item level",
+        "B": "A single retention policy on the site",
+        "C": "A sensitivity label",
+        "D": "A DLP policy"
+      },
+      "correct": "A",
+      "explanation": "A site-level retention policy applies one setting to all items, so it can't give different documents different periods. Item-level retention labels can, so you'd use labels here."
+    }
+  },
+  {
+    "id": "6eac0379-d2f9-4cc5-8237-0eaaae8bab3c",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "scenario": "Every document in a SharePoint site should be retained for exactly 5 years — no exceptions.",
+      "question": "What is the most efficient approach?",
+      "options": {
+        "A": "A retention policy scoped to that site",
+        "B": "Applying the same retention label to every document manually",
+        "C": "A sensitivity label on each file",
+        "D": "An eDiscovery hold"
+      },
+      "correct": "A",
+      "explanation": "When all items in a location share the same setting, a retention policy at the container level is most efficient — content automatically inherits it. Labeling each document individually would be unnecessary effort."
+    }
+  },
+  {
+    "id": "324edada-091a-482b-a00b-f4e89f9b0803",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-3"],
+    "content": {
+      "question": "Which capabilities do retention labels provide that retention policies don't? Select all that apply.",
+      "options": {
+        "A": "Start the retention period when the content is labeled or based on an event",
+        "B": "Use trainable classifiers to identify content to label",
+        "C": "Mark content as a record, and support disposition review at the end of the period",
+        "D": "Encrypt the content with a customer-managed key"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Labels add item-level powers policies lack: event/labeled-based start, trainable-classifier identification, marking as a record, disposition review, auto-applying another label, and retention that travels with moved content. Encryption is a sensitivity-label/Customer Key function, not retention."
+    }
+  },
+  {
+    "id": "c2d7418d-79a8-4c7d-9ddb-dda4e808cba9",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "question": "What happens to a retention label's settings if the content is moved to a different location within the tenant?",
+      "options": {
+        "A": "The retention settings travel with the content",
+        "B": "The label is removed on move",
+        "C": "The retention period resets to zero",
+        "D": "The content is deleted immediately"
+      },
+      "correct": "A",
+      "explanation": "Unlike retention policies (which are tied to a location), retention label settings travel with the content when it moves within the Microsoft 365 tenant, so protection follows the item."
+    }
+  },
+  {
+    "id": "f7ff1d5d-20b3-43ce-b2b5-e9d949f2629b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "question": "How do you make retention labels available for users to apply?",
+      "options": {
+        "A": "Publish them with a retention label policy that specifies the locations (Exchange, SharePoint, OneDrive, Microsoft 365 Groups)",
+        "B": "They appear automatically everywhere once created",
+        "C": "Email the label definitions to users",
+        "D": "Apply a DLP policy"
+      },
+      "correct": "A",
+      "explanation": "A retention label is published via a retention label policy that specifies which locations it appears in; users (and admins) can then apply it manually. A single label is reusable across multiple policies."
+    }
+  },
+  {
+    "id": "3d130cf1-fa57-474a-970b-4a6209f6bd85",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "question": "What is an auto-apply retention label policy?",
+      "options": {
+        "A": "A policy that automatically applies a single retention label to content when conditions you specify are met",
+        "B": "A policy that lets users pick from many labels",
+        "C": "A policy that deletes all labels",
+        "D": "A sensitivity label policy"
+      },
+      "correct": "A",
+      "explanation": "An auto-apply retention label policy contains a single label and applies it automatically when its conditions (e.g., sensitive info types, keywords/query, trainable classifiers, or cloud attachments) are matched — no user action required."
+    }
+  },
+  {
+    "id": "acf5269b-b628-455b-b0b4-7707bf28f9f0",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-3"],
+    "content": {
+      "question": "On what conditions can a retention label be auto-applied? Select all that apply.",
+      "options": {
+        "A": "A match for sensitive information types",
+        "B": "Keywords or a query (KQL)",
+        "C": "A match for trainable classifiers, or cloud attachments",
+        "D": "The document's font color"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Auto-apply conditions include sensitive information types, keywords/queries, trainable classifiers, and cloud attachments. Font color is not a condition."
+    }
+  },
+  {
+    "id": "d38145a4-0be3-4673-9034-03e6009f68f9",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "question": "How many retention labels can be applied to an item at once?",
+      "options": {
+        "A": "Only one at a time (retention labels have no priority ordering)",
+        "B": "Up to five, ranked by priority",
+        "C": "Unlimited",
+        "D": "One per location the item appears in"
+      },
+      "correct": "A",
+      "explanation": "An item can have only a single retention label at a time, and unlike sensitivity labels, retention labels can't be prioritized. A label can be applied manually, by auto-apply, a default label, a Syntex model, Outlook rules, or Power Automate."
+    }
+  },
+  {
+    "id": "1f33a8e4-4bc9-478b-ba79-ceef58f2c92d",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "scenario": "An admin needs to retain Teams chat and channel messages but finds that retention labels aren't available for them.",
+      "question": "How should they retain this content?",
+      "options": {
+        "A": "Use a retention policy — Teams (and Viva Engage, Skype, Exchange public folders) support retention policies, not retention labels",
+        "B": "Use a sensitivity label",
+        "C": "Use a DLP policy",
+        "D": "It can't be retained"
+      },
+      "correct": "A",
+      "explanation": "Teams messages, Viva Engage, Skype for Business, and Exchange public folders don't support retention labels, so you retain their content with retention policies instead."
+    }
+  },
+  {
+    "id": "e0e3191a-7014-4793-9e2f-392a24792404",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "question": "What does marking content as a record (via a retention label) do?",
+      "options": {
+        "A": "Declares the item a record and restricts actions (such as editing or deletion) to meet regulatory/legal obligations, with proof of disposition",
+        "B": "Encrypts the item",
+        "C": "Deletes the item immediately",
+        "D": "Shares the item externally"
+      },
+      "correct": "A",
+      "explanation": "A retention label can declare content a record, which blocks or restricts certain actions (like editing or deleting) and provides proof of disposition when the item is deleted — part of records management. Regulatory records are even more restrictive and can't be unlocked."
+    }
+  },
+  {
+    "id": "c494b547-a0b5-49b3-a465-d7e487c00827",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-3"],
+    "content": {
+      "question": "Which actions can a retention label take at the end of the retention period? Select all that apply.",
+      "options": {
+        "A": "Retain (do nothing) or delete the content",
+        "B": "Trigger a disposition review before permanent deletion",
+        "C": "Automatically apply another retention label",
+        "D": "Email the content to every user in the tenant"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "At the end of the period, a label can retain or delete, start a disposition review, or auto-apply another label (and custom actions via Power Automate). Broadcasting the content to all users is not an option."
+    }
+  },
+  {
+    "id": "878e28ed-7eb4-4063-b255-5cd9b0470787",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "scenario": "Before any contract is permanently deleted at the end of its retention period, a records manager must review and approve the deletion.",
+      "question": "Which feature provides this?",
+      "options": {
+        "A": "Disposition review (configured on the retention label)",
+        "B": "A DLP policy",
+        "C": "A sensitivity label footer",
+        "D": "Preservation Lock"
+      },
+      "correct": "A",
+      "explanation": "Disposition review pauses permanent deletion so designated reviewers can approve (or extend/relabel) the content first — ideal when a human must sign off before records are destroyed. It's configured as the end-of-period action on a retention label."
+    }
+  },
+  {
+    "id": "791f16de-4717-426a-ac6b-5804e7ab600a",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-3"],
+    "content": {
+      "question": "What is the role of the Preservation Hold Library in SharePoint and OneDrive?",
+      "options": {
+        "A": "When a retained item is edited or deleted, a copy is kept there so the content is preserved for the retention period",
+        "B": "It stores the user's sensitivity labels",
+        "C": "It is where new documents are uploaded by default",
+        "D": "It holds the tenant's encryption keys"
+      },
+      "correct": "A",
+      "explanation": "The Preservation Hold Library holds copies of retained SharePoint/OneDrive content when users edit or delete it, ensuring the original is preserved for compliance until its retention period ends."
+    }
+  },
+  {
+    "id": "99418aae-1d34-4e41-b044-6d1a165e2e83",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-3"],
+    "content": {
+      "question": "After content's retention period ends, how long can it take to be deleted from the Preservation Hold Library?",
+      "options": {
+        "A": "Up to 37 days (a 30-day minimum plus the timer job that runs every 7 days)",
+        "B": "Exactly 24 hours",
+        "C": "Immediately, with no delay",
+        "D": "Never — it stays forever"
+      },
+      "correct": "A",
+      "explanation": "A timer job runs every 7 days against content that has been in the Preservation Hold Library for more than 30 days; combined, deletion of expired content can take up to about 37 days."
+    }
+  },
+  {
+    "id": "a8f4edfc-abd7-4823-8875-b385f8d6e2d9",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "question": "Which mechanisms help recover deleted content across Microsoft 365 workloads? Select all that apply.",
+      "options": {
+        "A": "The SharePoint/OneDrive recycle bin (first- and second-stage)",
+        "B": "Version history for restoring a previous version",
+        "C": "The Preservation Hold Library (SharePoint/OneDrive) and the Recoverable Items folder (Exchange)",
+        "D": "The device's BIOS setup utility"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Recovery options live within the services: recycle bins, version history, the Preservation Hold Library, and the Exchange Recoverable Items folder. The BIOS is unrelated to content recovery."
+    }
+  },
+  {
+    "id": "33b63552-5a89-46fe-bb5e-bf371c55dd9e",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "scenario": "A user deleted a SharePoint document that is subject to a retention policy, and now needs it back.",
+      "question": "Where is the content preserved?",
+      "options": {
+        "A": "A copy is retained in the Preservation Hold Library (and the recycle bin, before it's purged), so it can be recovered",
+        "B": "It is gone forever the instant it's deleted",
+        "C": "Only in the user's email",
+        "D": "In the device BIOS"
+      },
+      "correct": "A",
+      "explanation": "Because the item is under retention, deleting it copies it to the Preservation Hold Library (and it's also in the recycle bin until purged), so the content remains recoverable for the retention period."
+    }
+  },
+  {
+    "id": "9286e4b2-7418-4d3b-9ac2-292b731c0c9b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-2"],
+    "content": {
+      "scenario": "An admin needs to find exactly which retention policies apply to a specific user's mailbox and OneDrive.",
+      "question": "Which tool should they use?",
+      "options": {
+        "A": "Policy lookup (in Data lifecycle management / Records management), specifying the exact email or OneDrive URL",
+        "B": "Activity explorer",
+        "C": "The device recycle bin",
+        "D": "A DLP incident report"
+      },
+      "correct": "A",
+      "explanation": "Policy lookup finds the retention policies assigned to a specific user, site, or Microsoft 365 group. You must supply the exact email address or site URL — wildcards and partial matches aren't supported."
+    }
+  },
+  {
+    "id": "0f6e10fc-fcee-43fd-946c-6bed05004b0b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-3"],
+    "content": {
+      "question": "Which locations are retained with retention POLICIES rather than retention labels (because labels aren't supported there)? Select all that apply.",
+      "options": {
+        "A": "Teams chat and channel messages",
+        "B": "Viva Engage messages",
+        "C": "Skype for Business and Exchange public folders",
+        "D": "SharePoint document libraries"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Teams messages, Viva Engage, Skype for Business, and Exchange public folders don't support retention labels, so you use retention policies for them. SharePoint does support retention labels."
+    }
+  },
+  {
+    "id": "52b2a960-bade-4821-a67f-cfd11e726476",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement and manage Microsoft 365 retention and recovery",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-retention-recovery", "path:retention", "primary-path:retention", "order:16", "level-3"],
+    "content": {
+      "scenario": "A broker-dealer must keep certain documents as immutable records that can't be edited, unlocked, or removed before their retention period ends, with provable disposition.",
+      "question": "Which retention label setting meets this?",
+      "options": {
+        "A": "Mark items as a regulatory record",
+        "B": "Mark items as a standard record (which can be unlocked)",
+        "C": "A default label with a footer",
+        "D": "An adaptive scope"
+      },
+      "correct": "A",
+      "explanation": "A regulatory record is the most restrictive option: items can't be unlocked, edited, or removed before the end of the period, satisfying strict immutability requirements, with proof of disposition. A standard record can be unlocked, which doesn't meet immutable requirements."
+    }
   }
 ]
