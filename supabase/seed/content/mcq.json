@@ -4892,5 +4892,816 @@
       "correct": "A",
       "explanation": "Once devices are onboarded, endpoint activities on sensitive items are visible in Activity explorer, where admins can review behavior and inform policy tuning. The other locations don't surface DLP activity."
     }
+  },
+  {
+    "id": "5f15c099-23a3-43ce-a0c2-a1b44ead7cef",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "question": "What do Power Platform data (DLP) policies control?",
+      "options": {
+        "A": "Which connectors are enabled for an environment and which connectors can be used together in an app or flow",
+        "B": "The physical location of the data center",
+        "C": "The color scheme of Power Apps",
+        "D": "The user's mailbox size"
+      },
+      "correct": "A",
+      "explanation": "Power Platform data policies act as guardrails that govern which connectors are available and how they can be combined in apps and flows, helping prevent users from unintentionally exposing data. They don't control data center location, app theming, or mailboxes."
+    }
+  },
+  {
+    "id": "d0546aa6-5afb-41f0-a18c-3f2e823bde17",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "question": "Into which groups can connectors be classified by a Power Platform data policy? Select all that apply.",
+      "options": {
+        "A": "Business",
+        "B": "Non-business",
+        "C": "Blocked",
+        "D": "Encrypted-only"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Connectors are classified as Business, Non-business, or Blocked. There is no 'Encrypted-only' connector group."
+    }
+  },
+  {
+    "id": "00448ab0-f175-48b9-b6f3-bacbf82c4c93",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "question": "What is the key rule about mixing connector groups in a single app or flow?",
+      "options": {
+        "A": "If a resource uses a Business connector, it can't also use a Non-business connector (and vice versa)",
+        "B": "Any connector can be freely combined with any other",
+        "C": "Only Blocked connectors can be combined",
+        "D": "Business and Non-business connectors must always be used together"
+      },
+      "correct": "A",
+      "explanation": "The Business and Non-business groups draw a boundary: a Power App or flow that uses a Business connector cannot use any Non-business connector, and vice versa. This prevents data from flowing between the two groups."
+    }
+  },
+  {
+    "id": "414fdd1a-a1a3-4c47-a56e-039c43992a29",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "scenario": "Contoso wants to ensure that a flow handling business data (via the SQL connector) can never also post that data to a social-media connector like Twitter/X.",
+      "question": "How should the data policy classify these connectors?",
+      "options": {
+        "A": "Put the SQL connector in Business and the social-media connector in Non-business (or Blocked), so they can't be combined",
+        "B": "Put both connectors in the Business group",
+        "C": "Leave all connectors unclassified",
+        "D": "Delete the SQL connector"
+      },
+      "correct": "A",
+      "explanation": "Placing the business connector in Business and the social-media connector in Non-business (or Blocked) means they can't be used together in the same flow — enforcing the separation. Putting both in Business would allow the combination."
+    }
+  },
+  {
+    "id": "7916c459-45e9-4971-a79e-d6290d02dae3",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "question": "Which connectors can be placed in the Blocked group?",
+      "options": {
+        "A": "Microsoft-owned premium connectors and third-party connectors (standard and premium) — but not Microsoft-owned standard or Dataverse (Common Data Service) connectors",
+        "B": "Any connector, including Dataverse",
+        "C": "Only third-party connectors",
+        "D": "No connectors can ever be blocked"
+      },
+      "correct": "A",
+      "explanation": "You can block Microsoft-owned premium connectors and third-party (standard and premium) connectors. Microsoft-owned standard connectors and the Common Data Service (Dataverse) connectors can't be blocked."
+    }
+  },
+  {
+    "id": "ac20bd91-965d-4078-a504-9b85fc7fc3d1",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "question": "At which levels can Power Platform data policies be scoped?",
+      "options": {
+        "A": "Environment level and tenant level (environment policies can't override tenant-wide policies)",
+        "B": "Only at the individual user level",
+        "C": "Only per connector, globally",
+        "D": "Only at the device level"
+      },
+      "correct": "A",
+      "explanation": "Data policies are scoped at the environment and tenant levels, and an environment policy can't override a tenant-wide policy. They can't be scoped to individual users or devices."
+    }
+  },
+  {
+    "id": "71142dbe-43c3-4358-bf0b-c06c10465148",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "question": "If multiple data policies are configured for a single Power Platform environment, which one applies?",
+      "options": {
+        "A": "The most restrictive policy applies to the combination of connectors",
+        "B": "The least restrictive policy applies",
+        "C": "Only the newest policy applies",
+        "D": "They cancel each other out"
+      },
+      "correct": "A",
+      "explanation": "When several policies apply to one environment, the most restrictive classification for a given combination of connectors wins — ensuring tighter protection isn't undercut by a looser policy."
+    }
+  },
+  {
+    "id": "87307077-2442-4306-8fec-ba0fe13e1b2b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "scenario": "An admin wants to apply a Power Platform data policy to just one specific user.",
+      "question": "Is that possible?",
+      "options": {
+        "A": "No — data policies apply at the environment or tenant level, not the user level",
+        "B": "Yes — per-user policies are the default",
+        "C": "Yes — but only for guest users",
+        "D": "Only through the sensitivity label"
+      },
+      "correct": "A",
+      "explanation": "Power Platform data policies can't be applied at the user level; they're scoped to environments or the whole tenant. To scope protection, use environment-level policies."
+    }
+  },
+  {
+    "id": "68564cdf-1cbe-46b1-9a2e-8f7ad085d4d3",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "question": "What do the group names 'Business' and 'Non-business' signify in Power Platform data policies?",
+      "options": {
+        "A": "Nothing special — they are just labels; the grouping of connectors is what matters, not the name",
+        "B": "Only connectors used for paid transactions can go in Business",
+        "C": "Non-business connectors are always free",
+        "D": "The names determine the connector's pricing tier"
+      },
+      "correct": "A",
+      "explanation": "The names 'Business' and 'Non-business' carry no inherent meaning — they're labels for two groups. What matters is which connectors you place together, because connectors in different groups can't be combined."
+    }
+  },
+  {
+    "id": "a3dca6bf-e5aa-457d-bec4-f3e7af185b25",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "question": "How does Microsoft Purview DLP extend to non-Microsoft cloud apps such as Box or Salesforce?",
+      "options": {
+        "A": "Through Microsoft Defender for Cloud Apps — the app must be connected to Defender for Cloud Apps first",
+        "B": "Non-Microsoft apps can never be protected",
+        "C": "By installing the app on-premises",
+        "D": "By emailing the files to Microsoft"
+      },
+      "correct": "A",
+      "explanation": "DLP for non-Microsoft cloud apps is delivered via Microsoft Defender for Cloud Apps. To scope a DLP policy to a specific non-Microsoft app, that app must first be connected to Defender for Cloud Apps (typically via an API connector)."
+    }
+  },
+  {
+    "id": "49e5ec2c-fc57-4558-90fc-440ebae73677",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "question": "Which non-Microsoft cloud apps can be connected to Defender for Cloud Apps to extend DLP? Select all that apply.",
+      "options": {
+        "A": "Box and Dropbox",
+        "B": "Salesforce and ServiceNow",
+        "C": "Google Workspace and AWS",
+        "D": "Microsoft Exchange Online"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Defender for Cloud Apps connects many non-Microsoft SaaS apps (Box, Dropbox, Salesforce, ServiceNow, Google Workspace, AWS, Slack, and more) via API. Exchange Online is a Microsoft workload already covered natively by Purview DLP — not a 'non-Microsoft' app."
+    }
+  },
+  {
+    "id": "1ae4162d-1e69-4ffe-9cb6-e83808e80aee",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "scenario": "Contoso stores sensitive files in Box and wants DLP to detect and act on them.",
+      "question": "What must they do first?",
+      "options": {
+        "A": "Connect Box to Microsoft Defender for Cloud Apps, then scope a DLP policy to that instance",
+        "B": "Nothing — Purview scans Box automatically",
+        "C": "Move all Box files to the file server",
+        "D": "Disable Box entirely"
+      },
+      "correct": "A",
+      "explanation": "To apply DLP to a non-Microsoft app like Box, connect the app to Defender for Cloud Apps first, then create a DLP policy scoped to that instance. Purview doesn't scan Box without that connection."
+    }
+  },
+  {
+    "id": "d8010779-c593-4fb8-96cd-a0851ec481c1",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "question": "When you create a Purview DLP policy scoped to the Instances location (connected cloud apps), what happens in Defender for Cloud Apps?",
+      "options": {
+        "A": "The same policy is automatically created in Microsoft Defender for Cloud Apps",
+        "B": "Nothing — you must recreate it manually there",
+        "C": "The Purview policy is deleted",
+        "D": "All cloud apps are disconnected"
+      },
+      "correct": "A",
+      "explanation": "Scoping a DLP policy to the Instances location automatically creates the corresponding policy in Defender for Cloud Apps, so you manage it from Purview without duplicating effort. If you don't pick specific instances, it applies to all connected apps."
+    }
+  },
+  {
+    "id": "c5b92fef-6baa-4bf4-a203-1461b6d68327",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "scenario": "An app Contoso uses isn't supported by Defender for Cloud Apps via API, but they still need to apply DLP controls in real time as users interact with it.",
+      "question": "Which approach fits?",
+      "options": {
+        "A": "Use Defender for Cloud Apps session policies (real-time controls via Conditional Access App Control)",
+        "B": "There is no way to protect the app",
+        "C": "Apply an Exchange mail flow rule",
+        "D": "Use an on-premises DLP scanner"
+      },
+      "correct": "A",
+      "explanation": "For apps not covered by API connectors, Defender for Cloud Apps session policies (using Conditional Access App Control) can apply DLP controls in real time during the user's session. Mail flow rules and the on-premises scanner don't address live SaaS sessions."
+    }
+  },
+  {
+    "id": "3f9eb5e8-3ff1-4a99-9873-131f3ef79c13",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "question": "Which use cases can Defender for Cloud Apps file policies support? Select all that apply.",
+      "options": {
+        "A": "Continuous compliance scans of files",
+        "B": "Legal eDiscovery tasks",
+        "C": "DLP for sensitive content shared publicly",
+        "D": "Defragmenting the cloud provider's storage"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "File policies use cloud provider APIs to run continuous compliance scans, support eDiscovery, and apply DLP to sensitive content shared publicly, across 100+ file types and 20+ metadata filters. Storage defragmentation is not a file-policy function."
+    }
+  },
+  {
+    "id": "2c642c3c-ea84-4ab4-9524-08ebc822ab06",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-2"],
+    "content": {
+      "question": "What does a Microsoft Purview DLP policy for Power BI do?",
+      "options": {
+        "A": "Detects sensitive data (by SIT or sensitivity label) in semantic models published to Premium/Fabric workspaces and raises user notifications and admin alerts",
+        "B": "Blocks all Power BI reports from loading",
+        "C": "Encrypts the Power BI service",
+        "D": "Deletes datasets automatically"
+      },
+      "correct": "A",
+      "explanation": "Purview DLP for Power BI inspects semantic models in Premium (Fabric) workspaces for sensitive information types or sensitivity labels, generating user notifications and admin alerts to raise awareness of where sensitive data resides. It doesn't block all reports, encrypt the service, or delete data."
+    }
+  },
+  {
+    "id": "a7c4966c-500a-41d8-8ce2-e9d2727a5b5a",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "question": "How can Microsoft Defender for Cloud Apps protect Power BI content beyond what Purview DLP for Power BI does?",
+      "options": {
+        "A": "With real-time control policies that block, log, or alert on activities — for example, blocking the download of a report labeled Highly Restricted",
+        "B": "By permanently deleting all Power BI workspaces",
+        "C": "By disabling the Power BI service",
+        "D": "It cannot protect Power BI at all"
+      },
+      "correct": "A",
+      "explanation": "Defender for Cloud Apps adds real-time controls (via integration with Microsoft Entra ID) that can block, log, or alert on user activities — such as blocking the download of a Highly Restricted-labeled report — complementing Purview DLP's awareness-focused policies."
+    }
+  },
+  {
+    "id": "4cd1e969-8e1d-4cc8-8e2c-299f0adcebf1",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "question": "Which statements about the two DLP services for Power BI are correct? Select all that apply.",
+      "options": {
+        "A": "Microsoft Purview DLP policies for Power BI focus on detecting sensitive data and raising notifications/alerts",
+        "B": "Microsoft Defender for Cloud Apps provides real-time controls, such as blocking a risky download",
+        "C": "They are different services with some conceptual overlap",
+        "D": "They are the same single feature with one configuration surface"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Power BI can be protected by Purview DLP policies (awareness/alerts on sensitive data in semantic models) and by Defender for Cloud Apps policies (real-time block/log/alert). They're distinct services that overlap conceptually but are configured separately — not a single feature."
+    }
+  },
+  {
+    "id": "32a4aefa-f37e-4519-9b33-c3062cc5373c",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "scenario": "Security wants to block, in real time, any attempt to download a Power BI report that carries the 'Highly Restricted' sensitivity label.",
+      "question": "Which service should they configure?",
+      "options": {
+        "A": "Microsoft Defender for Cloud Apps (a real-time control policy)",
+        "B": "A Purview DLP policy for Power BI (which only notifies/alerts)",
+        "C": "An Exchange mail flow rule",
+        "D": "The on-premises Information Protection scanner"
+      },
+      "correct": "A",
+      "explanation": "Real-time blocking of a download based on a sensitivity label is a Defender for Cloud Apps capability. Purview DLP for Power BI raises awareness (notifications/alerts) but doesn't block the download in real time; mail flow rules and the scanner don't apply to the Power BI service."
+    }
+  },
+  {
+    "id": "c8ef9782-1f9d-46bd-8af3-e163e2255a00",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:create-configure-data-loss-prevention-policies", "path:dlp", "primary-path:dlp", "order:13", "level-3"],
+    "content": {
+      "question": "Which statements about Power Platform data policies are correct? Select all that apply.",
+      "options": {
+        "A": "They can be scoped at the environment level and the tenant level",
+        "B": "If multiple policies apply to one environment, the most restrictive one applies",
+        "C": "They can't be applied at the individual user level",
+        "D": "Environment policies can override tenant-wide policies"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Data policies are scoped at environment and tenant level, the most restrictive applies when several overlap, and they can't target individual users. Environment policies can NOT override tenant-wide policies."
+    }
+  },
+  {
+    "id": "2167829c-dfaf-40fc-ba31-0e5c9360755f",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-1"],
+    "content": {
+      "question": "Where are DLP alerts configured?",
+      "options": {
+        "A": "In the rules of a DLP policy (as incident report / alert settings)",
+        "B": "In the device BIOS",
+        "C": "In each user's Outlook signature",
+        "D": "They can't be configured; they're always on"
+      },
+      "correct": "A",
+      "explanation": "DLP policies generate alerts when rule conditions match, and alerts are configured within the DLP policy's rules. It can take up to about 3 hours for new or changed alert settings to take effect."
+    }
+  },
+  {
+    "id": "cf1e30ce-4142-4d02-8ed0-78a2a799d265",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "question": "Which statements about DLP alert types are correct? Select all that apply.",
+      "options": {
+        "A": "Single-event alerts are raised on each rule match, suited to low-volume, highly sensitive events",
+        "B": "Aggregate-event alerts trigger when a threshold is met over a time window",
+        "C": "Both types are configured within DLP policy rules",
+        "D": "Alerts can only be seen by the user who triggered them"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "DLP supports single-event alerts (per match, for low-volume high-sensitivity events) and aggregate-event alerts (threshold over time), both configured in policy rules. Alerts are investigated by admins, not just the triggering user."
+    }
+  },
+  {
+    "id": "d46ee3f9-8adf-42f1-8c3c-41e63af2f2cf",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "question": "When is a single-event alert most appropriate?",
+      "options": {
+        "A": "For highly sensitive events that occur in low volume (e.g., one email with 10+ credit-card numbers sent externally)",
+        "B": "For high-volume everyday activity",
+        "C": "Only for internal email",
+        "D": "Only for printing"
+      },
+      "correct": "A",
+      "explanation": "Single-event alerts suit low-volume, high-sensitivity events where each occurrence matters — such as a single email containing many credit-card numbers leaving the organization. High-volume activity is better handled by aggregate alerts."
+    }
+  },
+  {
+    "id": "32dc6e6f-36dd-430c-b2ef-30dc54749746",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "question": "When is an aggregate-event alert most appropriate?",
+      "options": {
+        "A": "For events that occur in higher volume over a period of time, triggering when a threshold is met",
+        "B": "Only when exactly one event ever occurs",
+        "C": "Only for encrypted files",
+        "D": "Never — aggregate alerts don't exist"
+      },
+      "correct": "A",
+      "explanation": "Aggregate-event alerts are designed for higher-volume activity, firing when a defined threshold (count or data volume) is met within a time window — reducing noise compared with alerting on every single event."
+    }
+  },
+  {
+    "id": "b644c4bf-ccd9-4c55-9f22-14bfc7ead917",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "scenario": "Security wants to be alerted immediately any time a single email leaves the organization containing 10 or more customer credit-card numbers.",
+      "question": "Which alert type fits?",
+      "options": {
+        "A": "A single-event alert",
+        "B": "An aggregate-event alert over 48 hours",
+        "C": "No alert — just a report",
+        "D": "A retention alert"
+      },
+      "correct": "A",
+      "explanation": "A high-sensitivity, low-volume event like one email with many credit-card numbers is exactly the single-event alert scenario, so each occurrence raises an immediate alert."
+    }
+  },
+  {
+    "id": "3a1f7cd8-7a60-4671-8fb9-ac2d9e7f577c",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "scenario": "The team wants to be alerted only if, over 48 hours, 10 separate emails each containing one credit-card number are sent externally — not on every single one.",
+      "question": "Which alert type fits?",
+      "options": {
+        "A": "An aggregate-event alert with a threshold over a time window",
+        "B": "A single-event alert on each match",
+        "C": "A retention label",
+        "D": "A sensitivity label footer"
+      },
+      "correct": "A",
+      "explanation": "Alerting on a cumulative threshold (10 over 48 hours) rather than each event is the aggregate-event alert pattern, which cuts noise while still catching a pattern of leakage."
+    }
+  },
+  {
+    "id": "5fd649d8-025f-4e6a-b246-5e0785d2bb9e",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-3"],
+    "content": {
+      "question": "Which stages make up the lifecycle of a DLP alert? Select all that apply.",
+      "options": {
+        "A": "Trigger and Notify",
+        "B": "Triage and Investigate",
+        "C": "Remediate and Tune",
+        "D": "Encrypt and Archive"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "A DLP alert goes through Trigger, Notify, Triage, Investigate, Remediate, and Tune. Encrypt/Archive are not alert lifecycle stages."
+    }
+  },
+  {
+    "id": "10c061ed-1940-44ae-a3df-a94e49304e46",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "question": "Which portal does Microsoft recommend for investigating and managing DLP alerts?",
+      "options": {
+        "A": "The Microsoft Defender portal (Defender XDR), using the unified incident queue",
+        "B": "The Windows Control Panel",
+        "C": "The Exchange admin center only",
+        "D": "The device's registry editor"
+      },
+      "correct": "A",
+      "explanation": "Microsoft recommends the Microsoft Defender portal (Defender XDR) for investigating and managing DLP alerts, where they're grouped into incidents in the unified queue. The Purview portal is recommended for creating and editing the policies themselves."
+    }
+  },
+  {
+    "id": "56d67aef-291a-47f0-934d-470453a6d2c8",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "question": "Which portal is recommended for creating and editing DLP policies?",
+      "options": {
+        "A": "The Microsoft Purview portal",
+        "B": "The Microsoft Defender portal",
+        "C": "The Azure portal",
+        "D": "The Microsoft 365 admin center"
+      },
+      "correct": "A",
+      "explanation": "The Microsoft Purview portal is the recommended place to create and edit DLP policies, while the Microsoft Defender portal is recommended for investigating and managing the resulting alerts and incidents."
+    }
+  },
+  {
+    "id": "4ae1b0d8-730a-41ee-9efe-8c6e4643adbb",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "question": "What is a DLP incident in the Microsoft Defender portal?",
+      "options": {
+        "A": "A collection of related alerts grouped together based on correlated signals",
+        "B": "A single isolated alert that is never grouped",
+        "C": "A retention label policy",
+        "D": "A sensitivity label"
+      },
+      "correct": "A",
+      "explanation": "Defender groups related DLP (and other) alerts into incidents based on correlated signals, so investigators can see the full picture — for example, a download, re-upload, and external share grouped as one incident."
+    }
+  },
+  {
+    "id": "d9e4f08b-f693-496b-b651-4005b5cbe2a6",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-3"],
+    "content": {
+      "scenario": "A user downloaded a sensitive file from SharePoint, uploaded it to personal OneDrive, and shared it externally — generating several DLP alerts.",
+      "question": "How does the Defender portal help an investigator here?",
+      "options": {
+        "A": "It groups the related alerts into a single incident so the investigator sees the whole chain of activity together",
+        "B": "It shows each alert in a separate, unlinked place",
+        "C": "It deletes the alerts automatically",
+        "D": "It blocks the investigator from viewing the alerts"
+      },
+      "correct": "A",
+      "explanation": "The Defender portal correlates the related alerts into one incident, letting the investigator focus on the full chain of exfiltration activity rather than piecing together isolated alerts."
+    }
+  },
+  {
+    "id": "cd4892f2-6410-442a-87d5-4dc0cb3f6159",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-3"],
+    "content": {
+      "question": "Which tools can be used to investigate DLP alerts? Select all that apply.",
+      "options": {
+        "A": "The Microsoft Defender portal incident queue",
+        "B": "The Microsoft Purview DLP alert management dashboard",
+        "C": "Activity explorer and Content explorer",
+        "D": "The device's BIOS setup utility"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "DLP alerts can be investigated with the Defender portal, the Purview DLP alert dashboard, and Activity/Content explorer (and Security Copilot). The BIOS has nothing to do with DLP investigation."
+    }
+  },
+  {
+    "id": "9b8b580d-97dd-45b0-88be-281cda6fc7c9",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-3"],
+    "content": {
+      "question": "How long are DLP alerts/incidents retained in each location?",
+      "options": {
+        "A": "Six months in the Microsoft Defender portal (incidents); 30 days in the Purview DLP alert management dashboard",
+        "B": "Forever in both locations",
+        "C": "One hour in both locations",
+        "D": "30 days in Defender; six months in the Purview dashboard"
+      },
+      "correct": "A",
+      "explanation": "The Defender portal retains incidents for six months, while the DLP alert management dashboard retains alerts for 30 days — another reason Defender is preferred for ongoing investigation."
+    }
+  },
+  {
+    "id": "5f7b47e1-d605-4fe8-b6fc-7994f2faca77",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "question": "What happens during the Triage stage of a DLP alert?",
+      "options": {
+        "A": "You analyze the alert, decide whether it's a true or false positive, and (if true) set priority by severity/impact and assign an owner",
+        "B": "You permanently delete all alerts",
+        "C": "You encrypt the whole tenant",
+        "D": "You create a new sensitivity label"
+      },
+      "correct": "A",
+      "explanation": "Triage is where you assess the alert and its logs, classify it as a true or false positive, and for true positives set priority based on severity and impact and assign an owner for deeper investigation and remediation."
+    }
+  },
+  {
+    "id": "eea050da-87cb-4a66-b280-93d98baf69aa",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-3"],
+    "content": {
+      "question": "For a DLP alert on a file in SharePoint Online or OneDrive, which remediation actions are available in the Defender portal? Select all that apply.",
+      "options": {
+        "A": "Apply a retention label",
+        "B": "Unshare the file",
+        "C": "Delete the file, or apply a sensitivity label",
+        "D": "Reinstall the user's operating system"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "For a SharePoint/OneDrive file alert you can apply a retention label, unshare, delete, or apply a sensitivity label directly. Reinstalling the OS is not a DLP remediation action. (For email alerts, you can also download the message.)"
+    }
+  },
+  {
+    "id": "d2e56244-734e-4b53-b26c-4cdbaf1bd6c5",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-3"],
+    "content": {
+      "scenario": "An analyst needs to preview the matched sensitive content and context within a DLP alert.",
+      "question": "Which role is required?",
+      "options": {
+        "A": "Membership in the Content Explorer Content Viewer role group (Data classification content viewer)",
+        "B": "Global reader only",
+        "C": "No special role — anyone can view matched content",
+        "D": "Billing administrator"
+      },
+      "correct": "A",
+      "explanation": "Viewing the content preview and matched sensitive content/context in an alert requires the Content Explorer Content Viewer role group (Data classification content viewer). Admins who need alerts but not the sensitive content can be given a custom role without that permission."
+    }
+  },
+  {
+    "id": "8833c40b-e021-4c72-b61b-168edbf16b34",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "scenario": "An admin enabled alerts in a DLP policy a few minutes ago and is surprised no alerts have appeared yet, even though matching activity occurred.",
+      "question": "What should they know?",
+      "options": {
+        "A": "It can take up to about 3 hours to start generating alerts after configuring or modifying alert settings",
+        "B": "Alerts are instant and something must be broken",
+        "C": "Alerts never work for new policies",
+        "D": "The admin must reboot Exchange"
+      },
+      "correct": "A",
+      "explanation": "After you configure or change alert settings in a DLP policy, it can take up to roughly 3 hours for alerts to begin generating, so a short delay is expected rather than a fault."
+    }
+  },
+  {
+    "id": "446d6a14-1bf9-44fd-a12b-1365045e83e7",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-3"],
+    "content": {
+      "question": "What advantages does the Microsoft Defender portal provide for DLP alert management? Select all that apply.",
+      "options": {
+        "A": "DLP alerts are grouped under incidents in a unified incident queue",
+        "B": "DLP alerts can be correlated with alerts from other solutions (e.g., Defender for Endpoint, Defender for Office 365)",
+        "C": "Advanced hunting and in-place remediation on users, files, and devices",
+        "D": "It permanently erases all alert data after one day"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The Defender portal unifies DLP alerts into incidents, correlates them with other security signals, and supports advanced hunting and in-place remediation — a fuller picture than the standalone dashboard. It retains incidents for six months, not one day."
+    }
+  },
+  {
+    "id": "445ca528-e6cc-41a4-a7a6-9fca6e1b4f8a",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-3"],
+    "content": {
+      "scenario": "Investigation shows that a DLP alert was a false positive caused by an overly broad rule condition.",
+      "question": "What is the appropriate response?",
+      "options": {
+        "A": "Resolve the alert (and unblock the user if needed), then tune the DLP policy to reduce similar false positives",
+        "B": "Fire the user immediately",
+        "C": "Delete the DLP policy entirely",
+        "D": "Ignore it and leave the rule unchanged"
+      },
+      "correct": "A",
+      "explanation": "For a false positive, you resolve the alert and unblock any affected user, then use the Tune stage to refine the rule's conditions so the policy generates fewer false positives going forward. Deleting the policy or ignoring the issue would harm protection or repeat the noise."
+    }
+  },
+  {
+    "id": "49e83d98-437f-4093-9d48-2276459cd4de",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Investigate and respond to Microsoft Purview Data Loss Prevention alerts",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-alerts", "path:dlp", "primary-path:dlp", "order:14", "level-2"],
+    "content": {
+      "question": "How can Microsoft Security Copilot help with DLP alerts?",
+      "options": {
+        "A": "It assists with triaging and investigating alerts (including a Data Security Triage Agent for DLP) in the DLP alerts dashboard and DSPM",
+        "B": "It writes the DLP policy's encryption keys",
+        "C": "It deletes all incidents automatically",
+        "D": "It replaces the need for any sensitivity labels"
+      },
+      "correct": "A",
+      "explanation": "Security Copilot (and the Data Security Triage Agent for DLP) is an AI tool available in the DLP alerts dashboard and Data Security Posture Management to help triage and investigate alerts faster. It doesn't manage keys, delete incidents, or replace labels."
+    }
   }
 ]
