@@ -2869,5 +2869,812 @@
       "correct": "A",
       "explanation": "The 'Preserve Date modified / Last modified / Modified by' setting (on by default) keeps those file details unchanged while the scanner labels files, avoiding misleading audit metadata. The other settings control relabeling, DLP, and ownership, not metadata preservation."
     }
+  },
+  {
+    "id": "6acce43d-c577-476e-89f5-e38817c429b0",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-1"],
+    "content": {
+      "question": "What is the purpose of encryption?",
+      "options": {
+        "A": "To encode information so that only an authorized recipient can decode and read it, mitigating unauthorized disclosure",
+        "B": "To compress files so they take up less space",
+        "C": "To speed up data transfer",
+        "D": "To permanently delete data"
+      },
+      "correct": "A",
+      "explanation": "Encryption transforms readable data into ciphertext that only an authorized party can decrypt, protecting confidentiality if data is intercepted or accessed without authorization. It is not compression, acceleration, or deletion."
+    }
+  },
+  {
+    "id": "e736767c-be64-4e41-ba8d-d1aa576d59da",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "In what two ways does Microsoft 365 use encryption?",
+      "options": {
+        "A": "In the service by default (no configuration needed), and as a customer control you can configure",
+        "B": "Only when a user manually encrypts each file",
+        "C": "Only for external email",
+        "D": "Only during backups"
+      },
+      "correct": "A",
+      "explanation": "Microsoft 365 encrypts data in the service by default — for example, TLS for connections and BitLocker for data at rest — and also offers customer controls (such as sensitivity-label encryption, Message Encryption, and Customer Key) that you configure. It isn't limited to manual, external, or backup-only use."
+    }
+  },
+  {
+    "id": "cb75588e-8b82-4ea4-ad1f-339a9af9680a",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "Which technologies encrypt Microsoft 365 customer data at rest? Select all that apply.",
+      "options": {
+        "A": "BitLocker",
+        "B": "Distributed Key Manager (DKM)",
+        "C": "Azure Storage Service Encryption (SSE) and Microsoft 365 service encryption",
+        "D": "TLS 1.2"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Data at rest is protected by BitLocker, DKM, Azure Storage Service Encryption, and Microsoft 365 service encryption. TLS protects data in transit, not at rest."
+    }
+  },
+  {
+    "id": "95dd47a3-08aa-46b1-98d4-076d0afab817",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "At what level does BitLocker encrypt data in Microsoft data centers?",
+      "options": {
+        "A": "At the logical disk volume level (full-volume drive encryption)",
+        "B": "At the individual field level within a database",
+        "C": "At the per-email-recipient level",
+        "D": "At the application layer, directly on each item"
+      },
+      "correct": "A",
+      "explanation": "BitLocker provides volume-level encryption of the drives in Microsoft data centers, using FIPS 140-2 compliant algorithms with keys bound to the server TPM. Encrypting directly at the item/application layer describes service encryption, not BitLocker."
+    }
+  },
+  {
+    "id": "39de7338-034a-455b-912f-92903ba2c5fb",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-1"],
+    "content": {
+      "question": "How does Microsoft 365 protect customer data in transit between clients and servers by default?",
+      "options": {
+        "A": "By negotiating secure TLS sessions",
+        "B": "By disabling all network access",
+        "C": "By storing data only on local devices",
+        "D": "By using BitLocker on the network cable"
+      },
+      "correct": "A",
+      "explanation": "Microsoft 365 servers negotiate secure TLS sessions with clients by default to protect data in transit. BitLocker is an at-rest technology, not a transit one."
+    }
+  },
+  {
+    "id": "70c8e127-b46d-497e-b73b-f042493f1d08",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-3"],
+    "content": {
+      "question": "Which technologies protect Microsoft 365 data in transit? Select all that apply.",
+      "options": {
+        "A": "Transport Layer Security (TLS)",
+        "B": "IPsec between Microsoft datacenters",
+        "C": "Secure RTP (SRTP) for Teams media traffic",
+        "D": "BitLocker"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Data in transit is protected by TLS (client-to-server), IPsec (between datacenters), and SRTP for Teams real-time media. BitLocker encrypts data at rest on disk, not in transit."
+    }
+  },
+  {
+    "id": "ecc4bf09-c5fd-4054-b438-c48c275e3bfd",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "What is Microsoft 365 service encryption?",
+      "options": {
+        "A": "An additional layer of encryption for customer data at rest, applied at the application layer on top of BitLocker/DKM",
+        "B": "The TLS session used for email in transit",
+        "C": "A replacement for sensitivity labels",
+        "D": "A way to compress mailbox data"
+      },
+      "correct": "A",
+      "explanation": "Service encryption adds an application-layer encryption of customer data at rest, complementing the always-on BitLocker and DKM volume encryption. It is not a transit protocol, a label replacement, or compression."
+    }
+  },
+  {
+    "id": "e05aeeaf-8197-4e84-af09-9bd5b651985c",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-3"],
+    "content": {
+      "question": "What advantage does service encryption provide over BitLocker alone?",
+      "options": {
+        "A": "Encryption is applied directly to the data, so customer data copied off the server stays encrypted, and it separates server admins from the keys",
+        "B": "It encrypts the physical network cables",
+        "C": "It removes the need for TLS",
+        "D": "It makes data unrecoverable even for the owner"
+      },
+      "correct": "A",
+      "explanation": "Because service encryption applies at the data/application layer (not just the disk volume like BitLocker), data copied from a server remains encrypted, and it provides separation between server administrators and the cryptographic keys. It doesn't replace TLS or make data unrecoverable for authorized users."
+    }
+  },
+  {
+    "id": "8ce7e896-718a-4564-b6e5-6753f57fc4ae",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "What two key-management options does service encryption offer?",
+      "options": {
+        "A": "Microsoft-managed keys or customer-managed keys (Customer Key)",
+        "B": "Public keys or no keys",
+        "C": "Password-only or PIN-only",
+        "D": "User-managed keys or admin-managed keys stored in the mailbox"
+      },
+      "correct": "A",
+      "explanation": "Service encryption lets you use Microsoft-managed keys (the default, where Microsoft generates and stores the root keys) or Customer Key, where you control the root keys. The other options don't describe the service encryption key model."
+    }
+  },
+  {
+    "id": "3befc5fe-b089-419c-92a9-db9464e1c69e",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-1"],
+    "content": {
+      "question": "With Microsoft-managed keys for service encryption, who generates and stores the root keys?",
+      "options": {
+        "A": "Microsoft online services automatically generate and securely store them",
+        "B": "The customer must store them on a USB drive",
+        "C": "Each user stores their own in Outlook",
+        "D": "The keys are printed and mailed to the admin"
+      },
+      "correct": "A",
+      "explanation": "With Microsoft-managed keys (the default), Microsoft online services automatically generate and securely store the root keys used for service encryption, so no customer key infrastructure is required."
+    }
+  },
+  {
+    "id": "b23c828a-2636-4220-a813-2493bb660145",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "With Microsoft Purview Customer Key, how does the customer supply the encryption keys?",
+      "options": {
+        "A": "They generate their own cryptographic keys using an on-premises HSM or Azure Key Vault, and the root keys are stored in Azure Key Vault",
+        "B": "They email the keys to Microsoft support",
+        "C": "They type a passphrase into each document",
+        "D": "Microsoft generates them and the customer never sees any key"
+      },
+      "correct": "A",
+      "explanation": "With Customer Key, the customer generates root keys (via an on-premises Hardware Security Module or Azure Key Vault) and stores them in Azure Key Vault, where Microsoft 365 can use them indirectly to encrypt data. Microsoft employees can't access these root keys directly."
+    }
+  },
+  {
+    "id": "8fb9fbd8-5912-41aa-abdf-463f09d8901d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "scenario": "A regulated bank must control its own root encryption keys for its Microsoft 365 data at rest to meet a compliance obligation.",
+      "question": "Which option meets this requirement?",
+      "options": {
+        "A": "Service encryption with Microsoft Purview Customer Key",
+        "B": "The default Microsoft-managed keys",
+        "C": "Disabling encryption entirely",
+        "D": "A sensitivity label footer"
+      },
+      "correct": "A",
+      "explanation": "Customer Key lets the organization control the root keys (in Azure Key Vault/HSM) for service encryption, helping meet compliance or regulatory requirements. Microsoft-managed keys don't give the customer root-key control, and the other options don't address key ownership."
+    }
+  },
+  {
+    "id": "900660e2-afbb-4196-8c0f-3f18fd6defa1",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "Where are the customer root keys stored when using Customer Key?",
+      "options": {
+        "A": "Azure Key Vault (AKV)",
+        "B": "In each user's mailbox",
+        "C": "On the Exchange server's local disk in plain text",
+        "D": "In the sensitivity label definition"
+      },
+      "correct": "A",
+      "explanation": "Customer root keys are stored in Azure Key Vault, where they serve as the root of the keychain that encrypts mailbox data or files. Microsoft service code accesses them indirectly; they aren't kept in mailboxes, in plain text on disk, or in labels."
+    }
+  },
+  {
+    "id": "4c80cb50-2d1d-468b-b418-de4714c3bf81",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-3"],
+    "content": {
+      "question": "Which statements about Customer Key are correct? Select all that apply.",
+      "options": {
+        "A": "It is built on top of service encryption and adds a layer of protection",
+        "B": "The customer root keys are stored in Azure Key Vault",
+        "C": "Microsoft employees can't directly access the customer root keys",
+        "D": "It also encrypts on-premises mailboxes and file servers"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Customer Key builds on service encryption, stores root keys in Azure Key Vault, and keeps those keys out of direct Microsoft employee access. It only encrypts cloud data at rest — it does not protect on-premises mailboxes or files."
+    }
+  },
+  {
+    "id": "8d3f9940-5968-4bf9-b620-cee7e0304758",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "What is a key limitation of Customer Key?",
+      "options": {
+        "A": "It encrypts only cloud data at rest; it doesn't protect on-premises mailboxes or files",
+        "B": "It disables TLS for all connections",
+        "C": "It can only be used with Microsoft-managed keys",
+        "D": "It removes BitLocker protection"
+      },
+      "correct": "A",
+      "explanation": "Customer Key protects cloud data at rest only; to protect on-premises data you need a separate method such as BitLocker. It doesn't disable TLS, require Microsoft-managed keys, or remove the always-on BitLocker layer."
+    }
+  },
+  {
+    "id": "6ffcce01-8fec-4050-8823-7cf6152fe573",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "scenario": "An organization uses Customer Key for its Exchange Online data and asks how its remaining on-premises mailboxes are protected.",
+      "question": "What is the correct answer?",
+      "options": {
+        "A": "Customer Key doesn't cover on-premises data; they need a separate method such as BitLocker for on-premises mailboxes",
+        "B": "Customer Key automatically extends to on-premises servers",
+        "C": "On-premises mailboxes can't be encrypted at all",
+        "D": "They must email the on-premises data to the cloud to encrypt it"
+      },
+      "correct": "A",
+      "explanation": "Customer Key only encrypts cloud data at rest, so on-premises mailboxes need a separate protection method like BitLocker. It doesn't extend to on-premises servers automatically."
+    }
+  },
+  {
+    "id": "1bd76221-44ab-4c94-bb4f-a99294c5ef7a",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "If an organization does NOT configure Customer Key, how is its Microsoft 365 data at rest protected?",
+      "options": {
+        "A": "It is still always encrypted at rest using BitLocker and Distributed Key Manager (DKM)",
+        "B": "It is not encrypted at all",
+        "C": "It is encrypted only if users apply sensitivity labels",
+        "D": "It is encrypted only during business hours"
+      },
+      "correct": "A",
+      "explanation": "Microsoft 365 data is always encrypted at rest with BitLocker and DKM, regardless of Customer Key. Customer Key adds an extra, customer-controlled layer on top; it isn't what provides baseline at-rest encryption."
+    }
+  },
+  {
+    "id": "6b0ab365-ff75-4190-bf82-8c5329e4b8ee",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-3"],
+    "content": {
+      "question": "Which Microsoft 365 workloads can Customer Key protect? Select all that apply.",
+      "options": {
+        "A": "Exchange (mailbox data)",
+        "B": "SharePoint and OneDrive",
+        "C": "Teams files and Windows 365 Cloud PCs",
+        "D": "On-premises file servers"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Customer Key covers cloud content in Exchange, SharePoint, OneDrive, Teams files, and Windows 365 Cloud PCs. On-premises file servers are outside its scope — Customer Key encrypts only cloud data at rest."
+    }
+  },
+  {
+    "id": "3a26ecbd-4115-4032-80ce-c973c7acb569",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "Which TLS version do Microsoft 365 customer-facing servers negotiate by default?",
+      "options": {
+        "A": "TLS 1.2",
+        "B": "TLS 1.0",
+        "C": "SSL 3.0",
+        "D": "No TLS; plain text"
+      },
+      "correct": "A",
+      "explanation": "Microsoft 365 customer-facing servers negotiate to TLS 1.2 by default (with strong ciphers such as AES 256). The older TLS 1.0/1.1 and SSL 3.0 protocols are deprecated, and connections are never plain text by default."
+    }
+  },
+  {
+    "id": "7c5ba5e7-970f-4e0c-a1a7-b5c7b0442d52",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Understand Microsoft 365 encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:audit-encryption", "path:ip", "primary-path:ip", "order:8", "level-2"],
+    "content": {
+      "question": "Which encryption technologies protect email in transit between recipients in Microsoft 365? Select all that apply.",
+      "options": {
+        "A": "TLS",
+        "B": "S/MIME",
+        "C": "Microsoft Purview Message Encryption (with the Azure Rights Management service)",
+        "D": "BitLocker"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Email in transit can be protected by TLS (connection), S/MIME (message signing/encryption), and Microsoft Purview Message Encryption using Azure Rights Management. BitLocker protects data at rest on disk, not email in transit."
+    }
+  },
+  {
+    "id": "eb779e35-0b7c-494d-8968-cd67a2a8d91d",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-1"],
+    "content": {
+      "question": "What is Microsoft Purview Message Encryption built on?",
+      "options": {
+        "A": "The Azure Rights Management service, part of Microsoft Purview Information Protection",
+        "B": "BitLocker disk encryption",
+        "C": "A customer-hosted SMTP relay",
+        "D": "The SharePoint search crawler"
+      },
+      "correct": "A",
+      "explanation": "Message Encryption is an online service built on Azure Rights Management (part of Purview Information Protection), providing encryption, identity, and authorization policies for email. It is not based on BitLocker, a custom relay, or search."
+    }
+  },
+  {
+    "id": "b1ea0a67-1703-46ef-8a6d-d9537e7aec2b",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "Which options can be used to encrypt messages with Microsoft Purview Message Encryption? Select all that apply.",
+      "options": {
+        "A": "Rights management templates",
+        "B": "The Do Not Forward option",
+        "C": "The Encrypt-Only option",
+        "D": "Typing a one-time password into the subject line"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Messages can be protected using rights management templates, Do Not Forward, and Encrypt-Only. A one-time passcode is how some external recipients open protected mail — it isn't a sender-side encryption option."
+    }
+  },
+  {
+    "id": "0d111fe2-7635-489f-afd7-3bc6d097022e",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "What does the Do Not Forward option do to an email?",
+      "options": {
+        "A": "Encrypts it and prevents the recipient from forwarding, printing, or copying the content",
+        "B": "Deletes the email after sending",
+        "C": "Sends it in plain text with a warning banner",
+        "D": "Converts the email into a SharePoint page"
+      },
+      "correct": "A",
+      "explanation": "Do Not Forward encrypts the message and restricts recipients from forwarding, printing, or copying it. It doesn't delete the mail, send it in plain text, or change its format."
+    }
+  },
+  {
+    "id": "d88b7040-63ea-434c-a2b8-a6f20dd8b0ad",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "What is the Encrypt-Only option designed for?",
+      "options": {
+        "A": "Encrypting the message while still allowing the recipient to reply, forward, copy, and print (secure collaboration)",
+        "B": "Blocking the recipient from reading the message",
+        "C": "Removing encryption from the message",
+        "D": "Forcing the message to expire within one hour"
+      },
+      "correct": "A",
+      "explanation": "Encrypt-Only encrypts the content but places no usage restrictions, so recipients can reply, forward, copy, and print — enabling secure collaboration. It still protects the message in transit and at rest; it doesn't block reading or auto-expire."
+    }
+  },
+  {
+    "id": "6a05abab-ad6e-475f-8eb9-720e99632a42",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "How can an administrator apply message encryption automatically, without relying on users?",
+      "options": {
+        "A": "By defining Exchange mail flow (transport) rules that encrypt messages matching specified conditions",
+        "B": "By asking each user to encrypt their own mail every time",
+        "C": "By turning off Exchange Online",
+        "D": "By applying a retention label"
+      },
+      "correct": "A",
+      "explanation": "Admins use Exchange mail flow (transport) rules to automatically encrypt messages that match conditions — for example, specific recipients or keywords. This removes reliance on users and is enforced server-side."
+    }
+  },
+  {
+    "id": "82a4ea71-b58f-4096-9776-67a5e9a358ce",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "scenario": "Contoso wants every outbound email containing the word 'Contract' and sent to external recipients to be encrypted automatically.",
+      "question": "What should the administrator configure?",
+      "options": {
+        "A": "A mail flow rule that applies encryption when the conditions (keyword + external recipient) are met",
+        "B": "A sensitivity label with a footer only",
+        "C": "A retention policy on the mailbox",
+        "D": "A DLP policy that deletes the email"
+      },
+      "correct": "A",
+      "explanation": "A mail flow rule can combine conditions (the keyword 'Contract' and external recipients) and apply the Encrypt or Do Not Forward protection automatically. A footer, retention, or deletion would not encrypt the mail."
+    }
+  },
+  {
+    "id": "9d85ef0e-fe6a-415b-9bac-7d726cf7175c",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "When a recipient replies to a message encrypted with Microsoft Purview Message Encryption, what happens to the reply?",
+      "options": {
+        "A": "The reply is also encrypted",
+        "B": "The reply is always sent in plain text",
+        "C": "Replies are blocked entirely",
+        "D": "The reply is converted to a calendar invite"
+      },
+      "correct": "A",
+      "explanation": "Message Encryption also encrypts replies from recipients of encrypted email, keeping the conversation protected. Replies aren't forced to plain text, blocked, or converted to other item types."
+    }
+  },
+  {
+    "id": "4035dd0b-cf5b-4c10-a61b-3e18748e24d7",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "How do recipients open a protected message? Select all that apply.",
+      "options": {
+        "A": "Microsoft 365 recipients get an inline experience in supported Outlook clients",
+        "B": "Gmail, Yahoo, and Microsoft accounts are federated with the OME portal for a smoother experience",
+        "C": "All other identities use a one-time passcode to access encrypted messages",
+        "D": "Recipients must install a proprietary decryption application"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "M365 recipients read protected mail inline in Outlook; Gmail/Yahoo/Microsoft accounts are federated with the encrypted message (OME) portal; everyone else uses a one-time passcode. No special decryption app installation is required."
+    }
+  },
+  {
+    "id": "e7f38df4-668c-4c0e-b7a4-4e1801acc286",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "Which service must be enabled for Microsoft Purview Message Encryption to work?",
+      "options": {
+        "A": "Azure Rights Management (for example, Set-IRMConfiguration -AzureRMSLicensingEnabled $true)",
+        "B": "BitLocker on the client device",
+        "C": "A third-party SMTP gateway",
+        "D": "SharePoint on-premises"
+      },
+      "correct": "A",
+      "explanation": "Message Encryption depends on Azure Rights Management, which is enabled via the IRM configuration (AzureRMSLicensingEnabled). It doesn't require client BitLocker, a third-party gateway, or SharePoint on-premises."
+    }
+  },
+  {
+    "id": "ec04affe-48f5-470f-bf96-5a433df09288",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "What can custom branding templates control for encrypted email?",
+      "options": {
+        "A": "The look of the notification mail and the encrypted message portal — logos, colors, and disclaimers",
+        "B": "The recipient's mailbox size",
+        "C": "The sender's Active Directory password",
+        "D": "The tenant's TLS version"
+      },
+      "correct": "A",
+      "explanation": "Custom branding templates (configured with New-OMEConfiguration) customize the notification email and the encrypted message portal — logos, color schemes, and disclaimers. They don't change mailbox quotas, passwords, or TLS settings."
+    }
+  },
+  {
+    "id": "6b607212-7345-4360-906f-21ef0e3a4cbf",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-3"],
+    "content": {
+      "question": "Which capabilities does Advanced Message Encryption add on top of Message Encryption? Select all that apply.",
+      "options": {
+        "A": "Message revocation",
+        "B": "Message expiration",
+        "C": "Multiple branding templates and encrypted message portal activity logs",
+        "D": "Disabling TLS for the tenant"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Advanced Message Encryption adds revocation, expiration, multiple branding templates, and portal activity logs. It builds on Message Encryption (which must be set up first) and has nothing to do with disabling TLS."
+    }
+  },
+  {
+    "id": "4e0614d7-43d8-483a-a56f-4675c4be4628",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "What is a prerequisite for using Advanced Message Encryption?",
+      "options": {
+        "A": "Microsoft Purview Message Encryption must already be set up in the organization",
+        "B": "All mailboxes must be on-premises",
+        "C": "Customer Key must be disabled",
+        "D": "TLS must be turned off"
+      },
+      "correct": "A",
+      "explanation": "Advanced Message Encryption is layered on Message Encryption, so you must have Message Encryption configured first. It doesn't require on-premises mailboxes, disabling Customer Key, or turning off TLS."
+    }
+  },
+  {
+    "id": "f49aedd3-0b8b-4df5-a5c1-5d95b7c69603",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-3"],
+    "content": {
+      "question": "For which messages do revocation and expiration work?",
+      "options": {
+        "A": "Only messages sent to external recipients who access them through the encrypted message portal",
+        "B": "All internal and external messages, in any client",
+        "C": "Only messages read inline in Outlook",
+        "D": "Only messages that were never encrypted"
+      },
+      "correct": "A",
+      "explanation": "Revocation and expiration apply only to mail sent to external recipients that is read via the encrypted message portal — which requires a custom branding template. Internal mail and inline-Outlook reads can't be revoked or expired."
+    }
+  },
+  {
+    "id": "7d1c1b90-c732-4966-820b-b5f5c737afad",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-3"],
+    "content": {
+      "scenario": "A user sent an encrypted email with sensitive terms to an external partner and now needs to revoke the partner's access to it.",
+      "question": "What makes this possible?",
+      "options": {
+        "A": "Advanced Message Encryption, where the admin revokes the message (via the Purview portal Encryption report or Set-OMEMessageRevocation), provided it was read through the branded portal",
+        "B": "Deleting the email from the sender's Sent Items",
+        "C": "Recalling the message in Outlook",
+        "D": "Changing the sender's password"
+      },
+      "correct": "A",
+      "explanation": "Advanced Message Encryption lets an admin revoke an external, portal-delivered encrypted message (Purview Encryption report → Revoke message, or Set-OMEMessageRevocation). Deleting Sent Items, Outlook recall, or password changes don't revoke the recipient's access."
+    }
+  },
+  {
+    "id": "c1dfdcb8-5064-421a-96e5-4bf2df132a3b",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-3"],
+    "content": {
+      "scenario": "Compliance requires that encrypted emails shared with external partners stop being accessible after 7 days.",
+      "question": "How is this achieved?",
+      "options": {
+        "A": "Configure an expiration (e.g., New-OMEConfiguration -ExternalMailExpiryInDays) with a custom branding template, via Advanced Message Encryption",
+        "B": "Set a retention label to delete the mail in 7 days",
+        "C": "Ask recipients to delete the email after 7 days",
+        "D": "Disable the recipients' mailboxes"
+      },
+      "correct": "A",
+      "explanation": "Advanced Message Encryption sets an expiration for external, portal-accessed mail (ExternalMailExpiryInDays on the branding configuration), after which portal access is automatically revoked. Retention, manual deletion, or disabling mailboxes don't expire portal access to a specific message."
+    }
+  },
+  {
+    "id": "a3dd1d30-373a-47c2-9969-752b3ad48f4f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-3"],
+    "content": {
+      "question": "Which conditions must be met for message revocation and expiration to apply? Select all that apply.",
+      "options": {
+        "A": "The email is sent to an external recipient",
+        "B": "The recipient accesses the email through the encrypted message portal",
+        "C": "A custom branding template is applied (via a mail flow rule)",
+        "D": "The feature also covers all internal emails read inline in Outlook"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Revocation/expiration require an external recipient, access via the encrypted message portal, and a custom branding template that forces the portal experience. They do not apply to internal mail or inline-Outlook reads."
+    }
+  },
+  {
+    "id": "044246a4-ca1a-4d8a-9fec-9bd72a27064f",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-3"],
+    "content": {
+      "scenario": "To enable revocation and expiration, an admin needs external recipients to always read mail in the encrypted message portal rather than inline.",
+      "question": "How is that enforced?",
+      "options": {
+        "A": "Apply a custom branding template in the mail flow rule, so external recipients receive a wrapper mail linking to the OME portal",
+        "B": "Block all external email",
+        "C": "Disable Azure Rights Management",
+        "D": "Require recipients to install Outlook"
+      },
+      "correct": "A",
+      "explanation": "A custom branding template applied via the mail flow rule sends external recipients a wrapper/notification mail that directs them to the encrypted message portal, which is what enables revocation and expiration. Blocking mail, disabling Azure RMS, or mandating Outlook would not achieve this."
+    }
+  },
+  {
+    "id": "8cab8ce2-5dd2-416a-8d18-8ea2f609bf58",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "question": "What does the encrypted message portal activity log (in Advanced Message Encryption) let administrators do?",
+      "options": {
+        "A": "Monitor how external recipients access sensitive emails shared through the portal",
+        "B": "Edit the content of sent emails",
+        "C": "Change recipients' passwords",
+        "D": "Delete the recipients' mailboxes"
+      },
+      "correct": "A",
+      "explanation": "The encrypted message portal activity log lets admins monitor external recipients' access to portal-delivered encrypted mail, supporting compliance tracking. It doesn't edit sent mail, change passwords, or delete mailboxes."
+    }
+  },
+  {
+    "id": "0113baa0-b730-44f5-9cfe-28075d55d326",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-3"],
+    "content": {
+      "question": "Which are advantages of Microsoft Purview Message Encryption over the legacy OME? Select all that apply.",
+      "options": {
+        "A": "Encrypt-Only and Do Not Forward options (and custom restrictions)",
+        "B": "The ability to revoke encrypted emails",
+        "C": "Multiple custom branding templates and detailed usage reports",
+        "D": "It removes the need for the Azure Rights Management service"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "The modern capabilities add Encrypt-Only/Do Not Forward, revocation, multiple branding templates, and detailed reports. It is still built on Azure Rights Management — it doesn't remove that dependency."
+    }
+  },
+  {
+    "id": "53ff6070-a173-49a6-b289-9de8f4849233",
+    "type": "mcq",
+    "domain": "information-protection",
+    "topic": "Protect email with Microsoft Purview Message Encryption",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:deploy-message-encryption-microsoft-365", "path:ip", "primary-path:ip", "order:9", "level-2"],
+    "content": {
+      "scenario": "A protected email is sent to a recipient using a personal email account that isn't federated with the portal.",
+      "question": "How does that recipient read the encrypted message?",
+      "options": {
+        "A": "By using a one-time passcode to access the message in the encrypted message portal",
+        "B": "By installing Exchange Server",
+        "C": "The message can't be read by any external recipient",
+        "D": "By disabling encryption on the sender's side"
+      },
+      "correct": "A",
+      "explanation": "Recipients whose identities aren't federated with the portal use a one-time passcode to open the message in the encrypted message portal. External recipients can read protected mail, and no server installation or disabling of encryption is needed."
+    }
   }
 ]

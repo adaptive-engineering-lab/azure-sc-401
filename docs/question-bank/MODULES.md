@@ -34,8 +34,8 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 | [x] | 5 | Create and configure sensitivity labels with Microsoft Purview | `m365-compliance-information-protect-information` | 20 | 20 |
 | [x] | 6 | Apply sensitivity labels for data protection | `apply-manage-sensitivity-labels` | 20 | 20 |
 | [x] | 7 | Classify and protect on-premises data with Microsoft Purview | `purview-protect-on-premises-data` | 20 | 20 |
-| [ ] | 8 | Understand Microsoft 365 encryption | `audit-encryption` | 20 | 0 |
-| [ ] | 9 | Protect email with Microsoft Purview Message Encryption | `deploy-message-encryption-microsoft-365` | 20 | 0 |
+| [x] | 8 | Understand Microsoft 365 encryption | `audit-encryption` | 20 | 20 |
+| [x] | 9 | Protect email with Microsoft Purview Message Encryption | `deploy-message-encryption-microsoft-365` | 20 | 20 |
 
 ## Path: Implement and manage Microsoft Purview Data Loss Prevention  (`dlp`) → `dlp-retention`
 
@@ -75,7 +75,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 
 ---
 
-**Totals:** 25 modules · target ~500 items · **140 authored** (modules 1-7).
+**Totals:** 25 modules · target ~500 items · **180 authored** (modules 1-9). ✅ Information Protection path (`ip`) complete — all 9 modules.
 
 Module titles and slugs are taken from the SC-401-tagged learning paths on
 Microsoft Learn. Verify each module's units with the Learn MCP before authoring
