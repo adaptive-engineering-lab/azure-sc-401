@@ -3676,5 +3676,1221 @@
       "correct": "A",
       "explanation": "Recipients whose identities aren't federated with the portal use a one-time passcode to open the message in the encrypted message portal. External recipients can read protected mail, and no server installation or disabling of encryption is needed."
     }
+  },
+  {
+    "id": "35c8c81d-83a6-431a-b09d-0385151fd19d",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-1"],
+    "content": {
+      "question": "What is the purpose of data loss prevention (DLP)?",
+      "options": {
+        "A": "To prevent the inappropriate sharing, transfer, or use of sensitive data and reduce the risk of data leaks",
+        "B": "To back up all mailboxes nightly",
+        "C": "To speed up file downloads",
+        "D": "To replace Microsoft Entra ID"
+      },
+      "correct": "A",
+      "explanation": "DLP helps organizations prevent sensitive data (financial data, credit-card and ID numbers, health records, etc.) from being inappropriately shared, transferred, or used, reducing the risk of data loss. It is not backup, acceleration, or an identity service."
+    }
+  },
+  {
+    "id": "31d16e2c-00df-4f29-a220-58fbf9ca4fe3",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "On what basis does a DLP policy decide whether to act?",
+      "options": {
+        "A": "On the content (sensitive information), the context (who, where, what action), and the user action being taken",
+        "B": "Only on the file's size",
+        "C": "Only on the time of day",
+        "D": "Only on the sender's job title"
+      },
+      "correct": "A",
+      "explanation": "DLP evaluates the content (what sensitive data is present), the context (location, recipients, the activity), and the user action (sharing, copying, printing) to decide whether an item and what's being done with it match the policy. File size, time, and job title alone are not how DLP matches."
+    }
+  },
+  {
+    "id": "1b043954-25ac-4e85-8a09-b00f45baab74",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "Which states of data can DLP monitor and protect? Select all that apply.",
+      "options": {
+        "A": "Data at rest",
+        "B": "Data in use",
+        "C": "Data in motion",
+        "D": "Data that has been permanently deleted"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "DLP protects data at rest (stored), in use (on endpoints), and in motion (being transmitted) across Microsoft 365 services, devices, and on-premises locations. Permanently deleted data no longer exists to protect."
+    }
+  },
+  {
+    "id": "fb71710f-50aa-4412-9265-6e30a8bea9d2",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "Which locations can a DLP policy be scoped to? Select all that apply.",
+      "options": {
+        "A": "Exchange Online email",
+        "B": "SharePoint sites and OneDrive accounts",
+        "C": "Teams chat and channel messages, and Devices (Windows/macOS)",
+        "D": "A user's personal Gmail inbox"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "DLP locations include Exchange, SharePoint, OneDrive, Teams, Devices (endpoint), Defender for Cloud Apps, on-premises repositories, Fabric/Power BI, and Copilot (preview). A user's personal external mailbox is outside DLP's scope."
+    }
+  },
+  {
+    "id": "993ff962-0016-43fe-a533-a5b54432940a",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "scenario": "An organization wants DLP to cover sensitive files sitting in on-premises file repositories.",
+      "question": "What is required for that location?",
+      "options": {
+        "A": "Deploying the Microsoft Purview Information Protection scanner",
+        "B": "Nothing — on-premises files are covered automatically",
+        "C": "Disabling Exchange DLP",
+        "D": "Moving all files to Gmail first"
+      },
+      "correct": "A",
+      "explanation": "Unlike Exchange (covered by just configuring a policy), on-premises repositories require deploying the Information Protection scanner to bring them under DLP. Each location has different prerequisites."
+    }
+  },
+  {
+    "id": "2630c226-ebca-4ea3-9e3f-e51f9c4d1f87",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-1"],
+    "content": {
+      "question": "What are the major phases of a DLP implementation?",
+      "options": {
+        "A": "Plan, prepare, and deploy",
+        "B": "Encrypt, delete, and archive",
+        "C": "Install, uninstall, and reinstall",
+        "D": "Label, publish, and expire"
+      },
+      "correct": "A",
+      "explanation": "A DLP implementation typically follows plan (technology, business processes, culture), prepare (locations), and deploy (design policies, run in simulation, tune, then enforce). The other sequences don't describe the DLP lifecycle."
+    }
+  },
+  {
+    "id": "9cd34042-41b2-4465-a75d-7df24b25a017",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "What happens to a DLP policy's actions while it runs in simulation mode?",
+      "options": {
+        "A": "The actions are not applied; the policy only reports what would happen",
+        "B": "The actions are enforced immediately",
+        "C": "The policy deletes matching items",
+        "D": "The policy encrypts the whole tenant"
+      },
+      "correct": "A",
+      "explanation": "In simulation mode, the actions defined in the policy are not applied, so you can evaluate impact without affecting user productivity. You later move to policy tips and then full enforcement."
+    }
+  },
+  {
+    "id": "78e1caa0-10fc-4de4-833b-2750bc108a28",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "scenario": "Before enforcing a new DLP policy, a team wants to see how often it would trigger and where, without blocking any users.",
+      "question": "Which deployment state should they use?",
+      "options": {
+        "A": "Run the policy in simulation mode",
+        "B": "Turn it on right away",
+        "C": "Keep it off",
+        "D": "Delete the policy"
+      },
+      "correct": "A",
+      "explanation": "Simulation mode runs the policy and gathers match data (number, location, type, severity) without applying actions, so you can assess impact safely before enforcing. 'Keep it off' gathers nothing, and turning it on would enforce immediately."
+    }
+  },
+  {
+    "id": "25b4572c-a0d1-4765-a5fa-034a0fa0cab1",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-3"],
+    "content": {
+      "question": "What is the recommended order of DLP policy states when rolling out a policy safely?",
+      "options": {
+        "A": "Keep it off → Run in simulation mode → Run in simulation mode and show policy tips → Turn it on right away",
+        "B": "Turn it on right away → Keep it off → Delete",
+        "C": "Run in simulation mode → Delete → Recreate",
+        "D": "Show policy tips → Keep it off → Turn it on"
+      },
+      "correct": "A",
+      "explanation": "The safe rollout goes from Off (final review), to simulation mode (measure impact), to simulation with policy tips (pilot and train users), to full enforcement — tuning at each step."
+    }
+  },
+  {
+    "id": "f3fd8d53-7abf-485f-bbd4-6cc3924d5012",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "What is the main purpose of DLP policy tips?",
+      "options": {
+        "A": "To raise user awareness of risky behavior on sensitive items and train users, before and during enforcement",
+        "B": "To silently block all activity with no user feedback",
+        "C": "To encrypt the device's disk",
+        "D": "To delete the user's account"
+      },
+      "correct": "A",
+      "explanation": "Policy tips notify and educate users about compliance policies when they do something risky with sensitive data, helping change behavior. They can be used in simulation to prepare users before moving to full enforcement."
+    }
+  },
+  {
+    "id": "16827b44-e652-46db-b6b2-7ca8bd0fe05f",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "When you select a location for a DLP policy, what is the default scope?",
+      "options": {
+        "A": "All instances of that location are included, and you can refine with include/exclude options",
+        "B": "No instances are included until you add each one",
+        "C": "Only the admin's own mailbox",
+        "D": "Only items created in the last 24 hours"
+      },
+      "correct": "A",
+      "explanation": "By default, selecting a location brings all its instances (sites, mailboxes, accounts, devices) into scope, and you can narrow it with include/exclude options — for example, to pilot with a specific group."
+    }
+  },
+  {
+    "id": "c3071e22-9bb8-4340-9371-517f51fcdae8",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "Which elements make up a DLP policy? Select all that apply.",
+      "options": {
+        "A": "One or more locations the policy is scoped to",
+        "B": "Rules containing conditions that determine a match",
+        "C": "Actions that are taken when content matches",
+        "D": "A mandatory color for every sensitivity label"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "A DLP policy is scoped to locations and contains rules made up of conditions (what to match) and actions (what to do on a match). Label colors are a sensitivity-label setting, not part of a DLP policy."
+    }
+  },
+  {
+    "id": "04518fa4-07d8-4b4b-b002-8872b49f14e8",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-3"],
+    "content": {
+      "scenario": "After reviewing simulation results, an admin wants to roll the policy out to a small pilot group and start showing users notifications, but still not enforce actions broadly.",
+      "question": "Which state fits?",
+      "options": {
+        "A": "Run the policy in simulation mode and show policy tips, scoped to the pilot group",
+        "B": "Turn it on right away for everyone",
+        "C": "Keep it off",
+        "D": "Delete and recreate the policy"
+      },
+      "correct": "A",
+      "explanation": "'Run in simulation mode and show policy tips' lets you notify and train a narrowed pilot group (via include/exclude scoping) before full enforcement, without yet applying blocking actions broadly."
+    }
+  },
+  {
+    "id": "9d5705af-f1ad-44ef-95aa-b673490ece24",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "Why is it recommended to involve business process owners when planning DLP?",
+      "options": {
+        "A": "They help identify which user behaviors should be allowed and which should be protected against, minimizing disruption",
+        "B": "They choose the tenant's TLS version",
+        "C": "They manage the physical data center hardware",
+        "D": "They are required to write every DLP rule in PowerShell"
+      },
+      "correct": "A",
+      "explanation": "DLP touches everyday business processes, so process owners help distinguish appropriate behaviors from risky ones — leading to policies that protect sensitive data while minimizing business disruption. Their role isn't about TLS, hardware, or scripting."
+    }
+  },
+  {
+    "id": "841a0e79-bfe6-48cc-948c-d9492474751b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-3"],
+    "content": {
+      "question": "Which planning considerations are part of a successful DLP implementation? Select all that apply.",
+      "options": {
+        "A": "Technology planning — the locations, data types, and actions on a match",
+        "B": "Business process planning — identifying processes that touch sensitive items and involving their owners",
+        "C": "Organizational culture planning — training users and using policy tips to raise awareness",
+        "D": "Permanently deleting all sensitive data before deploying"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Good DLP planning spans technology (locations/actions), business processes (owners and allowed behaviors), and culture (user training, policy tips). Deleting sensitive data is not a planning step — DLP protects data, not erases it."
+    }
+  },
+  {
+    "id": "828b3b18-db35-44e5-aea3-38b6c3e39860",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "question": "What information do DLP reports provide to help you tune policies?",
+      "options": {
+        "A": "The number, location, type, and severity of policy matches",
+        "B": "The physical temperature of the data center",
+        "C": "Each user's personal calendar",
+        "D": "The tenant's billing invoices"
+      },
+      "correct": "A",
+      "explanation": "DLP reports show how many matches occurred, where, of what type, and at what severity — the data you use (especially during simulation) to fine-tune policies and reduce false positives. They aren't facility, calendar, or billing data."
+    }
+  },
+  {
+    "id": "71234738-2b86-4712-af0c-eb1a136e0620",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-3"],
+    "content": {
+      "scenario": "An admin configured 'Stop processing more rules' and is testing the policy in simulation mode, expecting later rules to be skipped.",
+      "question": "What should they know?",
+      "options": {
+        "A": "'Stop processing more rules' does not work in simulation mode, even when it's turned on",
+        "B": "It only works in simulation mode",
+        "C": "It deletes the other rules permanently",
+        "D": "It encrypts all matching items"
+      },
+      "correct": "A",
+      "explanation": "The 'Stop processing more rules' action does not take effect while a policy is in simulation mode, so rule-skipping behavior can only be validated once the policy is enforced. It doesn't delete rules or encrypt items."
+    }
+  },
+  {
+    "id": "c45fc7c0-31f7-4275-887a-c17c02125b32",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-3"],
+    "content": {
+      "question": "While a policy is in simulation mode, which things can you fine-tune based on the behavior data? Select all that apply.",
+      "options": {
+        "A": "The locations and people/places that are in or out of scope",
+        "B": "The conditions used to determine a match",
+        "C": "The sensitive information definitions",
+        "D": "The data center's network cabling"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Simulation data lets you adjust scope (locations and people), tune conditions, refine sensitive information definitions, and add controls, apps, or sites — tuning the policy to meet intent without disrupting users. Physical cabling is not a DLP setting."
+    }
+  },
+  {
+    "id": "e14e35df-968e-4134-965a-666055b6c3fb",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-2"],
+    "content": {
+      "scenario": "A small startup with files only in OneDrive and SharePoint, little expertise, and a need to move fast wants a practical DLP starting point.",
+      "question": "Which approach is most appropriate?",
+      "options": {
+        "A": "Start with simple policies on prioritized locations (and the default Teams policy), monitor, then refine and train users",
+        "B": "Deploy fully enforcing blocking policies everywhere on day one",
+        "C": "Delete all data to avoid risk",
+        "D": "Avoid DLP entirely until they hire experts"
+      },
+      "correct": "A",
+      "explanation": "For a resource-light, fast-moving organization, Microsoft's guidance is to start simple on prioritized locations, use defaults, monitor, then refine and train — not to enforce blocking everywhere immediately or avoid DLP. Deleting data isn't protection."
+    }
+  },
+  {
+    "id": "6127c9e2-833c-4033-ba3a-3271110c8c3a",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Understand and plan data loss prevention",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-understand-plan", "path:dlp", "primary-path:dlp", "order:10", "level-1"],
+    "content": {
+      "question": "A key advantage of Microsoft Purview DLP is that monitoring and protection are:",
+      "options": {
+        "A": "Native to the applications users work in every day (so protection happens in-context)",
+        "B": "Only available through a separate standalone appliance",
+        "C": "Limited to a single file server",
+        "D": "Applied only once per year"
+      },
+      "correct": "A",
+      "explanation": "DLP is native to everyday Microsoft 365 apps and services, so it protects sensitive items in the flow of work — even for users new to data loss prevention practices. It isn't a separate appliance, single-server, or once-a-year control."
+    }
+  },
+  {
+    "id": "065da009-d4da-49d6-ae9c-c52370ba3957",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "question": "Which approaches can you use to create a DLP policy? Select all that apply.",
+      "options": {
+        "A": "Start from a prebuilt DLP policy template",
+        "B": "Build a custom policy from scratch",
+        "C": "Import a prebuilt policy file",
+        "D": "Delete all sensitivity labels first"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "You can create a DLP policy from a Microsoft-supplied template (fastest), build a custom one from scratch, or import a prebuilt policy file. Deleting labels is unrelated to creating a DLP policy."
+    }
+  },
+  {
+    "id": "3a6b69f3-277a-4098-aaaf-6e8a156f862f",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "question": "What is a DLP policy template?",
+      "options": {
+        "A": "A model that includes a range of conditions, rules, and actions you can use to quickly create a policy",
+        "B": "A blank policy with no settings",
+        "C": "A backup of deleted emails",
+        "D": "A sensitivity label with encryption"
+      },
+      "correct": "A",
+      "explanation": "A policy template bundles preconfigured conditions, rules, and actions (often aligned to a regulation), so you can create a working DLP policy quickly instead of building rules from nothing. It isn't a blank policy, a backup, or a label."
+    }
+  },
+  {
+    "id": "eedae5a4-9d7f-4ff1-aa1a-22f61d491146",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "scenario": "A healthcare organization needs to start protecting HIPAA-related data quickly and doesn't want to build rules from scratch.",
+      "question": "What is the fastest way to get started?",
+      "options": {
+        "A": "Create a policy from the relevant prebuilt DLP template (e.g., a health/HIPAA template)",
+        "B": "Write every rule manually from an empty custom policy",
+        "C": "Disable DLP entirely",
+        "D": "Apply a retention label to all mailboxes"
+      },
+      "correct": "A",
+      "explanation": "Starting from a prebuilt template that targets the needed regulation is the quickest path — it supplies the conditions, rules, and actions you can then tune. Building from scratch is slower, and the other options don't address HIPAA data protection."
+    }
+  },
+  {
+    "id": "9b916c9d-bf44-418f-b94c-2d2380fea8f8",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "question": "Within a DLP policy, what does a rule consist of?",
+      "options": {
+        "A": "Conditions (what to match) and actions (what to do on a match), optionally with exceptions",
+        "B": "Only a name and a color",
+        "C": "A single encryption key",
+        "D": "A list of deleted files"
+      },
+      "correct": "A",
+      "explanation": "A rule pairs conditions that determine a match with actions to take when content matches (plus optional exceptions). A policy groups one or more rules and scopes them to locations."
+    }
+  },
+  {
+    "id": "976f207d-8cca-4148-bb1d-4f1d3037a0f3",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "question": "Which conditions can a DLP rule evaluate? Select all that apply.",
+      "options": {
+        "A": "The content contains a specified sensitive information type (in a certain context, e.g., a count of instances)",
+        "B": "The content has a specified sensitivity label",
+        "C": "The content with sensitive information is shared internally or externally",
+        "D": "The recipient's monitor screen resolution"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "DLP conditions can match on sensitive information types (and context like how many instances), on a sensitivity label, and on whether content is shared internally or externally. Screen resolution is not a DLP condition."
+    }
+  },
+  {
+    "id": "b8b0f599-4c9a-4207-a9af-bec5578befe9",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-3"],
+    "content": {
+      "question": "Which actions can a DLP policy take, depending on the location? Select all that apply.",
+      "options": {
+        "A": "Block or restrict access to the content (e.g., block external users)",
+        "B": "Show a policy tip and send an email notification",
+        "C": "Audit or restrict copying a sensitive item to a removable USB device (on devices), or move an on-premises file to quarantine",
+        "D": "Reformat the user's hard drive"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "DLP actions vary by location: block/restrict access, show tips and notify, restrict device activities like USB copy, and quarantine on-premises files. Reformatting a disk is not a DLP action."
+    }
+  },
+  {
+    "id": "021769b7-35b1-4c3d-aace-fb7c2d1159df",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-3"],
+    "content": {
+      "question": "For hosted service locations (Exchange, SharePoint, OneDrive), how is a rule's priority determined?",
+      "options": {
+        "A": "By the order in which rules are created — the first rule created has the highest priority",
+        "B": "Alphabetically by rule name",
+        "C": "By the size of the matching file",
+        "D": "Randomly each time content is evaluated"
+      },
+      "correct": "A",
+      "explanation": "For hosted locations, each rule gets a priority in creation order: the first rule created is highest priority, the next is second, and so on. Rules are then processed in priority order."
+    }
+  },
+  {
+    "id": "daa353a1-6353-467a-93dc-3173c234f978",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-3"],
+    "content": {
+      "question": "When content matches several rules in a DLP policy, which rule's action is enforced?",
+      "options": {
+        "A": "The highest-priority, most restrictive rule; the other matched rules are evaluated and logged but not applied",
+        "B": "Every matched rule's action is applied at once",
+        "C": "Only the lowest-priority rule",
+        "D": "None — matches are ignored"
+      },
+      "correct": "A",
+      "explanation": "The first (highest-priority) rule with the most restrictive action is enforced. Other matching rules are still recorded in audit logs and DLP reports, but their actions aren't applied."
+    }
+  },
+  {
+    "id": "a29e43f6-23d2-4d52-bce7-0961f772a1d5",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-3"],
+    "content": {
+      "scenario": "A document matches Rule 1 (notify only), Rule 2 (restrict access, allow override), and Rule 3 (restrict access, no override), with Rule 3 highest priority among them.",
+      "question": "What is enforced?",
+      "options": {
+        "A": "Rule 3 — restrict access with no override (the most restrictive, highest-priority rule)",
+        "B": "Rule 1 — notify only",
+        "C": "All three rules simultaneously",
+        "D": "No rule, because there is a conflict"
+      },
+      "correct": "A",
+      "explanation": "DLP enforces the most restrictive, highest-priority matching rule — here Rule 3. Rules 1 and 2 are evaluated and recorded for reporting but not applied."
+    }
+  },
+  {
+    "id": "5e2f17be-fdb4-4880-842a-28b90c86e561",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "question": "If content matches multiple rules, how many policy tips does the user see?",
+      "options": {
+        "A": "Only the policy tip from the highest-priority, most restrictive rule",
+        "B": "One policy tip per matched rule",
+        "C": "No policy tip at all",
+        "D": "A random policy tip"
+      },
+      "correct": "A",
+      "explanation": "To prevent a cascade of tips, only the policy tip from the most restrictive, highest-priority matched rule is shown — even if several rules (including simulation-mode ones) match."
+    }
+  },
+  {
+    "id": "384f5568-244b-40d5-a766-da008e7c9cf5",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "question": "What does allowing a user override with business justification do?",
+      "options": {
+        "A": "Lets the user proceed past the DLP block by entering a reason, which is logged for reporting",
+        "B": "Permanently disables the DLP policy",
+        "C": "Deletes the matched content",
+        "D": "Encrypts the user's device"
+      },
+      "correct": "A",
+      "explanation": "An override with justification lets a user continue a blocked action by providing a business reason, which is logged and visible in DLP reports so admins can review it and tune the policy. It doesn't disable the policy or delete content."
+    }
+  },
+  {
+    "id": "31db017f-72d9-42da-82d1-a4331ee8940b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "question": "Where can an administrator review the business justifications users entered when overriding a DLP policy?",
+      "options": {
+        "A": "In the DLP reports in the Microsoft Purview portal",
+        "B": "In the user's personal OneDrive",
+        "C": "They are not recorded anywhere",
+        "D": "In the BitLocker recovery key store"
+      },
+      "correct": "A",
+      "explanation": "Override justifications (and reported false positives) are logged and surfaced in the DLP reports, letting admins review them and refine rules. They aren't hidden in a user's OneDrive or discarded."
+    }
+  },
+  {
+    "id": "a5b9eeeb-4fc2-445d-93d8-6a96ce9ab8cd",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-3"],
+    "content": {
+      "question": "For a DLP rule, which policy-tip options can you configure? Select all that apply.",
+      "options": {
+        "A": "Notify the person that the content conflicts with a DLP policy",
+        "B": "Allow the person to override the policy",
+        "C": "Require a business justification, or allow reporting a false positive",
+        "D": "Automatically grant the user tenant admin rights"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Policy tips can notify the user, allow an override, and optionally require a justification or allow a false-positive report (both logged for reporting). Granting admin rights is not a policy-tip option."
+    }
+  },
+  {
+    "id": "63459186-a301-4a5d-a622-80c4b52a1966",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-3"],
+    "content": {
+      "question": "What is the scope of a user override that is permitted on the most restrictive matched rule?",
+      "options": {
+        "A": "Overriding that rule also overrides the other rules the content matched (override is per rule and overrides all of that rule's actions)",
+        "B": "It overrides only one action and leaves the rest blocking",
+        "C": "It applies only to future emails",
+        "D": "It has no effect on other rules at all in any case"
+      },
+      "correct": "A",
+      "explanation": "The override option is per rule and overrides all actions in that rule; because only the most restrictive rule's tip is shown, overriding it also overrides the other rules the content matched."
+    }
+  },
+  {
+    "id": "adeb2e05-70c1-4bb8-98cb-a08d77b38a11",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-3"],
+    "content": {
+      "scenario": "Internal staff sometimes legitimately share personal data and should be able to proceed with a reason, but sharing personal data externally must always be blocked outright.",
+      "question": "How should the DLP policy be configured?",
+      "options": {
+        "A": "One rule that blocks internal sharing but allows override with justification, and a separate rule that blocks external sharing with no override",
+        "B": "A single rule that blocks everyone with no exceptions",
+        "C": "No rules — rely on user discretion",
+        "D": "A rule that only sends a notification in all cases"
+      },
+      "correct": "A",
+      "explanation": "Use two rules: one for internal sharing that blocks but allows an override with business justification, and one for external sharing that blocks with no override. This matches the different business requirements for internal vs external contexts."
+    }
+  },
+  {
+    "id": "4fd5405a-fc5c-492b-bb4c-5b5230de405d",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "scenario": "An admin just created a DLP policy in the Microsoft Purview portal and wonders why it isn't evaluating content instantly everywhere.",
+      "question": "What explains this?",
+      "options": {
+        "A": "The policy is stored centrally and must sync to the locations (Exchange, OneDrive, SharePoint, Office apps, Teams), which can take about an hour",
+        "B": "DLP policies never apply to Office apps",
+        "C": "The policy must be printed before it works",
+        "D": "The admin needs to reboot every user's device"
+      },
+      "correct": "A",
+      "explanation": "DLP policies are kept in a central store and synced to content sources (Exchange and from there Outlook, OneDrive, SharePoint, Office desktop apps, and Teams). Allow time (roughly an hour) for the sync before enforcement is fully active."
+    }
+  },
+  {
+    "id": "b6c0653b-64d1-4af9-ac44-4c31218f6e01",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-3"],
+    "content": {
+      "question": "Which are known limitations of DLP policy tips? Select all that apply.",
+      "options": {
+        "A": "User notifications and policy tips aren't available for the On-premises location",
+        "B": "Policy tips aren't generated when the sensitivity label is in a compressed file",
+        "C": "DLP has difficulty generating policy tips for encrypted files",
+        "D": "Policy tips never function in any Office application"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Policy tips aren't available on-premises, aren't generated for labels inside compressed files, and are difficult to generate for encrypted files. They do work in Office apps — that's a primary place they appear."
+    }
+  },
+  {
+    "id": "441d697b-48d3-48f1-ab27-531acd236b6b",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "scenario": "Policy requires that personal data must never be shared with people outside the organization, with no exceptions.",
+      "question": "Which rule action configuration fits?",
+      "options": {
+        "A": "Block access to content for external sharing, with no override allowed",
+        "B": "Send a notification only",
+        "C": "Block but allow override with justification",
+        "D": "Audit only, taking no action"
+      },
+      "correct": "A",
+      "explanation": "An absolute prohibition on external sharing calls for a block action with no override. Notify-only, block-with-override, or audit-only would all permit the prohibited sharing to continue."
+    }
+  },
+  {
+    "id": "2cffc893-0536-4e08-bfa1-c8068e8bc1b9",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-2"],
+    "content": {
+      "question": "In Office apps, what does the 'block but allow override' action do when a user does something risky with sensitive content?",
+      "options": {
+        "A": "Shows a popup warning and blocks the action, but lets the user override it (optionally with justification)",
+        "B": "Silently allows the action with no feedback",
+        "C": "Deletes the document",
+        "D": "Uninstalls the Office app"
+      },
+      "correct": "A",
+      "explanation": "'Block but allow override' warns the user and blocks the risky activity, while giving them the option to proceed (optionally providing a justification that is logged). It doesn't silently allow, delete, or uninstall anything."
+    }
+  },
+  {
+    "id": "890fba4f-3491-40a7-9618-ede1f1a21665",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Create and manage data loss prevention policies",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-data-loss-prevention-create-manage-policies", "path:dlp", "primary-path:dlp", "order:11", "level-1"],
+    "content": {
+      "question": "Where are Microsoft Purview DLP policies created and managed?",
+      "options": {
+        "A": "In the Microsoft Purview portal (by an account with permissions to manage DLP)",
+        "B": "Only in each user's Outlook client",
+        "C": "In the Windows registry on each device",
+        "D": "In the BIOS of the mail server"
+      },
+      "correct": "A",
+      "explanation": "DLP policies are created and maintained centrally in the Microsoft Purview portal by users with the appropriate DLP permissions, then synced to the content sources. They aren't configured per-user in Outlook or in device firmware."
+    }
+  },
+  {
+    "id": "aa977376-f365-443a-9599-ab6f4ab5442a",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-1"],
+    "content": {
+      "question": "What gap does endpoint DLP fill that cloud and email DLP cannot?",
+      "options": {
+        "A": "It enforces restrictions on activities like USB transfers, printing, and browser uploads at the device OS level, following files after they leave the cloud",
+        "B": "It encrypts the device's firmware",
+        "C": "It replaces Microsoft Entra ID sign-in",
+        "D": "It backs up the device nightly"
+      },
+      "correct": "A",
+      "explanation": "Cloud and email DLP can't follow a file once it's downloaded to a device. Endpoint DLP closes that gap by monitoring and restricting device-level egress activities (USB copy, print, browser upload, clipboard, etc.). It isn't firmware encryption, identity, or backup."
+    }
+  },
+  {
+    "id": "01545f5c-9de5-4895-8c73-a69e9754849e",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "Which platforms does endpoint DLP support? Select all that apply.",
+      "options": {
+        "A": "Windows 10 and Windows 11",
+        "B": "macOS (three latest released versions)",
+        "C": "Windows Server",
+        "D": "iOS and Android mobile phones"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Endpoint DLP extends protection to Windows 10/11, macOS (three latest versions), and Windows Server devices. It does not run on iOS/Android phones."
+    }
+  },
+  {
+    "id": "86a6ba34-afd1-4750-9b8c-72e804d8dbbf",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "Which device activities can endpoint DLP audit or restrict? Select all that apply.",
+      "options": {
+        "A": "Copy to a USB removable device",
+        "B": "Print a protected file",
+        "C": "Copy to clipboard and upload to a (restricted) cloud service",
+        "D": "Change the device's desktop wallpaper"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Endpoint DLP monitors egress activities such as copy to USB, print, copy to clipboard, and upload to cloud (by restricted service domain). Changing the wallpaper is not a data-egress activity DLP controls."
+    }
+  },
+  {
+    "id": "29a4e9ba-1b64-47f7-80ee-e119e4781394",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "scenario": "Contoso wants to stop employees from copying files that contain customer PII onto personal USB drives from their laptops.",
+      "question": "Which capability addresses this?",
+      "options": {
+        "A": "Endpoint DLP (restrict 'Copy to a USB removable device')",
+        "B": "Exchange mail flow rules only",
+        "C": "A SharePoint retention label",
+        "D": "A sensitivity label footer"
+      },
+      "correct": "A",
+      "explanation": "Controlling copying to removable USB media on a laptop is an endpoint DLP activity. Mail flow rules act on email, retention governs lifecycle, and a footer is a label marking — none restrict USB copy."
+    }
+  },
+  {
+    "id": "d59d97ce-259c-4b91-add4-ab5609ffb0ce",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "What must happen before endpoint DLP can monitor and protect items on a device?",
+      "options": {
+        "A": "Device monitoring must be enabled and the device onboarded in the Microsoft Purview portal",
+        "B": "The device must be reformatted",
+        "C": "All sensitivity labels must be deleted",
+        "D": "The user must disable their antivirus"
+      },
+      "correct": "A",
+      "explanation": "You enable device monitoring and onboard endpoints (via a script or an existing method like Intune/Defender onboarding) in the Purview portal before endpoint DLP can see or protect activities on the device. Reformatting, deleting labels, or disabling AV are not prerequisites."
+    }
+  },
+  {
+    "id": "66d2f17c-1675-4bd4-99a6-58a13389b83d",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "scenario": "An endpoint DLP policy is configured, but no device activities are being reported for a group of laptops.",
+      "question": "What is the most likely cause?",
+      "options": {
+        "A": "Those devices haven't been onboarded to Microsoft Purview device monitoring",
+        "B": "Endpoint DLP only works on servers",
+        "C": "The policy must be printed first",
+        "D": "The laptops need new monitors"
+      },
+      "correct": "A",
+      "explanation": "Endpoint DLP only sees devices that are onboarded. If activity isn't reported, the usual cause is that those endpoints aren't onboarded (or device monitoring isn't enabled)."
+    }
+  },
+  {
+    "id": "eb85c71a-9e15-41c1-8eca-5783cbe83891",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "Which actions can an endpoint DLP policy take on a monitored device activity? Select all that apply.",
+      "options": {
+        "A": "Audit only (log without blocking)",
+        "B": "Block with override (block but let the user bypass)",
+        "C": "Block (and the related Allow / Off states)",
+        "D": "Permanently wipe the device"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Device activities can be set to Allow, Audit only, Block with override, Block, or Off. Wiping the device is not a DLP action."
+    }
+  },
+  {
+    "id": "72a2dcba-8ad0-4325-b809-65473f491e51",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "What does the 'Block with override' action do on an endpoint?",
+      "options": {
+        "A": "Blocks the activity but lets the user bypass it (e.g., by clicking Allow on the notification), with auditing enabled",
+        "B": "Blocks the activity with no possible exception",
+        "C": "Allows the activity silently with no record",
+        "D": "Deletes the file"
+      },
+      "correct": "A",
+      "explanation": "'Block with override' blocks the activity by default but permits the user to proceed (optionally with justification), and the event is audited. A plain 'Block' has no bypass, and 'Allow' permits silently (still audited)."
+    }
+  },
+  {
+    "id": "d73172d7-34af-4184-b0e4-557b5c3772a3",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-3"],
+    "content": {
+      "question": "Besides USB, print, clipboard, and cloud upload, which other egress activities can endpoint DLP control? Select all that apply.",
+      "options": {
+        "A": "Copy to a network share",
+        "B": "Copy or move using Remote Desktop Protocol (RDP)",
+        "C": "Copy or move using an unallowed Bluetooth app, and access by restricted apps",
+        "D": "Adjusting the screen brightness"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "Endpoint DLP also covers copy to network share, RDP transfers, unallowed Bluetooth apps, and access by restricted apps. Screen brightness is unrelated to data egress."
+    }
+  },
+  {
+    "id": "4dbf5119-9016-4590-8fc1-91f9d0083785",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "Why would you deploy the Microsoft Purview browser extension?",
+      "options": {
+        "A": "To monitor and restrict sensitive-item activities (uploads, prints, clipboard, etc.) in Chrome and Firefox, since Microsoft Edge has native support",
+        "B": "To replace the device's antivirus",
+        "C": "To onboard the device to Microsoft Entra ID",
+        "D": "To encrypt the browser cache"
+      },
+      "correct": "A",
+      "explanation": "The Purview browser extension brings endpoint DLP monitoring/enforcement to Chrome and Firefox on Windows; Microsoft Edge supports endpoint DLP natively, so it doesn't need the extension. It isn't AV, onboarding, or cache encryption."
+    }
+  },
+  {
+    "id": "083ec7c4-e331-4ed9-a912-34321fbd0c74",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "scenario": "Users upload files through Google Chrome, and the organization needs endpoint DLP to detect and control those browser uploads.",
+      "question": "What is required?",
+      "options": {
+        "A": "Install the Microsoft Purview browser extension in Chrome on the onboarded devices",
+        "B": "Nothing; Chrome is covered natively",
+        "C": "Switch every user to a mobile phone",
+        "D": "Disable endpoint DLP"
+      },
+      "correct": "A",
+      "explanation": "Chrome needs the Microsoft Purview browser extension for endpoint DLP to monitor and act on its activities. Only Edge is covered natively. Disabling DLP or switching devices wouldn't help."
+    }
+  },
+  {
+    "id": "6406903e-b598-4e26-80f0-97ae645f7a13",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 1,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-1"],
+    "content": {
+      "question": "Which browser supports endpoint DLP natively, without the Purview extension?",
+      "options": {
+        "A": "Microsoft Edge",
+        "B": "Google Chrome",
+        "C": "Mozilla Firefox",
+        "D": "None — all browsers need the extension"
+      },
+      "correct": "A",
+      "explanation": "Microsoft Edge has built-in endpoint DLP support, so it doesn't require the Purview browser extension. Chrome and Firefox do require the extension to be monitored."
+    }
+  },
+  {
+    "id": "b8db89ab-5ce7-4d20-a3f0-c72109de44cc",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-3"],
+    "content": {
+      "scenario": "An app appears on both the restricted apps list and in a restricted app group within the same rule, with different settings.",
+      "question": "Which settings apply?",
+      "options": {
+        "A": "The restricted app group settings override the restricted apps list settings",
+        "B": "The restricted apps list always wins",
+        "C": "Both sets of settings apply simultaneously",
+        "D": "The app is ignored entirely"
+      },
+      "correct": "A",
+      "explanation": "When an app is in both the restricted apps list and a restricted app group in the same rule, the restricted app group's settings take precedence over the list's settings."
+    }
+  },
+  {
+    "id": "7082db82-d76b-4a12-8b1f-29d38d4a81d5",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "What are the limits on restricted app groups for endpoint DLP settings?",
+      "options": {
+        "A": "Up to 50 apps per group and up to 10 groups (a maximum of 500 apps)",
+        "B": "Unlimited apps and groups",
+        "C": "Exactly one app per group",
+        "D": "No apps can be added to groups"
+      },
+      "correct": "A",
+      "explanation": "You can add up to 50 apps to a single restricted app group and create up to 10 groups, for a maximum of 500 apps assigned to policy actions."
+    }
+  },
+  {
+    "id": "3f1d8c8c-78b8-4e21-a139-adfba10fbe51",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "How does endpoint DLP decide whether a cloud upload is allowed or blocked?",
+      "options": {
+        "A": "Based on the allowed/unallowed service domain (and browser) lists in Global settings",
+        "B": "Based on the file's creation date",
+        "C": "By blocking every upload with no exceptions",
+        "D": "By the user's job title only"
+      },
+      "correct": "A",
+      "explanation": "The 'Upload to cloud' action is evaluated against the allowed/unallowed service domains list (and unallowed browsers) in Global settings, so you can permit sanctioned destinations and block the rest. It isn't based on file date or job title."
+    }
+  },
+  {
+    "id": "5ef09f82-e697-4267-b6e2-d974e02aa786",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-3"],
+    "content": {
+      "question": "What problem does endpoint DLP just-in-time (JIT) protection solve?",
+      "options": {
+        "A": "It detects and blocks egress activities on monitored files while policy evaluation is still completing",
+        "B": "It speeds up the device's boot time",
+        "C": "It permanently deletes sensitive files",
+        "D": "It disables the network adapter"
+      },
+      "correct": "A",
+      "explanation": "JIT protection blocks (or audits) egress activities on a monitored file before full policy evaluation finishes, protecting new or not-yet-evaluated items at the moment of risk. You configure a fallback action for while evaluation runs."
+    }
+  },
+  {
+    "id": "031c58a0-def2-40cf-9b75-6c321743d880",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-3"],
+    "content": {
+      "question": "Which egress activities does just-in-time (JIT) protection audit or block? Select all that apply.",
+      "options": {
+        "A": "Copy to removable media and copy to a network share",
+        "B": "Print, and copy/move using RDP",
+        "C": "Upload to a restricted cloud service domain (and copy to clipboard, audited by default)",
+        "D": "Opening the file locally to read it"
+      },
+      "correct": ["A", "B", "C"],
+      "explanation": "JIT audits/blocks egress activities — removable media, network share, print, RDP, blocked Bluetooth apps, upload to restricted cloud domains, and clipboard (audit by default). Simply reading a file locally is not an egress activity it blocks."
+    }
+  },
+  {
+    "id": "be53f951-16e4-4279-a6e6-01e9495c949d",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 3,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-3"],
+    "content": {
+      "scenario": "Security is concerned that a brand-new sensitive file could be exfiltrated in the brief window before the endpoint DLP policy finishes evaluating it.",
+      "question": "What should they enable, and what must they choose?",
+      "options": {
+        "A": "Just-in-time protection, choosing an appropriate fallback action (e.g., block egress) while evaluation completes",
+        "B": "Disable endpoint DLP to avoid delays",
+        "C": "Delete the file automatically",
+        "D": "Turn off device onboarding"
+      },
+      "correct": "A",
+      "explanation": "JIT protection closes the evaluation-window gap by acting on egress immediately; you choose a fallback action (such as block) to apply while the policy finishes evaluating. Disabling DLP or onboarding would remove protection entirely."
+    }
+  },
+  {
+    "id": "649b5b3d-7b03-4468-8d7c-9035c04db510",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "scenario": "An admin wants to balance protection with productivity by first understanding user behavior before blocking anything on devices.",
+      "question": "Which approach fits?",
+      "options": {
+        "A": "Start the endpoint policy in simulation mode / Audit, review activity in Activity explorer, then tighten to Block",
+        "B": "Immediately set every activity to Block with no review",
+        "C": "Onboard no devices",
+        "D": "Delete all device data"
+      },
+      "correct": "A",
+      "explanation": "Starting in simulation/audit and reviewing device activity (in Activity explorer) lets you tune before enforcing blocks — balancing protection with productivity. Blocking everything immediately risks disruption, and the other options remove protection or data."
+    }
+  },
+  {
+    "id": "3b42ec96-fe82-45bf-9793-0486b5da2d34",
+    "type": "mcq",
+    "domain": "dlp-retention",
+    "topic": "Implement endpoint data loss prevention (DLP) with Microsoft Purview",
+    "difficulty": 2,
+    "source": "bank",
+    "tags": ["module:purview-implement-endpoint-dlp", "path:dlp", "primary-path:dlp", "order:12", "level-2"],
+    "content": {
+      "question": "Where can an administrator see what users are doing with sensitive items on onboarded devices?",
+      "options": {
+        "A": "Activity explorer",
+        "B": "The device's BIOS setup screen",
+        "C": "The Windows wallpaper settings",
+        "D": "The printer's control panel"
+      },
+      "correct": "A",
+      "explanation": "Once devices are onboarded, endpoint activities on sensitive items are visible in Activity explorer, where admins can review behavior and inform policy tuning. The other locations don't surface DLP activity."
+    }
   }
 ]

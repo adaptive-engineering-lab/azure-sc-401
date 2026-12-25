@@ -41,9 +41,9 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 
 | ✓ | order | Module (`topic`) | module slug | target | done |
 |---|---|---|---|---|---|
-| [ ] | 10 | Understand and plan data loss prevention | `purview-data-loss-prevention-understand-plan` | 20 | 0 |
-| [ ] | 11 | Create and manage data loss prevention policies | `purview-data-loss-prevention-create-manage-policies` | 20 | 0 |
-| [ ] | 12 | Implement endpoint data loss prevention (DLP) with Microsoft Purview | `purview-implement-endpoint-dlp` | 20 | 0 |
+| [x] | 10 | Understand and plan data loss prevention | `purview-data-loss-prevention-understand-plan` | 20 | 20 |
+| [x] | 11 | Create and manage data loss prevention policies | `purview-data-loss-prevention-create-manage-policies` | 20 | 20 |
+| [x] | 12 | Implement endpoint data loss prevention (DLP) with Microsoft Purview | `purview-implement-endpoint-dlp` | 20 | 20 |
 | [ ] | 13 | Configure DLP policies for Microsoft Defender for Cloud Apps and Power Platform | `create-configure-data-loss-prevention-policies` | 20 | 0 |
 | [ ] | 14 | Investigate and respond to Microsoft Purview Data Loss Prevention alerts | `purview-data-loss-prevention-alerts` | 20 | 0 |
 
@@ -75,7 +75,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (count authored)
 
 ---
 
-**Totals:** 25 modules · target ~500 items · **180 authored** (modules 1-9). ✅ Information Protection path (`ip`) complete — all 9 modules.
+**Totals:** 25 modules · target ~500 items · **240 authored** (modules 1-12). ✅ Information Protection path (`ip`) complete — all 9 modules. DLP path (`dlp`): 3 of 5 modules.
 
 Module titles and slugs are taken from the SC-401-tagged learning paths on
 Microsoft Learn. Verify each module's units with the Learn MCP before authoring
